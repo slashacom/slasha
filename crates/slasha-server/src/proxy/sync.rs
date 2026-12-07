@@ -1,6 +1,6 @@
 use std::{collections::HashMap, sync::Arc};
 
-use bollard::{models::ContainerSummary, query_parameters::ListContainersOptionsBuilder};
+use bollard::{Docker, models::ContainerSummary, query_parameters::ListContainersOptionsBuilder};
 use slasha_db::{
     DbPool,
     deployment::DeploymentStatus,
@@ -16,9 +16,12 @@ use super::{
     CaddyClient, PROXY_NETWORK_NAME, ProxyError, RouteEntry, Upstream, error::ProxyResult,
 };
 use crate::{
-    docker::labels::{
-        LABEL_APP_ID, LABEL_APP_SLUG, LABEL_CONTAINER_PORT, LABEL_DEPLOYMENT_ID, LABEL_MANAGED,
-        LABEL_PROCESS_TYPE, LABEL_ROLE,
+    docker::{
+        labels::{
+            LABEL_APP_ID, LABEL_APP_SLUG, LABEL_CONTAINER_PORT, LABEL_DEPLOYMENT_ID,
+            LABEL_INSTANCE_INDEX, LABEL_MANAGED, LABEL_PROCESS_TYPE, LABEL_ROLE,
+        },
+        naming::web_proxy_alias,
     },
     node_registry::NodeRegistry,
     state::{Clients, Config},
@@ -75,9 +78,11 @@ fi
 
 /// Represents routing and upstream information parsed from a container.
 struct ContainerInfo {
+    container_id: String,
     app_id: String,
     app_slug: String,
     deployment_id: String,
+    instance_index: Option<u32>,
     upstream: Upstream,
 }
 
@@ -104,6 +109,10 @@ fn extract_container_info(container: &ContainerSummary) -> Option<ContainerInfo>
     let app_id = labels.get(LABEL_APP_ID)?.clone();
     let app_slug = labels.get(LABEL_APP_SLUG)?.clone();
     let deployment_id = labels.get(LABEL_DEPLOYMENT_ID)?.clone();
+    let container_id = container.id.clone()?;
+    let instance_index = labels
+        .get(LABEL_INSTANCE_INDEX)
+        .and_then(|i| i.parse::<u32>().ok());
 
     let container_port = match labels
         .get(LABEL_CONTAINER_PORT)
@@ -139,14 +148,43 @@ fn extract_container_info(container: &ContainerSummary) -> Option<ContainerInfo>
     };
 
     Some(ContainerInfo {
+        container_id,
         app_id,
         app_slug,
         deployment_id,
+        instance_index,
         upstream: Upstream {
             host: container_ip,
             port: container_port,
         },
     })
+}
+
+async fn proxy_upstream(docker_client: &Docker, info: &ContainerInfo) -> Upstream {
+    let Some(index) = info.instance_index else {
+        return info.upstream.clone();
+    };
+
+    let alias = web_proxy_alias(&info.app_id, index);
+
+    let has_alias = docker_client
+        .inspect_container(&info.container_id, None)
+        .await
+        .ok()
+        .and_then(|c| c.network_settings)
+        .and_then(|s| s.networks)
+        .and_then(|mut n| n.remove(PROXY_NETWORK_NAME))
+        .and_then(|net| net.aliases)
+        .is_some_and(|aliases| aliases.contains(&alias));
+
+    if !has_alias {
+        return info.upstream.clone();
+    }
+
+    Upstream {
+        host: alias,
+        port: info.upstream.port,
+    }
 }
 
 /// Synchronizes routing configuration for all active deployments across all nodes.
@@ -230,10 +268,11 @@ pub async fn sync_routes(
         for info in containers {
             match deployment_status_map.get(&info.deployment_id) {
                 Some(DeploymentStatus::Running) => {
+                    let upstream = proxy_upstream(&docker_client, &info).await;
                     app_upstreams
                         .entry((info.app_id, info.app_slug))
                         .or_default()
-                        .push(info.upstream);
+                        .push(upstream);
                 }
                 Some(_) => {
                     tracing::warn!(

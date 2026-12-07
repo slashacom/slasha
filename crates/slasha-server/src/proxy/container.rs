@@ -3,8 +3,9 @@ use std::{collections::HashMap, time::Duration};
 use bollard::{
     Docker,
     models::{
-        ContainerCreateBody, EndpointSettings, HostConfig, Mount, MountType, NetworkCreateRequest,
-        NetworkingConfig, PortBinding, RestartPolicy, RestartPolicyNameEnum, VolumeCreateRequest,
+        ContainerCreateBody, EndpointSettings, HostConfig, Mount, MountType, NetworkConnectRequest,
+        NetworkCreateRequest, NetworkDisconnectRequest, NetworkingConfig, PortBinding,
+        RestartPolicy, RestartPolicyNameEnum, VolumeCreateRequest,
     },
     query_parameters::{CreateContainerOptions, CreateImageOptions, StartContainerOptionsBuilder},
 };
@@ -186,4 +187,35 @@ async fn wait_for_admin_api() -> ProxyResult<()> {
     Err(ProxyError::Timeout(format!(
         "Caddy admin API did not become ready within 10s — check `docker logs {PROXY_CONTAINER_NAME}`"
     )))
+}
+
+pub async fn attach_proxy_alias(
+    docker: &Docker,
+    container_name: &str,
+    alias: &str,
+) -> ProxyResult<()> {
+    docker
+        .disconnect_network(
+            PROXY_NETWORK_NAME,
+            NetworkDisconnectRequest {
+                container: container_name.to_string(),
+                force: Some(true),
+            },
+        )
+        .await?;
+
+    docker
+        .connect_network(
+            PROXY_NETWORK_NAME,
+            NetworkConnectRequest {
+                container: container_name.to_string(),
+                endpoint_config: Some(EndpointSettings {
+                    aliases: Some(vec![alias.to_string()]),
+                    ..Default::default()
+                }),
+            },
+        )
+        .await?;
+
+    Ok(())
 }

@@ -59,7 +59,8 @@ impl CaddyClient {
 
                 let mut reverse_proxy = json!({
                     "handler": "reverse_proxy",
-                    "upstreams": upstream_objects
+                    "upstreams": upstream_objects,
+                    "load_balancing": { "retries": 2 }
                 });
 
                 // on node setup we extract the remote ca and save it to the db

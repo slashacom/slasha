@@ -108,6 +108,7 @@ pub async fn scale_deployment_process(
                         volume_paths: &deployment_ctx.volume_paths,
                         backup: None,
                         litestream_volume: None,
+                        proxy_alias: true,
                     },
                 )
                 .await?;

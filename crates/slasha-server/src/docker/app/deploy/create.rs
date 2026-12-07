@@ -18,7 +18,7 @@ use crate::{
         app::{deploy::context::MANAGED_DATA_PATH, image::image_tag, litestream},
         labels::process_container_labels,
         log_driver::default_log_config,
-        naming::{app_network_name, app_volume_name, process_container_name},
+        naming::{app_network_name, app_volume_name, process_container_name, web_proxy_alias},
         utils,
     },
     proxy::container::PROXY_NETWORK_NAME,
@@ -33,6 +33,7 @@ pub struct CreateContainerContext<'a> {
     pub volume_paths: &'a [String],
     pub backup: Option<&'a AppBackup>,
     pub litestream_volume: Option<&'a str>,
+    pub proxy_alias: bool,
 }
 
 /// Creates a process container in Docker for a deployment.
@@ -118,6 +119,9 @@ pub async fn create_process_container(
             PROXY_NETWORK_NAME.to_string(),
             EndpointSettings {
                 network_id: Some(PROXY_NETWORK_NAME.to_string()),
+                aliases: context
+                    .proxy_alias
+                    .then(|| vec![web_proxy_alias(&app.id, context.instance_index)]),
                 ..Default::default()
             },
         );

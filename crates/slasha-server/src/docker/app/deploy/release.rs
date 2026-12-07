@@ -119,6 +119,7 @@ async fn run_to_exit(
             volume_paths: &[],
             backup: None,
             litestream_volume: None,
+            proxy_alias: false,
         },
     )
     .await?;

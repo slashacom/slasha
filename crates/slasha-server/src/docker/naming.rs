@@ -28,6 +28,10 @@ pub fn process_container_name(
     )
 }
 
+pub fn web_proxy_alias(app_id: &str, index: u32) -> String {
+    format!("slasha-web-{}-{}", app_id, index)
+}
+
 /// Generates the container name for a database service.
 ///
 /// # Arguments

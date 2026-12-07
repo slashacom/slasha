@@ -35,12 +35,12 @@ use crate::{
             },
         },
         labels::LABEL_CONTAINER_PORT,
-        naming::process_container_name,
+        naming::{process_container_name, web_proxy_alias},
         utils,
         workflow::runner::WorkflowContext,
     },
     logs::LogWriter,
-    proxy::sync::sync_routes,
+    proxy::{container::attach_proxy_alias, sync::sync_routes},
     state::AppState,
 };
 
@@ -285,6 +285,8 @@ impl<'a> DeploymentRunner<'a> {
 
         self.enforce_readiness(&created_containers).await?;
 
+        self.attach_proxy_aliases(&created_containers).await?;
+
         if backup
             .as_ref()
             .is_some_and(|b| b.enabled && b.restore_pending)
@@ -449,6 +451,7 @@ impl<'a> DeploymentRunner<'a> {
                                 volume_paths: &self.context.volume_paths,
                                 backup: backup.as_ref(),
                                 litestream_volume: litestream_volume.as_deref(),
+                                proxy_alias: false,
                             },
                         ),
                         {
@@ -522,6 +525,26 @@ impl<'a> DeploymentRunner<'a> {
                     }
                 }
             }
+        }
+
+        Ok(())
+    }
+
+    async fn attach_proxy_aliases(
+        &self,
+        created_containers: &[(ProcessType, u32)],
+    ) -> DockerResult<()> {
+        for (pt, i) in created_containers
+            .iter()
+            .filter(|(pt, _)| *pt == ProcessType::Web)
+        {
+            let container_name = process_container_name(&self.app.id, &self.deployment.id, pt, *i);
+            let alias = web_proxy_alias(&self.app.id, *i);
+
+            attach_proxy_alias(self.docker_client, &container_name, &alias).await?;
+
+            self.log
+                .stdout(format!("{} joined the proxy as {}", container_name, alias));
         }
 
         Ok(())
