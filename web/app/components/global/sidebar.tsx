@@ -34,9 +34,9 @@ const navItemClasses =
   'flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-[14px] font-medium !no-underline transition-colors';
 
 const STATUS_DOT: Record<AppRuntimeStatus, string> = {
-  running: 'bg-success shadow-[0_0_0_3px_rgb(98_205_144/0.18)]',
+  running: 'bg-success',
   deploying: 'bg-info animate-pulse',
-  failed: 'bg-danger shadow-[0_0_0_3px_rgb(255_151_133/0.18)]',
+  failed: 'bg-danger',
   idle: 'border border-text-tertiary/70 bg-transparent',
   migrating: 'bg-accent animate-pulse',
   scaling: 'bg-info animate-pulse',
