@@ -64,7 +64,7 @@ export function NodeMetricsView(props: NodeMetricsViewProps) {
         />
       </TabActions>
 
-      <div className="custom-scrollbar flex-1 overflow-y-auto px-8 py-6">
+      <div className="custom-scrollbar flex flex-1 flex-col overflow-y-auto px-8 py-6">
         {metrics.length === 0 ? (
           <MetricsEmptyState description="Node metrics are collected every 15 seconds. Graphs will begin appearing shortly." />
         ) : (

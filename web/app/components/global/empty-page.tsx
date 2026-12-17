@@ -19,6 +19,7 @@ type EmptyPageProps = {
   onSecondaryAction?: () => void;
   size?: EmptyPageSize;
   bordered?: boolean;
+  fill?: boolean;
   children?: React.ReactNode;
   className?: string;
 };
@@ -44,6 +45,7 @@ export function EmptyPage(props: EmptyPageProps) {
     onSecondaryAction,
     size = 'md',
     bordered = true,
+    fill = false,
     children,
     className,
   } = props;
@@ -58,7 +60,8 @@ export function EmptyPage(props: EmptyPageProps) {
       space={5}
       className={cn(
         'relative w-full justify-center overflow-hidden text-center',
-        sizeClasses[size],
+        sizeClasses[fill ? 'lg' : size],
+        fill && 'min-h-[360px] flex-1',
         bordered && 'rounded-2xl bg-surface',
         className
       )}
@@ -70,7 +73,7 @@ export function EmptyPage(props: EmptyPageProps) {
           <p
             className={cn(
               'text-balance text-text',
-              size === 'lg'
+              fill || size === 'lg'
                 ? 'font-serif text-[30px] leading-9 tracking-[-0.01em]'
                 : 'text-[15px] font-medium'
             )}

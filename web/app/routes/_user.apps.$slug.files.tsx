@@ -76,6 +76,7 @@ export default function AppFilesPage() {
       <div className="flex h-full min-h-0 flex-1 flex-col">
         <EmptyPage
           className="mx-8 my-6 flex-1"
+          fill
           icon={GitBranch}
           title="No commits yet."
           subtitle={

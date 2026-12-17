@@ -59,7 +59,7 @@ export default function AlertsPage() {
         Every alert groups its details and full trigger history.
       </p>
 
-      <div className="mt-6 space-y-4">
+      <div className="mt-6 flex flex-1 flex-col space-y-4">
         {data.incidents.length === 0 ? (
           <AlertEmptyState
             type="incidents"

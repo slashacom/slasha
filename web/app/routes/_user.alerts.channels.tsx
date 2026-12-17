@@ -51,11 +51,11 @@ export default function AlertsChannelsPage() {
         Reusable destinations that alert rules deliver to.
       </p>
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-1 flex-col">
         {data.channels.length === 0 ? (
           <EmptyPage
             icon={Webhook}
-            size="lg"
+            fill
             title="No delivery channels yet."
             subtitle="A channel is where alerts land, such as a Slack workspace, a webhook or an inbox. Create one, then attach it to a rule."
             actionLabel="Create channel"

@@ -14,10 +14,11 @@ export function S3StorageList(props: S3StorageListProps) {
   const { storages, onDelete, onAddFirst } = props;
 
   return (
-    <div className="mt-2 min-w-0 flex-1 overflow-x-auto">
+    <div className="flex min-w-0 flex-1 flex-col overflow-x-auto">
       {storages.length === 0 ? (
         <EmptyPage
           icon={Cloud}
+          fill
           title="No S3 storages configured."
           subtitle="Add an S3-compatible storage bucket (AWS S3, Cloudflare R2, MinIO, Wasabi) to store automated database backups."
           actionLabel="Add your first storage"

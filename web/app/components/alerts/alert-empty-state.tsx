@@ -27,7 +27,7 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
     return (
       <EmptyPage
         icon={Bell}
-        size="lg"
+        fill
         title="Nothing is being watched yet."
         subtitle="Alert rules keep an eye on CPU, memory, disk, and app health. Create your first rule and alerts will show up here."
         actionLabel="Create rule"
@@ -43,7 +43,7 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
   return (
     <EmptyPage
       icon={ShieldCheck}
-      size="lg"
+      fill
       title="All clear. No alerts."
       subtitle="Your rules are running. The moment one trips, the alert and its trigger history land here."
       secondaryLabel="View rules"

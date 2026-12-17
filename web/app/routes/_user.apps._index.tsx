@@ -30,7 +30,7 @@ export default function AppsIndex() {
         }
       />
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-1 flex-col">
         <AppList apps={data.apps ?? []} />
       </div>
     </Page>

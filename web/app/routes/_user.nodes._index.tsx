@@ -46,9 +46,9 @@ export default function NodesPage() {
 
       {nodesData.nodes.length === 0 ? (
         <EmptyPage
-          className="mt-8"
+          className="mt-6"
           icon={Server}
-          size="lg"
+          fill
           title="No nodes configured."
           subtitle="Nodes are the servers your apps run on. Add one to start scheduling deployments onto it."
           actionLabel="Add node"

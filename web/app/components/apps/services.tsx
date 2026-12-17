@@ -62,6 +62,7 @@ export function ServicesView(props: ServicesViewProps) {
       {services.length === 0 ? (
         <EmptyPage
           className="mx-8 my-6 flex-1"
+          fill
           icon={Database}
           title="No services running."
           subtitle="Provision a database, cache, or queue and attach it to this app with its credentials wired in."

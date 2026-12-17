@@ -54,8 +54,8 @@ export default function AppScalingPage() {
     return (
       <EmptyPage
         className="mx-8 my-6 flex-1"
+        fill
         icon={Layers}
-        size="lg"
         title="App is not running."
         subtitle="Scaling controls unlock once a deployment is live. Deploy the app to manage process replicas."
         actionLabel="View deployments"

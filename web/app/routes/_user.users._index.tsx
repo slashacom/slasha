@@ -71,10 +71,17 @@ export default function UsersPage() {
         }
       />
 
-      <div className="-mx-8 mt-6 overflow-x-auto">
+      <div
+        className={
+          usersData.users.length === 0
+            ? 'mt-6 flex flex-1 flex-col'
+            : '-mx-8 mt-6 overflow-x-auto'
+        }
+      >
         {usersData.users.length === 0 ? (
           <EmptyPage
             icon={Users}
+            fill
             title="No users yet."
             subtitle="Invite teammates so they can deploy apps and respond to alerts alongside you."
             actionLabel="Add user"

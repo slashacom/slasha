@@ -13,10 +13,11 @@ type SshKeyListProps = {
 export function SshKeyList(props: SshKeyListProps) {
   const { keys, onDelete, onAddFirst } = props;
   return (
-    <div className="mt-2 min-w-0 flex-1 overflow-x-auto">
+    <div className="flex min-w-0 flex-1 flex-col overflow-x-auto">
       {keys.length === 0 ? (
         <EmptyPage
           icon={KeyIcon}
+          fill
           title="No SSH keys yet."
           subtitle="Add a public key to push code and reach your applications over Git via SSH."
           actionLabel="Add your first key"

@@ -51,7 +51,7 @@ export default function UserLayout() {
           className={
             ownsScroll
               ? 'flex min-h-0 flex-1 flex-col overflow-hidden'
-              : 'min-h-0 flex-1 overflow-y-auto'
+              : 'flex min-h-0 flex-1 flex-col overflow-y-auto'
           }
         >
           <Suspense fallback={<PageSkeleton />}>

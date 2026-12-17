@@ -165,8 +165,8 @@ export function DeploymentsView(props: DeploymentsViewProps) {
       {deployments.length === 0 ? (
         <EmptyPage
           className="mx-8 my-6 flex-1"
+          fill
           icon={RotateCcw}
-          size="lg"
           title="No deployments yet."
           subtitle={
             app.source === 'local'

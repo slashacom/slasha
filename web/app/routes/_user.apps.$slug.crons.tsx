@@ -52,11 +52,11 @@ export default function AppCronsPage() {
         />
       </TabActions>
 
-      <div className="px-8 py-6">
+      <div className="flex flex-1 flex-col px-8 py-6">
         {data.crons.length === 0 ? (
           <EmptyPage
             icon={Clock}
-            size="lg"
+            fill
             title="No scheduled jobs yet."
             subtitle="Cron jobs run a command against this app on a recurring schedule, like backups, digests and cleanups."
             actionLabel="Create job"

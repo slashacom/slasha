@@ -55,7 +55,7 @@ export function AppMetricsView(props: AppMetricsViewProps) {
         />
       </TabActions>
 
-      <div className="custom-scrollbar flex-1 overflow-y-auto px-8 py-6">
+      <div className="custom-scrollbar flex flex-1 flex-col overflow-y-auto px-8 py-6">
         {metrics.length === 0 ? (
           <MetricsEmptyState description="System metrics are collected every 10 seconds. Graphs will begin appearing shortly." />
         ) : (

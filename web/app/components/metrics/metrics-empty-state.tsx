@@ -11,7 +11,7 @@ export function MetricsEmptyState(props: MetricsEmptyStateProps) {
   return (
     <EmptyPage
       icon={Activity}
-      size="lg"
+      fill
       title="Waiting for the first data points."
       subtitle={description}
     />

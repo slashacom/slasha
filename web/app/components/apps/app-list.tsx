@@ -14,7 +14,7 @@ export function AppList(props: AppListProps) {
     return (
       <EmptyPage
         icon={Boxes}
-        size="lg"
+        fill
         title="No apps yet."
         subtitle="An app is a deployable service with its own repository, domains, and environment. Create one to get started."
         actionLabel="Create app"

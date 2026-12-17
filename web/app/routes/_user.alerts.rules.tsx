@@ -61,11 +61,11 @@ export default function AlertsRulesPage() {
         Conditions Slasha watches, and how each one notifies you.
       </p>
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-1 flex-col">
         {rulesData.rules.length === 0 ? (
           <EmptyPage
             icon={Gauge}
-            size="lg"
+            fill
             title="No alert rules yet."
             subtitle="A rule watches one signal, such as CPU, memory, disk or app health, and notifies a channel when it crosses your threshold."
             actionLabel="Create rule"
