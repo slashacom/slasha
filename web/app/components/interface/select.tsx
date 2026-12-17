@@ -9,7 +9,7 @@ export function Select(props: ComponentPropsWithRef<'select'>) {
       <select
         {...rest}
         className={cn(
-          'flex h-8 cursor-pointer appearance-none w-full rounded-lg border border-border bg-bg px-2.5 text-[14px] text-text outline-none transition-[border-color,box-shadow] placeholder:text-text-tertiary/80 focus:border-border-strong focus:ring-[3px] focus:ring-white/[0.04] disabled:cursor-not-allowed disabled:opacity-60 pr-9',
+          'flex h-8 cursor-pointer appearance-none w-full rounded-lg border border-border bg-bg px-2.5 text-[14px] text-text outline-none placeholder:text-text-tertiary/80 disabled:cursor-not-allowed disabled:opacity-60 pr-9',
           className
         )}
       >

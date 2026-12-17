@@ -43,8 +43,8 @@ export function BranchSelect({
         onClick={() => !isLoading && setIsOpen(!isOpen)}
         disabled={isLoading}
         className={cn(
-          'flex h-10 w-full items-center justify-between rounded-md border border-border bg-surface px-3 py-2 text-sm text-text outline-none transition-all hover:border-text-secondary focus:border-text-secondary disabled:cursor-not-allowed disabled:opacity-60',
-          isOpen && 'border-text-secondary ring-1 ring-text-secondary/10'
+          'flex h-8 w-full items-center justify-between rounded-lg border border-border bg-bg px-2.5 text-[14px] text-text outline-none transition-colors hover:bg-white/[0.02] disabled:cursor-not-allowed disabled:opacity-60',
+          isOpen && 'bg-white/[0.02]'
         )}
       >
         {isLoading ? (
@@ -74,7 +74,7 @@ export function BranchSelect({
               placeholder="Search branches..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-9 w-full rounded-md bg-surface-secondary pl-9 pr-3 text-sm text-text placeholder:text-text-tertiary outline-none border-0 ring-0 focus:ring-1 focus:ring-text-secondary/20 font-mono"
+              className="h-9 w-full rounded-md bg-bg pl-9 pr-3 text-sm text-text placeholder:text-text-tertiary outline-none border-0 ring-0 font-mono"
               autoFocus
             />
           </div>
@@ -97,9 +97,9 @@ export function BranchSelect({
                         setSearch('');
                       }}
                       className={cn(
-                        'flex w-full items-center justify-between rounded px-3 py-2 text-left text-sm transition-colors hover:bg-surface-secondary',
+                        'flex w-full items-center justify-between rounded px-3 py-2 text-left text-sm transition-colors hover:bg-bg',
                         isSelected &&
-                          'bg-surface-secondary text-text font-medium'
+                          'bg-bg text-text font-medium'
                       )}
                     >
                       <div className="flex items-center gap-2 truncate">

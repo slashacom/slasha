@@ -550,7 +550,7 @@ export function LogStream(props: LogStreamProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search logs..."
-              className="h-7 w-40 rounded border border-border bg-surface pl-8 pr-7 text-[11px] text-text placeholder:text-text-tertiary focus:border-text-secondary focus:outline-none focus:ring-1 focus:ring-text-secondary/50"
+              className="h-7 w-40 rounded border border-border bg-surface pl-8 pr-7 text-[11px] text-text placeholder:text-text-tertiary"
             />
             {search ? (
               <button

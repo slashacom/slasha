@@ -88,7 +88,7 @@ export default function AccountSettings() {
                 required
                 key={user.email || ''}
                 defaultValue={user.email || ''}
-                className="h-11 border-border bg-surface pl-9 text-text placeholder:text-text-tertiary transition-all focus-visible:border-text-secondary focus-visible:ring-0"
+                className="pl-9"
                 placeholder="admin@slasha.app"
                 autoComplete="email"
               />
@@ -109,7 +109,7 @@ export default function AccountSettings() {
                 name="newPassword"
                 pattern=".{8,}"
                 title="8 characters minimum"
-                className="h-11 border-border bg-surface pl-9 text-text placeholder:text-text-tertiary transition-all focus-visible:border-text-secondary focus-visible:ring-0"
+                className="pl-9"
                 placeholder="New password"
                 autoComplete="new-password"
               />
@@ -131,7 +131,7 @@ export default function AccountSettings() {
               <PasswordInput
                 id="confirmNewPassword"
                 name="confirmNewPassword"
-                className="h-11 border-border bg-surface pl-9 text-text placeholder:text-text-tertiary transition-all focus-visible:border-text-secondary focus-visible:ring-0"
+                className="pl-9"
                 placeholder="Confirm new password"
                 autoComplete="new-password"
               />
@@ -153,7 +153,7 @@ export default function AccountSettings() {
                 id="currentPassword"
                 name="currentPassword"
                 required
-                className="h-11 border-border bg-surface pl-9 text-text placeholder:text-text-tertiary transition-all focus-visible:border-text-secondary focus-visible:ring-0"
+                className="pl-9"
                 placeholder="Required to save changes"
                 autoComplete="current-password"
               />
