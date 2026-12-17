@@ -31,7 +31,7 @@ export function TextInput(props: TextInputProps) {
     <div className={cn('relative', wrapperClassName)}>
       <label
         className={cn(
-          'flex h-8 w-full cursor-text items-center rounded-lg border border-border bg-bg px-2.5 text-[14px] text-text',
+          'flex h-9 w-full cursor-text items-center rounded-lg border border-border bg-bg px-3 text-[14px] text-text transition-colors hover:border-border-strong/70 focus-within:border-border-strong focus-within:bg-[#1d1c1c]',
           className
         )}
       >

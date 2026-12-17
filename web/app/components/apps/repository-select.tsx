@@ -44,8 +44,8 @@ export function RepositorySelect({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'flex h-8 w-full items-center justify-between rounded-lg border border-border bg-bg px-2.5 text-[14px] text-text outline-none transition-colors hover:bg-white/[0.02]',
-          isOpen && 'bg-white/[0.02]'
+          'flex h-9 w-full items-center justify-between rounded-lg border border-border bg-bg px-3 text-[14px] text-text outline-none transition-colors hover:border-border-strong/70 focus-visible:border-border-strong',
+          isOpen && 'border-border-strong bg-[#1d1c1c]'
         )}
       >
         {selectedRepo ? (
