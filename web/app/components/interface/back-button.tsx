@@ -14,7 +14,7 @@ export function BackButton(props: BackButtonProps) {
       to={to}
       aria-label={label}
       title={label}
-      className="group flex size-7 shrink-0 items-center justify-center rounded border border-border bg-surface !no-underline transition-colors hover:bg-white/[0.06]"
+      className="group flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-surface !no-underline transition-colors hover:bg-hover"
     >
       <ArrowLeft className="size-3.5 text-text-tertiary transition-colors group-hover:text-text" />
     </Link>

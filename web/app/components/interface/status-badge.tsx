@@ -36,7 +36,7 @@ const STATUS_CONFIG: Record<string, StatusConfig> = {
   pending: {
     icon: Clock,
     color: 'text-text-tertiary',
-    bg: 'bg-white/5',
+    bg: 'bg-white/[0.06]',
     label: 'Pending',
   },
   building: {
@@ -126,7 +126,7 @@ export function StatusBadge(props: StatusBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded px-2 py-0.5 text-[11px] font-medium capitalize',
+        'inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md px-1.5 py-px text-[12px] font-medium capitalize',
         config.color,
         config.bg
       )}
@@ -148,15 +148,15 @@ export function NodeStatusBadge(props: NodeStatusBadgeProps) {
   if (status === 'Ready') {
     if (connectionStatus === 'online') {
       return (
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-emerald-400/10 px-1.5 py-px text-[12px] font-medium text-emerald-400">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
           Online
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded border border-red-500/20 bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-red-400/10 px-1.5 py-px text-[12px] font-medium text-red-400">
+        <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
         Offline
       </span>
     );
@@ -164,7 +164,7 @@ export function NodeStatusBadge(props: NodeStatusBadgeProps) {
 
   if (status === 'SettingUp') {
     return (
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-400">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-amber-400/10 px-1.5 py-px text-[12px] font-medium text-amber-400">
         <CircleDashed className="size-3 animate-spin" />
         Setting Up
       </span>
@@ -173,7 +173,7 @@ export function NodeStatusBadge(props: NodeStatusBadgeProps) {
 
   if (status === 'Deleting') {
     return (
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded border border-red-500/20 bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-400">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-red-400/10 px-1.5 py-px text-[12px] font-medium text-red-400">
         <CircleDashed className="size-3 animate-spin" />
         Deleting
       </span>
@@ -181,7 +181,7 @@ export function NodeStatusBadge(props: NodeStatusBadgeProps) {
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded border border-red-500/20 bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-400">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-red-400/10 px-1.5 py-px text-[12px] font-medium text-red-400">
       <AlertCircle className="size-3" />
       Error
     </span>

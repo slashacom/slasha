@@ -33,7 +33,7 @@ export function Table(props: TableProps) {
               <th
                 key={i}
                 className={cn(
-                  'pb-2 pr-4 text-xs font-medium uppercase tracking-wider text-text-tertiary',
+                  'pb-2 pr-4 text-[12px] font-normal text-text-tertiary',
                   col.align === 'right' && 'text-right',
                   col.className
                 )}
@@ -75,7 +75,7 @@ export function TableRow(props: TableRowProps) {
         navigate(to);
       }}
       className={cn(
-        'group cursor-pointer transition-colors hover:bg-white/[0.02] focus-visible:bg-white/[0.02] focus-visible:outline-none',
+        'group cursor-pointer transition-colors hover:bg-white/[0.025] focus-visible:bg-white/[0.025] focus-visible:outline-none',
         className
       )}
     >

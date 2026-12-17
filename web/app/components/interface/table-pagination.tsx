@@ -78,7 +78,7 @@ export function TablePagination(props: TablePaginationProps) {
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-surface hover:text-text focus:outline-none focus:ring-0">
+          <button className="flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-hover hover:text-text focus:outline-none focus:ring-0">
             {limit} rows
             <ChevronDown className="size-3.5" />
           </button>

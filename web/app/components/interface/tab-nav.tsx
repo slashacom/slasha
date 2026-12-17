@@ -18,11 +18,11 @@ export function TabNav(props: TabNavProps) {
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-4 border-b border-border',
+        'flex items-center justify-between gap-4 border-b border-border py-2',
         className
       )}
     >
-      <nav className="-mb-px flex gap-6" aria-label="Tabs">
+      <nav className="-ml-2.5 flex gap-0.5" aria-label="Tabs">
         {items.map((item) => (
           <NavLink
             key={item.to}
@@ -30,10 +30,10 @@ export function TabNav(props: TabNavProps) {
             end={item.end}
             className={({ isActive }) =>
               cn(
-                'flex h-10 items-center whitespace-nowrap border-b-2 text-[13px] font-medium transition-colors',
+                'flex h-8 items-center whitespace-nowrap rounded-lg px-2.5 text-[13px] font-medium !no-underline transition-colors',
                 isActive
-                  ? 'border-white text-text'
-                  : 'border-transparent text-text-tertiary hover:text-text-secondary'
+                  ? 'bg-hover text-text'
+                  : 'text-text-tertiary hover:bg-white/[0.03] hover:text-text-secondary'
               )
             }
           >

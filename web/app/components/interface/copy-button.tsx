@@ -33,7 +33,7 @@ export function CopyButton(props: CopyButtonProps) {
       onClick={handleCopy}
       aria-label={label}
       className={cn(
-        'flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-text-tertiary transition-colors hover:bg-white/5 hover:text-text',
+        'flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-colors hover:bg-hover hover:text-text',
         className
       )}
     >

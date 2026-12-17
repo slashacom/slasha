@@ -5,6 +5,15 @@ import { cn } from '~/utils/classname';
 
 export type ButtonColor = 'neutral' | 'primary' | 'success' | 'error';
 
+export const primaryButtonClasses =
+  'border border-[#004ea8] bg-[linear-gradient(#0874e6,#005fce)] !text-white !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/35%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#1a80ec,#0868d6)] active:bg-[linear-gradient(#006bdb,#0058bd)]';
+
+export const neutralButtonClasses =
+  'border border-border bg-[linear-gradient(#323030,#211f1f)] !text-text !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/5%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#393737,#262424)] active:bg-[linear-gradient(#2b2929,#211f1f)]';
+
+export const dangerButtonClasses =
+  'border border-[#8f3f35] bg-[linear-gradient(#d8625a,#bd4c44)] !text-white !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/25%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#df6c64,#c4544c)] active:bg-[linear-gradient(#c4544c,#ad433c)]';
+
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   to?: string;
   label?: string;
@@ -40,33 +49,27 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     } = props;
 
     const classes = cn(
-      'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 text-[13px] font-medium outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-      color === 'primary' &&
-        variant === 'default' &&
-        '!bg-white !text-bg !no-underline hover:!bg-white/90',
-      color === 'neutral' &&
-        variant === 'default' &&
-        'border border-border bg-surface text-text hover:bg-white/5',
+      'inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] px-3 text-[13px] font-medium outline-none transition-[background,color,box-shadow] focus-visible:ring-2 focus-visible:ring-[#eac16b]/50 disabled:cursor-not-allowed disabled:opacity-50',
+      color === 'primary' && variant === 'default' && primaryButtonClasses,
+      color === 'neutral' && variant === 'default' && neutralButtonClasses,
       color === 'success' &&
         variant === 'default' &&
-        'bg-emerald-500 text-white hover:bg-emerald-500/90',
-      color === 'error' &&
-        variant === 'default' &&
-        'bg-red-600 text-white hover:bg-red-600/90',
+        'border border-[#2f8a57] bg-[linear-gradient(#4cb87b,#379d64)] !text-white shadow-[inset_0_1px_0_rgb(255_255_255/25%),0_1px_2px_rgb(0_0_0/25%)] hover:brightness-110',
+      color === 'error' && variant === 'default' && dangerButtonClasses,
       variant === 'ghost' &&
-        'bg-transparent text-text-secondary hover:bg-white/5 hover:text-text',
+        'bg-transparent text-text-secondary hover:bg-hover hover:text-text',
       variant === 'ghost' &&
         color === 'error' &&
-        'text-red-500 hover:bg-red-500/10 hover:text-red-400',
+        'text-danger hover:bg-red-500/10 hover:text-danger',
       variant === 'link' &&
         'h-auto bg-transparent px-0 py-0 text-text-secondary hover:text-text',
-      variant === 'link' && color === 'success' && 'text-emerald-400',
-      variant === 'link' && color === 'error' && 'text-red-500',
+      variant === 'link' && color === 'success' && 'text-success',
+      variant === 'link' && color === 'error' && 'text-danger',
       !isInteractable && 'pointer-events-none',
       !label && 'p-1.5',
-      size === 'sm' && 'h-7 rounded px-2 text-[12px]',
-      size === 'md' && 'h-9',
-      size === 'lg' && 'h-10 px-4 text-[14px]',
+      size === 'sm' && 'h-7 rounded-lg px-2.5 text-[12px]',
+      size === 'md' && 'h-8',
+      size === 'lg' && 'h-9 px-4 text-[14px]',
       noOutline && 'focus:ring-0 focus:ring-offset-0',
       className
     );

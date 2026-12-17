@@ -67,7 +67,7 @@ export function ScaleCard(props: ScaleCardProps) {
                     : 'bg-text-tertiary'
               )}
             />
-            <h4 className="text-[13px] font-semibold uppercase tracking-wide text-text">
+            <h4 className="text-[13px] font-medium text-text">
               {processType}
             </h4>
             <Tooltip>

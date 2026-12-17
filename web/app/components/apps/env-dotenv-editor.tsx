@@ -115,7 +115,7 @@ function SuggestionList(props: SuggestionListProps) {
           return (
             <li key={`${item.group}::${item.id}`}>
               {showHeader && (
-                <div className="px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-wider text-text-tertiary/70">
+                <div className="px-3 pb-1 pt-2 text-[12px] text-text-tertiary">
                   {item.group}
                 </div>
               )}

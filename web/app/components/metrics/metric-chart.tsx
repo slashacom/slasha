@@ -73,7 +73,7 @@ export function MetricChart(props: MetricChartProps) {
 
   return (
     <div className="rounded-lg border border-border bg-surface p-6">
-      <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-text-secondary">
+      <h3 className="mb-4 text-[13px] font-normal text-text-tertiary">
         {title}
       </h3>
       <div className="h-64 w-full">

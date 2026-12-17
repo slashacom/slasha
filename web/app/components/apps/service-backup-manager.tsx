@@ -718,7 +718,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
             <div className="flex items-center justify-between border-b border-border bg-white/[0.02] px-3.5 py-2">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-red-400" />
-                <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-text-tertiary">
+                <span className="font-mono text-[12px] text-text-tertiary">
                   Output / Stderr
                 </span>
               </div>

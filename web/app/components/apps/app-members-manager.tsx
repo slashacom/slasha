@@ -345,16 +345,16 @@ export function AppMembersManager(props: AppMembersManagerProps) {
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-surface/30">
-                <th className="py-3 pr-4 pl-6 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+                <th className="py-3 pr-4 pl-6 text-[12px] font-normal text-text-tertiary">
                   Member
                 </th>
-                <th className="py-3 pr-4 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+                <th className="py-3 pr-4 text-[12px] font-normal text-text-tertiary">
                   Permissions
                 </th>
-                <th className="py-3 pr-4 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+                <th className="py-3 pr-4 text-[12px] font-normal text-text-tertiary">
                   Added
                 </th>
-                <th className="py-3 pr-6 text-right text-xs font-medium uppercase tracking-wider text-text-tertiary">
+                <th className="py-3 pr-6 text-right text-[12px] font-normal text-text-tertiary">
                   <span className="sr-only">Actions</span>
                 </th>
               </tr>

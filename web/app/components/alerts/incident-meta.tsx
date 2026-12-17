@@ -15,7 +15,7 @@ export function IncidentCard(props: IncidentCardProps) {
     <div className="flex min-w-0 flex-col rounded-lg border border-border bg-surface/30">
       <HStack space={1.5} className="border-b border-border px-4 py-2.5">
         <Icon className="size-3.5 text-text-tertiary" />
-        <span className="text-[11px] font-medium uppercase tracking-wider text-text-tertiary">
+        <span className="text-[12px] text-text-tertiary">
           {title}
         </span>
       </HStack>

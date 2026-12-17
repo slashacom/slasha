@@ -46,7 +46,7 @@ function MetaItem(props: MetaItemProps) {
 
   return (
     <VStack space={1} className="min-w-0">
-      <span className="text-[11px] font-medium uppercase tracking-wider text-text-tertiary">
+      <span className="text-[12px] text-text-tertiary">
         {label}
       </span>
       <div className="text-[13px] text-text">{children}</div>
@@ -158,7 +158,7 @@ export default function CronDetailPage() {
       </div>
 
       <div className="mt-6 rounded-lg border border-border bg-surface p-6">
-        <h3 className="mb-4 text-xs font-medium uppercase tracking-wider text-text-tertiary">
+        <h3 className="mb-4 text-[12px] font-normal text-text-tertiary">
           Run history
         </h3>
         <CronRunHistory appSlug={slug!} cronId={cron.id} runs={runs} />

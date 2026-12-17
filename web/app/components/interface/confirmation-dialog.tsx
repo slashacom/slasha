@@ -2,6 +2,11 @@ import { LoaderCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import { Input } from '~/components/interface/input';
+import {
+  dangerButtonClasses,
+  neutralButtonClasses,
+  primaryButtonClasses,
+} from '~/components/interface/button';
 import { cn } from '~/utils/classname';
 
 type ConfirmationDialogProps = {
@@ -43,9 +48,9 @@ export function ConfirmationDialog(props: ConfirmationDialogProps) {
   return (
     <AlertDialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialogPrimitive.Portal>
-        <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <AlertDialogPrimitive.Content className="fixed top-1/2 left-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-surface p-6 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
-          <AlertDialogPrimitive.Title className="text-[14px] font-semibold text-text">
+        <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <AlertDialogPrimitive.Content className="fixed top-1/2 left-1/2 z-50 w-full max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-surface p-6 shadow-[0_24px_60px_-20px_rgb(0_0_0/70%)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95">
+          <AlertDialogPrimitive.Title className="text-[16px] font-medium tracking-[-0.01em] text-text">
             {title}
           </AlertDialogPrimitive.Title>
           <AlertDialogPrimitive.Description className="mt-2 text-[13px] leading-relaxed text-text-secondary">
@@ -74,7 +79,10 @@ export function ConfirmationDialog(props: ConfirmationDialogProps) {
           <div className="mt-5 flex justify-end gap-2">
             <AlertDialogPrimitive.Cancel
               disabled={isPending}
-              className="cursor-pointer rounded-md px-3 py-1.5 text-[13px] text-text-secondary outline-none transition-colors hover:bg-white/5 hover:text-text disabled:cursor-not-allowed disabled:opacity-50"
+              className={cn(
+                'inline-flex h-8 cursor-pointer items-center rounded-[9px] px-3 text-[13px] font-medium outline-none disabled:cursor-not-allowed disabled:opacity-50',
+                neutralButtonClasses
+              )}
             >
               Cancel
             </AlertDialogPrimitive.Cancel>
@@ -83,10 +91,8 @@ export function ConfirmationDialog(props: ConfirmationDialogProps) {
               disabled={isPending || !isConfirmable}
               onClick={onConfirm}
               className={cn(
-                'inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-                isDestructive
-                  ? 'bg-red-600 text-white hover:bg-red-500'
-                  : 'bg-white text-bg hover:bg-white/90'
+                'inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[9px] px-3 text-[13px] font-medium outline-none disabled:cursor-not-allowed disabled:opacity-50',
+                isDestructive ? dangerButtonClasses : primaryButtonClasses
               )}
             >
               {isPending ? (

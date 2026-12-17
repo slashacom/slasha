@@ -19,7 +19,7 @@ function StatTile(props: StatTileProps) {
     <div className="rounded-xl border border-border bg-surface/50 px-4 py-4 transition-colors hover:border-white/15">
       <HStack space={1.5} alignItems="center" className="text-text-tertiary">
         <Icon className="size-3.5" />
-        <span className="text-[10px] font-medium uppercase tracking-wider">
+        <span className="text-[11px]">
           {label}
         </span>
       </HStack>

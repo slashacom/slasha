@@ -21,7 +21,7 @@ const DialogOverlay = React.forwardRef<
     <DialogPrimitive.Overlay
       ref={ref}
       className={cn(
-        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/70 backdrop-blur-sm',
+        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50',
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ const DialogContent = React.forwardRef<
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-bottom-[4%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-bottom-[4%] fixed top-[50%] left-[50%] z-50 grid w-full max-w-lg translate-x-[-50%]! translate-y-[-50%]! gap-4 border border-border bg-surface p-6 text-text shadow-2xl duration-100 sm:rounded-lg',
+          'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-bottom-[4%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-bottom-[4%] fixed top-[50%] left-[50%] z-50 grid w-full max-w-lg translate-x-[-50%]! translate-y-[-50%]! gap-4 border border-border bg-surface p-6 text-text shadow-[0_24px_60px_-20px_rgb(0_0_0/70%)] duration-100 sm:rounded-2xl',
           className
         )}
         {...props}
@@ -63,7 +63,7 @@ const DialogContent = React.forwardRef<
         {showCloseButton && (
           <DialogPrimitive.Close
             className={cn(
-              'absolute top-4 right-4 cursor-pointer rounded-sm text-text-tertiary opacity-70 transition-opacity hover:text-text hover:opacity-100 focus:outline-none disabled:pointer-events-none',
+              'absolute top-4 right-4 flex size-7 cursor-pointer items-center justify-center rounded-lg text-text-tertiary transition-colors hover:bg-hover hover:text-text focus:outline-none disabled:pointer-events-none',
               closeButtonClassName
             )}
           >
@@ -114,7 +114,7 @@ const DialogTitle = React.forwardRef<
     <DialogPrimitive.Title
       ref={ref}
       className={cn(
-        'text-[15px] font-semibold leading-none tracking-tight text-text',
+        'text-[17px] font-medium leading-tight tracking-[-0.01em] text-text',
         className
       )}
       {...props}
