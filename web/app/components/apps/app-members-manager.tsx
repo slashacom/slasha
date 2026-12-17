@@ -272,7 +272,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
   const renderPermissionBadges = (member: AppMemberWithUser) => {
     if (member.is_owner) {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-300">
+        <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-400/10 px-1.5 py-px text-xs font-medium text-amber-300">
           <Crown className="size-3 text-amber-400" />
           Owner
         </span>
@@ -283,7 +283,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
       allUsers.find((u) => u.id === member.user_id)?.role === 'Admin';
     if (isMemberAdmin) {
       return (
-        <span className="inline-flex items-center gap-1.5 rounded border border-purple-500/25 bg-purple-500/10 px-2 py-0.5 text-xs font-medium text-purple-300">
+        <span className="inline-flex items-center gap-1.5 rounded-md bg-purple-400/10 px-1.5 py-px text-xs font-medium text-purple-300">
           <Shield className="size-3 text-purple-400" />
           Admin
         </span>
@@ -300,7 +300,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
 
     if (allSelected) {
       return (
-        <span className="inline-flex items-center rounded border border-border bg-surface px-1.5 py-0.5 text-[11px] font-medium text-text-secondary">
+        <span className="inline-flex items-center rounded-md bg-white/[0.06] px-1.5 py-px text-[12px] font-medium text-text-secondary">
           Full Access
         </span>
       );
@@ -324,7 +324,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
         {activePermissions.map((p) => (
           <span
             key={p.label}
-            className="inline-flex items-center rounded border border-border bg-surface px-1.5 py-0.5 text-[11px] font-medium text-text-secondary"
+            className="inline-flex items-center rounded-md bg-white/[0.06] px-1.5 py-px text-[12px] font-medium text-text-secondary"
           >
             {p.label}
           </span>
@@ -375,7 +375,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
                           {member.email}
                         </span>
                         {member.user_id === me?.user?.id ? (
-                          <span className="rounded border border-border bg-surface px-1.5 py-0.5 text-[11px] font-medium text-text-tertiary">
+                          <span className="rounded-md bg-white/[0.06] px-1.5 py-px text-[12px] font-medium text-text-tertiary">
                             You
                           </span>
                         ) : null}

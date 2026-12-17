@@ -18,7 +18,7 @@ export function ServiceKindBadge(props: ServiceKindBadgeProps) {
   const Icon = KIND_ICONS[service.kind];
 
   return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap rounded bg-white/5 px-1.5 py-0.5 text-[11px] font-medium text-text-secondary">
+    <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-white/[0.06] px-1.5 py-px text-[12px] text-text-secondary">
       <Icon className="size-3 text-text-tertiary" />
       {service.kind} {service.version}
     </span>

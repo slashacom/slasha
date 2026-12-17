@@ -134,7 +134,7 @@ export function DeploymentsView(props: DeploymentsViewProps) {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-16 w-full animate-pulse rounded border border-border bg-surface"
+              className="h-16 w-full animate-pulse rounded-xl bg-surface"
             />
           ))}
         </VStack>

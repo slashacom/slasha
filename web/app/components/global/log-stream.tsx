@@ -550,7 +550,7 @@ export function LogStream(props: LogStreamProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search logs..."
-              className="h-7 w-40 rounded border border-border bg-surface pl-8 pr-7 text-[11px] text-text placeholder:text-text-tertiary"
+              className="h-7 w-40 rounded-lg border border-border bg-surface pl-8 pr-7 text-[11px] text-text placeholder:text-text-tertiary"
             />
             {search ? (
               <button
@@ -567,7 +567,7 @@ export function LogStream(props: LogStreamProps) {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="flex h-7 cursor-pointer items-center gap-1.5 rounded border border-border bg-surface px-2 text-[11px] font-medium text-text-secondary transition-colors hover:bg-white/[0.06] hover:text-text"
+                className="flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-2 text-[11px] font-medium text-text-secondary transition-colors hover:bg-white/[0.06] hover:text-text"
               >
                 {selectedPrefix === 'all' ? 'All processes' : selectedPrefix}
                 <ChevronDown className="size-3 text-text-tertiary" />
@@ -603,7 +603,7 @@ export function LogStream(props: LogStreamProps) {
               type="button"
               onClick={handleDownloadLogs}
               title="Download logs"
-              className="flex size-7 items-center justify-center rounded border border-border bg-surface text-text-tertiary transition-colors hover:bg-white/[0.06] hover:text-text"
+              className="flex size-7 items-center justify-center rounded-lg border border-border bg-surface text-text-tertiary transition-colors hover:bg-white/[0.06] hover:text-text"
             >
               <Download className="size-3" />
             </button>
@@ -629,7 +629,7 @@ export function LogStream(props: LogStreamProps) {
                 <button
                   type="button"
                   onClick={() => setHistoryAttempt((n) => n + 1)}
-                  className="h-7 rounded border border-border bg-surface px-3 text-[11px] font-medium text-text-secondary transition-colors hover:bg-white/[0.06] hover:text-text"
+                  className="h-7 rounded-lg border border-border bg-surface px-3 text-[11px] font-medium text-text-secondary transition-colors hover:bg-white/[0.06] hover:text-text"
                 >
                   Retry
                 </button>

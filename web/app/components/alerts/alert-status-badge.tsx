@@ -6,9 +6,9 @@ type AlertStatusBadgeProps = {
 };
 
 const stateClasses = {
-  ok: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
-  warn: 'border-red-500/30 bg-red-500/10 text-red-300',
-  muted: 'border-border bg-surface text-text-tertiary',
+  ok: 'bg-emerald-400/10 text-emerald-400',
+  warn: 'bg-red-400/10 text-red-400',
+  muted: 'bg-white/[0.06] text-text-tertiary',
 } as const;
 
 export function AlertStatusBadge(props: AlertStatusBadgeProps) {
@@ -17,7 +17,7 @@ export function AlertStatusBadge(props: AlertStatusBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex rounded-full border px-2 py-0.5 text-xs',
+        'inline-flex rounded-md px-1.5 py-px text-[12px] font-medium',
         stateClasses[state]
       )}
     >

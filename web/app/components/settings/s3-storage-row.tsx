@@ -52,7 +52,7 @@ export function S3StorageRow(props: S3StorageRowProps) {
         </code>
       </td>
       <td className="py-4 pr-4 align-top">
-        <span className="inline-flex items-center rounded border border-white/5 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-text-secondary">
+        <span className="inline-flex items-center rounded-md bg-white/[0.06] px-1.5 py-px font-mono text-[12px] text-text-secondary">
           {storage.region || 'auto'}
         </span>
       </td>
