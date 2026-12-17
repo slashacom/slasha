@@ -4,7 +4,6 @@ import { toast } from 'sonner';
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 import { EmptyPage } from '~/components/global/empty-page';
-import { Page } from '~/components/global/page';
 import { Github } from '~/components/icons/github';
 import { Button } from '~/components/interface/button';
 import { Input } from '~/components/interface/input';
@@ -414,11 +413,7 @@ export default function ConnectionsSettings() {
   }, [searchParams, setSearchParams]);
 
   return (
-    <Page className="max-w-2xl space-y-6">
-      <p className="max-w-prose text-pretty text-sm text-text-secondary">
-        Integrations with external services like GitHub.
-      </p>
-
+    <div className="flex flex-1 flex-col space-y-6">
       {status.enabled ? (
         <EnabledGithubConnections />
       ) : (
@@ -436,6 +431,6 @@ export default function ConnectionsSettings() {
       )}
 
       {authMe.user.role === 'Admin' && <GithubAppSetupManager />}
-    </Page>
+    </div>
   );
 }

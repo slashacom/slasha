@@ -3,7 +3,6 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { PlusIcon } from 'lucide-react';
 import { toast } from 'sonner';
-import { Page } from '~/components/global/page';
 import { Button } from '~/components/interface/button';
 import { ConfirmationDialog } from '~/components/interface/confirmation-dialog';
 import { TabActions } from '~/components/interface/tab-actions';
@@ -49,7 +48,7 @@ export default function S3Storages() {
   };
 
   return (
-    <Page className="space-y-6">
+    <div className="flex flex-1 flex-col space-y-6">
       <TabActions>
         <Button
           label="Add storage"
@@ -58,11 +57,6 @@ export default function S3Storages() {
           onClick={() => navigate('/settings/s3-storages/new')}
         />
       </TabActions>
-
-      <p className="max-w-prose text-pretty text-sm text-text-secondary">
-        External S3-compatible storage buckets for offsite database backups,
-        disaster recovery, and snapshot persistence.
-      </p>
 
       <S3StorageList
         storages={data.storages ?? []}
@@ -81,6 +75,6 @@ export default function S3Storages() {
         isPending={deleteStorage.isPending}
         onConfirm={handleConfirmDelete}
       />
-    </Page>
+    </div>
   );
 }

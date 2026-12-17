@@ -1,7 +1,6 @@
 import { useNavigate, useParams } from 'react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Page } from '~/components/global/page';
 import { PageHeader } from '~/components/interface/page-header';
 import {
   S3StorageForm,
@@ -52,7 +51,7 @@ export default function EditS3Storage() {
   };
 
   return (
-    <Page className="max-w-xl">
+    <div className="max-w-xl">
       <PageHeader
         title={`Edit ${data.storage.name}`}
         description="Update S3 endpoint, credentials, or addressing style."
@@ -67,6 +66,6 @@ export default function EditS3Storage() {
           submitLabel="Save changes"
         />
       </div>
-    </Page>
+    </div>
   );
 }

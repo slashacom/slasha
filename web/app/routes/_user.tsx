@@ -31,6 +31,9 @@ function useOwnsScroll() {
   if (location.pathname.startsWith('/nodes/') && params.id) {
     return true;
   }
+  if (location.pathname.startsWith('/settings')) {
+    return true;
+  }
   return location.pathname.startsWith('/alerts');
 }
 

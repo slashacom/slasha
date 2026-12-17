@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
-import { Page } from '~/components/global/page';
 import { PageHeader } from '~/components/interface/page-header';
 import {
   S3StorageForm,
@@ -38,7 +37,7 @@ export default function NewS3Storage() {
   };
 
   return (
-    <Page className="max-w-xl">
+    <div className="max-w-xl">
       <PageHeader
         title="Add S3 storage"
         description="Connect an S3 bucket or compatible object store (AWS, Cloudflare R2, MinIO, Wasabi) for database snapshots."
@@ -52,6 +51,6 @@ export default function NewS3Storage() {
           submitLabel="Add storage"
         />
       </div>
-    </Page>
+    </div>
   );
 }
