@@ -93,7 +93,7 @@ export function DeploymentRow(props: DeploymentRowProps) {
       invalidate();
       toast.success('App restarted', {
         description:
-          'A restart keeps the environment this deployment started with. Save env changes and choose Apply now to use them.',
+          'Restarts keep the original env. Use Apply now for changes.',
       });
     } catch (e) {
       toast.error('Failed to restart app: ' + e);
@@ -254,7 +254,7 @@ export function DeploymentRow(props: DeploymentRowProps) {
         open={showDeleteConfirm}
         onOpenChange={setShowDeleteConfirm}
         title="Delete Deployment"
-        description="Are you sure you want to delete this deployment? This will also remove the associated Docker container and its logs permanently."
+        description="Removes its container and logs permanently."
         confirmLabel="Delete"
         onConfirm={handleDelete}
       />
@@ -263,7 +263,7 @@ export function DeploymentRow(props: DeploymentRowProps) {
         open={showStopConfirm}
         onOpenChange={setShowStopConfirm}
         title="Stop Deployment"
-        description="This stops the running containers and takes the app offline until you restart or redeploy it."
+        description="The app goes offline until you restart or redeploy."
         confirmLabel="Stop"
         isDestructive={false}
         onConfirm={handleStop}
@@ -273,7 +273,7 @@ export function DeploymentRow(props: DeploymentRowProps) {
         open={showCancelConfirm}
         onOpenChange={setShowCancelConfirm}
         title="Cancel Deployment"
-        description="This will interrupt the active build and cancel the deployment."
+        description="The build stops and the deployment is cancelled."
         confirmLabel="Cancel Deployment"
         onConfirm={handleCancel}
       />

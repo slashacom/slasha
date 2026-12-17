@@ -57,7 +57,7 @@ export default function AlertsChannelsPage() {
             icon={Webhook}
             fill
             title="No delivery channels yet."
-            subtitle="A channel is where alerts land, such as a Slack workspace, a webhook or an inbox. Create one, then attach it to a rule."
+            subtitle="Where alerts are sent: Slack, webhook or email."
             actionLabel="Create channel"
             actionIcon={<Plus className="size-3.5" />}
             actionTo="/alerts/channels/new"

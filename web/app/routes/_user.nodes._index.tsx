@@ -34,7 +34,7 @@ export default function NodesPage() {
     <Page>
       <PageHeader
         title="Nodes"
-        description="Manage the server nodes running Slasha apps."
+        description="Servers your apps run on."
         actions={
           <Button
             label="Add Node"
@@ -50,7 +50,7 @@ export default function NodesPage() {
           icon={Server}
           fill
           title="No nodes configured."
-          subtitle="Nodes are the servers your apps run on. Add one to start scheduling deployments onto it."
+          subtitle="Add a server to deploy apps onto."
           actionLabel="Add node"
           actionIcon={<PlusIcon className="size-3.5" />}
           actionTo="/nodes/new"

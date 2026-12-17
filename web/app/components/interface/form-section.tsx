@@ -2,7 +2,7 @@ import { FormCard } from '~/components/interface/form-card';
 
 type FormSectionProps = {
   title: string;
-  description: string;
+  description?: string;
   children: React.ReactNode;
 };
 

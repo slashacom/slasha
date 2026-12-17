@@ -50,7 +50,7 @@ export default function NewUser() {
     <Page>
       <PageHeader
         title="Add user"
-        description="Create a new account for someone on your team."
+        description="Create an account for a teammate."
       />
 
       <div className="mt-6">

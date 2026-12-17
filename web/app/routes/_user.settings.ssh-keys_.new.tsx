@@ -34,7 +34,7 @@ export default function NewSshKey() {
     <div className="max-w-xl">
       <PageHeader
         title="Add SSH key"
-        description="Paste a public key to grant it access to your applications over Git."
+        description="Paste a public key to push over SSH."
       />
 
       <div className="mt-6">

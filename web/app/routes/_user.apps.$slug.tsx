@@ -62,7 +62,7 @@ export default function AppLayout() {
       <div className="px-8 py-6">
         <PageHeader
           title="App not found"
-          description="The application you're looking for doesn't exist."
+          description="This app doesn't exist."
         />
       </div>
     );

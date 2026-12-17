@@ -78,7 +78,7 @@ export function CronRunHistory(props: CronRunHistoryProps) {
         size="sm"
         bordered={false}
         title="No runs yet."
-        subtitle="Runs appear here once the schedule fires or you trigger the job manually."
+        subtitle="Runs show up here."
       />
     );
   }

@@ -55,7 +55,7 @@ export function AppNodeManager(props: AppNodeManagerProps) {
         <Select
           value={nodeId}
           onChange={(event) => setNodeId(event.target.value)}
-          className="w-64"
+          className="w-56"
           disabled={moveAppNode.isPending}
         >
           {readyNodes.map((n) => (
@@ -65,7 +65,7 @@ export function AppNodeManager(props: AppNodeManagerProps) {
           ))}
         </Select>
         <Button
-          label="Move App"
+          label="Move"
           onClick={handleMove}
           disabled={
             moveAppNode.isPending ||

@@ -224,7 +224,7 @@ export function AlertChannelForm(props: AlertChannelFormProps) {
           <div>
             <p className="text-[13px] font-medium text-text">Enabled</p>
             <p className="text-[12px] text-text-tertiary">
-              Disabled channels remain saved but receive no alerts.
+              Paused channels get no alerts.
             </p>
           </div>
           <Switch

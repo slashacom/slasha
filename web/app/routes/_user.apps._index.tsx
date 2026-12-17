@@ -20,7 +20,7 @@ export default function AppsIndex() {
     <Page>
       <PageHeader
         title="Apps"
-        description="Manage and browse the applications running on this instance."
+        description="Apps running on this instance."
         actions={
           <Button
             label="New app"

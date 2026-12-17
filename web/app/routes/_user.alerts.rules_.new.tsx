@@ -29,7 +29,7 @@ export default function NewAlertRulePage() {
       <PageHeader
         className="mb-8"
         title="New rule"
-        description="Define a condition and choose how notifications should be delivered."
+        description="What to watch and where to send it."
       />
       <AlertRuleForm
         apps={appsData.apps.map((item) => item.app)}

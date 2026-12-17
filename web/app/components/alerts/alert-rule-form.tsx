@@ -81,10 +81,7 @@ export function AlertRuleForm(props: AlertRuleFormProps) {
 
   return (
     <div className="max-w-xl space-y-7">
-      <FormSection
-        title="Trigger"
-        description="Choose what Slasha should monitor and when it should alert."
-      >
+      <FormSection title="Trigger">
         <FormField label="Name">
           <Input
             value={draft.name}
@@ -335,10 +332,7 @@ export function AlertRuleForm(props: AlertRuleFormProps) {
         ) : null}
       </FormSection>
 
-      <FormSection
-        title="Delivery"
-        description="Select reusable channels or configure an optional direct action."
-      >
+      <FormSection title="Delivery">
         <FormField label="Channels">
           <AlertChannelMultiSelect
             channels={channels}
@@ -377,10 +371,7 @@ export function AlertRuleForm(props: AlertRuleFormProps) {
         </FormField>
       </FormSection>
 
-      <FormSection
-        title="Behavior"
-        description="Control notification content and repeat frequency."
-      >
+      <FormSection title="Behavior">
         <FormField label="Message template" help="Optional">
           <Textarea
             value={draft.message_template}
@@ -411,7 +402,7 @@ export function AlertRuleForm(props: AlertRuleFormProps) {
           <div>
             <p className="text-[13px] font-medium text-text">Enabled</p>
             <p className="text-[12px] text-text-tertiary">
-              Disabled rules remain saved but are not evaluated.
+              Paused rules aren't checked.
             </p>
           </div>
           <Switch

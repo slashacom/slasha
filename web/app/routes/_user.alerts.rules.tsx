@@ -67,7 +67,7 @@ export default function AlertsRulesPage() {
             icon={Gauge}
             fill
             title="No alert rules yet."
-            subtitle="A rule watches one signal, such as CPU, memory, disk or app health, and notifies a channel when it crosses your threshold."
+            subtitle="Alert when CPU, memory, disk or health crosses a threshold."
             actionLabel="Create rule"
             actionIcon={<Plus className="size-3.5" />}
             actionTo="/alerts/rules/new"

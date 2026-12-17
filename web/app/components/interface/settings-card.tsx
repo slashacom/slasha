@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react';
 import { HStack } from '~/components/interface/stacks';
 import { cn } from '~/utils/classname';
 
@@ -11,6 +12,30 @@ type SettingsCardProps = {
   className?: string;
 };
 
+const SettingsGroupContext = createContext(false);
+
+type SettingsGroupProps = {
+  children: React.ReactNode;
+  className?: string;
+};
+
+export function SettingsGroup(props: SettingsGroupProps) {
+  const { children, className } = props;
+
+  return (
+    <SettingsGroupContext.Provider value={true}>
+      <div
+        className={cn(
+          'min-w-0 divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/60 bg-surface',
+          className
+        )}
+      >
+        {children}
+      </div>
+    </SettingsGroupContext.Provider>
+  );
+}
+
 export function SettingsCard(props: SettingsCardProps) {
   const {
     icon: Icon,
@@ -21,6 +46,33 @@ export function SettingsCard(props: SettingsCardProps) {
     body,
     className,
   } = props;
+  const isRow = useContext(SettingsGroupContext);
+
+  if (isRow) {
+    return (
+      <div className={cn('min-w-0', className)}>
+        <div className="flex items-center justify-between gap-6 px-5 py-4">
+          <div className="min-w-0">
+            <h3 className="text-[14px] font-medium text-text">{title}</h3>
+            {description ? (
+              <p className="mt-0.5 text-pretty text-[13px] leading-5 text-text-tertiary">
+                {description}
+              </p>
+            ) : null}
+          </div>
+          {children || actions ? (
+            <div className="flex shrink-0 items-center gap-2">
+              {children}
+              {actions}
+            </div>
+          ) : null}
+        </div>
+        {body != null ? (
+          <div className="min-w-0 border-t border-border/60">{body}</div>
+        ) : null}
+      </div>
+    );
+  }
 
   if (!title) {
     return (

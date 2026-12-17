@@ -172,10 +172,7 @@ export default function NewApp() {
 
   return (
     <Page>
-      <PageHeader
-        title="New app"
-        description="Give your application a name and choose how to deploy it."
-      />
+      <PageHeader title="New app" description="Name it and pick a source." />
 
       <div className="mt-6">
         <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-7">
@@ -200,7 +197,7 @@ export default function NewApp() {
               <div className="min-h-5">
                 {createApp.isPending ? null : name.trim() === '' ? (
                   <p className="text-xs text-text-tertiary">
-                    Used to generate the slug and git repository name.
+                    Used for the slug and repo name.
                   </p>
                 ) : slugChecking || debouncedName !== name ? (
                   <p className="text-xs text-text-tertiary animate-pulse">
@@ -241,16 +238,10 @@ export default function NewApp() {
                   </option>
                 ))}
               </Select>
-              <p className="text-xs text-text-tertiary">
-                Select the server node where the application will be deployed.
-              </p>
             </div>
           </FormCard>
 
-          <FormCard
-            title="Source"
-            description="Where Slasha pulls the code to build and deploy."
-          >
+          <FormCard title="Source" description="Where the code comes from.">
             <div className="grid grid-cols-3 rounded-lg bg-surface-strong p-0.5">
               {SOURCE_OPTIONS.map((option) => {
                 const Icon = option.icon;
@@ -285,7 +276,7 @@ export default function NewApp() {
                 ) : installations.length === 0 ? (
                   <div className="text-center">
                     <p className="mb-4 text-balance text-sm text-text-secondary">
-                      You haven't connected any GitHub accounts yet.
+                      No GitHub account connected.
                     </p>
                     <Button
                       type="button"
@@ -298,7 +289,7 @@ export default function NewApp() {
                 ) : repositories.length === 0 ? (
                   <div className="text-center py-4">
                     <p className="mb-4 text-balance text-sm text-text-secondary">
-                      No repositories found in your connected installations.
+                      No repositories found.
                     </p>
                     <button
                       type="button"
@@ -368,8 +359,7 @@ export default function NewApp() {
             {source === 'local' && (
               <div>
                 <p className="text-[13px] leading-relaxed text-text-tertiary">
-                  Slasha will host a Git repository for this app. Push to it
-                  over HTTPS or SSH with Git to trigger deployments.
+                  Slasha hosts the repo. Push to deploy.
                 </p>
               </div>
             )}

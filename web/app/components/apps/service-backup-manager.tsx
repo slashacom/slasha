@@ -756,7 +756,7 @@ export function ServiceBackupManager(props: ServiceBackupManagerProps) {
         icon={Archive}
         size="lg"
         title="Backups not supported for Redis."
-        subtitle="Redis operates as an in-memory datastore and cache. Automated snapshots and point-in-time restores are supported for PostgreSQL, MySQL, and MongoDB services."
+        subtitle="Backups are for PostgreSQL, MySQL and MongoDB."
         className="my-1 flex-1"
       />
     );

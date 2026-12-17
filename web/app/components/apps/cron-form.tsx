@@ -208,7 +208,7 @@ export function CronForm(props: CronFormProps) {
           <div>
             <p className="text-[13px] font-medium text-text">Enabled</p>
             <p className="text-[12px] text-text-tertiary">
-              Disabled jobs are saved but never run on their schedule.
+              Paused jobs don't run.
             </p>
           </div>
           <Switch checked={enabled} onCheckedChange={setEnabled} />

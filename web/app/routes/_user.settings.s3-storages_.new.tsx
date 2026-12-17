@@ -40,7 +40,7 @@ export default function NewS3Storage() {
     <div className="max-w-xl">
       <PageHeader
         title="Add S3 storage"
-        description="Connect an S3 bucket or compatible object store (AWS, Cloudflare R2, MinIO, Wasabi) for database snapshots."
+        description="Any S3-compatible bucket for backups."
       />
 
       <div className="mt-6">

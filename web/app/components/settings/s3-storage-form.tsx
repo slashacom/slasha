@@ -181,14 +181,10 @@ export function S3StorageForm(props: S3StorageFormProps) {
                 htmlFor="force_path_style"
                 className="text-[13px] font-medium text-text"
               >
-                Force Path-Style Addressing
+                Path-style URLs
               </Label>
               <p className="text-[12px] text-text-tertiary">
-                Use path-style URLs (
-                <code className="text-text-secondary">endpoint/bucket</code>)
-                instead of virtual-hosted (
-                <code className="text-text-secondary">bucket.endpoint</code>).
-                Required for MinIO, Ceph, and custom local S3 gateways.
+                Needed for MinIO and Ceph.
               </p>
             </div>
             <Switch

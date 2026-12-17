@@ -16,7 +16,7 @@ export function AppList(props: AppListProps) {
         icon={Boxes}
         fill
         title="No apps yet."
-        subtitle="An app is a deployable service with its own repository, domains, and environment. Create one to get started."
+        subtitle="Create one to deploy your first service."
         actionLabel="Create app"
         actionIcon={<Plus className="size-3.5" />}
         actionTo="/apps/new"

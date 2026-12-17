@@ -24,21 +24,21 @@ export default function SettingsLayoutRoute() {
       label: 'Account',
       to: '/settings/account',
       icon: UserOutline18,
-      description: 'Your profile and sign-in credentials.',
+      description: 'Email and password.',
     },
     {
       id: 'connections',
       label: 'Connections',
       to: '/settings/connections',
       icon: PlugOutline18,
-      description: 'Integrations with external services like GitHub.',
+      description: 'GitHub and other services.',
     },
     {
       id: 'ssh-keys',
       label: 'SSH keys',
       to: '/settings/ssh-keys',
       icon: KeyOutline18,
-      description: 'Public keys that can reach your applications over Git.',
+      description: 'Keys for pushing over SSH.',
     },
     ...(isAdmin
       ? [
@@ -47,8 +47,7 @@ export default function SettingsLayoutRoute() {
             label: 'S3 storages',
             to: '/settings/s3-storages',
             icon: CloudOutline18,
-            description:
-              'S3-compatible buckets for offsite database backups and snapshots.',
+            description: 'Buckets for database backups.',
           },
         ]
       : []),

@@ -65,7 +65,7 @@ export function ServicesView(props: ServicesViewProps) {
           fill
           icon={Database}
           title="No services running."
-          subtitle="Provision a database, cache, or queue and attach it to this app with its credentials wired in."
+          subtitle="Add a database, cache or queue. Credentials are wired in."
           actionLabel="Provision service"
           actionIcon={<Plus className="size-3.5" />}
           onAction={() => setProvisionModalOpen(true)}

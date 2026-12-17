@@ -17,7 +17,7 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
         size="sm"
         bordered={false}
         title="No triggers recorded."
-        subtitle="Every delivery attempt for this alert will be listed here."
+        subtitle="Delivery attempts show up here."
         className={className}
       />
     );
@@ -29,7 +29,7 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
         icon={Bell}
         fill
         title="Nothing is being watched yet."
-        subtitle="Alert rules keep an eye on CPU, memory, disk, and app health. Create your first rule and alerts will show up here."
+        subtitle="Create a rule to start getting alerts."
         actionLabel="Create rule"
         actionIcon={<Plus className="size-3.5" />}
         actionTo="/alerts/rules/new"
@@ -45,7 +45,7 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
       icon={ShieldCheck}
       fill
       title="All clear. No alerts."
-      subtitle="Your rules are running. The moment one trips, the alert and its trigger history land here."
+      subtitle="Rules are running. Alerts show up here."
       secondaryLabel="View rules"
       secondaryTo="/alerts/rules"
       className={className}

@@ -122,7 +122,7 @@ export default function AlertIncidentDetailPage() {
 
       <AlertCard
         title="Triggers"
-        description="Click a trigger entry to inspect the full message and payload."
+        description="Click an entry to see its payload."
       >
         {notifications.length === 0 ? (
           <AlertEmptyState type="notifications" />

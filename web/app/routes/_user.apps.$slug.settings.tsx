@@ -35,6 +35,8 @@ import { PageHeader } from '~/components/interface/page-header';
 import { DangerZone } from '~/components/global/danger-zone';
 import { AppTransferOwnershipDialog } from '~/components/apps/app-transfer-ownership-dialog';
 import { AppVisibilityManager } from '~/components/apps/app-visibility-manager';
+import { SettingsGroup } from '~/components/interface/settings-card';
+import { TabActionsProvider } from '~/components/interface/tab-actions';
 import {
   SettingsHeader,
   SettingsLayout,
@@ -190,7 +192,7 @@ export default function AppSettingsPage() {
         <div className="flex-1 overflow-y-auto px-8 py-6">
           <PageHeader
             title="Access Denied"
-            description="You do not have permission to view or manage settings for this application."
+            description="You don't have access to this app's settings."
           />
         </div>
       </div>
@@ -200,130 +202,137 @@ export default function AppSettingsPage() {
   const connection = connectionData.connection;
 
   return (
-    <SettingsLayout
-      nav={
-        <SettingsNav
-          title="App settings"
-          items={sections}
-          activeId={activeSection?.id ?? ''}
-        />
-      }
-    >
-      {activeSection ? (
-        <div className="mb-6">
-          <SettingsHeader
-            title={activeSection.label}
-            description={activeSection.description}
-          />
-        </div>
-      ) : null}
-
-      <div className="space-y-6">
-        {activeSection?.id === 'general' ? (
-          <>
-            <AppNameManager app={app} />
-            {app.source === 'github' ? (
-              <GithubConnectionManager
-                app={app}
-                connection={
-                  connection && 'repository' in connection
-                    ? connection
-                    : undefined
-                }
-              />
-            ) : null}
-            {app.source === 'git' ? (
-              <GitConnectionManager
-                app={app}
-                connection={
-                  connection && 'clone_url' in connection
-                    ? connection
-                    : undefined
-                }
-              />
-            ) : null}
-            <AppRootDirManager app={app} />
-            <AppNodeManager app={app} />
-            <AutoDeployManager app={app} />
-            <AppVisibilityManager app={app} />
-          </>
-        ) : null}
-
-        {activeSection?.id === 'health' ? (
-          <HealthCheckManager appSlug={slug!} />
-        ) : null}
-
-        {activeSection?.id === 'environment' ? (
-          <AppEnvEditor appSlug={slug!} />
-        ) : null}
-
-        {activeSection?.id === 'domains' ? (
-          <DomainManager appSlug={slug!} />
-        ) : null}
-
-        {activeSection?.id === 'storage' ? (
-          <>
-            <StorageManager appSlug={slug!} />
-            <BackupManager appSlug={slug!} />
-          </>
-        ) : null}
-
-        {activeSection?.id === 'members' ? (
-          <AppMembersManager appSlug={slug!} appName={app.name} />
-        ) : null}
-
-        {activeSection?.id === 'danger' ? (
-          <DangerZone
-            showHeading={false}
-            description="Actions with significant impact on your application."
-            items={[
-              {
-                title: 'Transfer ownership',
-                description: 'Give this app to another user.',
-                label: 'Transfer ownership',
-                color: 'neutral',
-                onAction: () => setShowTransferConfirm(true),
-              },
-              {
-                title: 'Delete app',
-                description: 'Permanent. Cannot be undone.',
-                label: 'Delete app',
-                color: 'error',
-                onAction: () => setShowDeleteConfirm(true),
-              },
-            ]}
-          />
-        ) : null}
-      </div>
-
-      <AppTransferOwnershipDialog
-        open={showTransferConfirm}
-        onOpenChange={setShowTransferConfirm}
-        appSlug={app.slug}
-        appName={app.name}
-      />
-
-      <ConfirmationDialog
-        open={showDeleteConfirm}
-        onOpenChange={setShowDeleteConfirm}
-        title="Delete Application"
-        description={`Deleting ${app.name} is permanent. Its containers, deployments, services and volumes go with it.`}
-        confirmLabel="Delete application"
-        confirmText={app.slug}
-        isPending={deleteApp.isPending}
-        onConfirm={async () => {
-          try {
-            await deleteApp.mutateAsync(app.slug);
-            toast.success('Application deleted successfully');
-            queryClient.invalidateQueries({ queryKey: ['apps'] });
-            setShowDeleteConfirm(false);
-            navigate('/apps');
-          } catch (err: any) {
-            toast.error(err?.message || 'Failed to delete application');
-            setShowDeleteConfirm(false);
+    <TabActionsProvider>
+      {(slot) => (
+        <SettingsLayout
+          nav={
+            <SettingsNav
+              title="App settings"
+              items={sections}
+              activeId={activeSection?.id ?? ''}
+            />
           }
-        }}
-      />
-    </SettingsLayout>
+        >
+          {activeSection ? (
+            <div className="mb-6">
+              <SettingsHeader
+                title={activeSection.label}
+                description={activeSection.description}
+                actions={slot}
+              />
+            </div>
+          ) : null}
+
+          <div className="space-y-6">
+            {activeSection?.id === 'general' ? (
+              <>
+                <SettingsGroup>
+                  <AppNameManager app={app} />
+                  <AppRootDirManager app={app} />
+                  <AppNodeManager app={app} />
+                  <AutoDeployManager app={app} />
+                </SettingsGroup>
+                {app.source === 'github' ? (
+                  <GithubConnectionManager
+                    app={app}
+                    connection={
+                      connection && 'repository' in connection
+                        ? connection
+                        : undefined
+                    }
+                  />
+                ) : null}
+                {app.source === 'git' ? (
+                  <GitConnectionManager
+                    app={app}
+                    connection={
+                      connection && 'clone_url' in connection
+                        ? connection
+                        : undefined
+                    }
+                  />
+                ) : null}
+                <AppVisibilityManager app={app} />
+              </>
+            ) : null}
+
+            {activeSection?.id === 'health' ? (
+              <HealthCheckManager appSlug={slug!} />
+            ) : null}
+
+            {activeSection?.id === 'environment' ? (
+              <AppEnvEditor appSlug={slug!} />
+            ) : null}
+
+            {activeSection?.id === 'domains' ? (
+              <DomainManager appSlug={slug!} />
+            ) : null}
+
+            {activeSection?.id === 'storage' ? (
+              <>
+                <StorageManager appSlug={slug!} />
+                <BackupManager appSlug={slug!} />
+              </>
+            ) : null}
+
+            {activeSection?.id === 'members' ? (
+              <AppMembersManager appSlug={slug!} appName={app.name} />
+            ) : null}
+
+            {activeSection?.id === 'danger' ? (
+              <DangerZone
+                showHeading={false}
+                description="Actions with significant impact on your application."
+                items={[
+                  {
+                    title: 'Transfer ownership',
+                    description: 'Give this app to another user.',
+                    label: 'Transfer ownership',
+                    color: 'neutral',
+                    onAction: () => setShowTransferConfirm(true),
+                  },
+                  {
+                    title: 'Delete app',
+                    description: 'Permanent. Cannot be undone.',
+                    label: 'Delete app',
+                    color: 'error',
+                    onAction: () => setShowDeleteConfirm(true),
+                  },
+                ]}
+              />
+            ) : null}
+          </div>
+
+          <AppTransferOwnershipDialog
+            open={showTransferConfirm}
+            onOpenChange={setShowTransferConfirm}
+            appSlug={app.slug}
+            appName={app.name}
+          />
+
+          <ConfirmationDialog
+            open={showDeleteConfirm}
+            onOpenChange={setShowDeleteConfirm}
+            title="Delete Application"
+            description={`Deleting ${app.name} is permanent. Its containers, deployments, services and volumes go with it.`}
+            confirmLabel="Delete application"
+            confirmText={app.slug}
+            isPending={deleteApp.isPending}
+            onConfirm={async () => {
+              try {
+                await deleteApp.mutateAsync(app.slug);
+                toast.success('Application deleted successfully');
+                queryClient.invalidateQueries({ queryKey: ['apps'] });
+                setShowDeleteConfirm(false);
+                navigate('/apps');
+              } catch (err: any) {
+                toast.error(err?.message || 'Failed to delete application');
+                setShowDeleteConfirm(false);
+              }
+            }}
+          />
+        </SettingsLayout>
+      )}
+    </TabActionsProvider>
   );
 }

@@ -52,7 +52,7 @@ export function AppNameManager(props: AppNameManagerProps) {
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="App Name"
-          className="w-64"
+          className="w-56"
         />
         <Button
           label="Save"

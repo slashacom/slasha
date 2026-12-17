@@ -186,7 +186,7 @@ export function NodeForm({
                 onChange={(e) => setUser(e.target.value)}
               />
               <p className="text-xs text-text-tertiary">
-                The user account with passwordless sudo access.
+                Needs passwordless sudo.
               </p>
             </div>
 

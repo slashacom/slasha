@@ -1,3 +1,4 @@
+import { TabActions } from '~/components/interface/tab-actions';
 import { useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import {
@@ -425,18 +426,15 @@ export function AppMembersManager(props: AppMembersManagerProps) {
 
   return (
     <>
-      <SettingsCard
-        actions={
-          <Button
-            color="neutral"
-            size="sm"
-            icon={<Plus className="size-3.5" />}
-            label="Add member"
-            onClick={handleOpenAdd}
-          />
-        }
-        body={body}
-      />
+      <SettingsCard body={body} />
+      <TabActions>
+        <Button
+          size="sm"
+          icon={<Plus className="size-3.5" />}
+          label="Add member"
+          onClick={handleOpenAdd}
+        />
+      </TabActions>
 
       {/* Add Member Dialog */}
       <Dialog open={addModalOpen} onOpenChange={setAddModalOpen}>

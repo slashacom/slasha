@@ -52,7 +52,7 @@ export default function NodeSettingsTab() {
           <>
             <div className="max-w-3xl">
               <DangerZone
-                description="Destructive actions for this node."
+                description="Can't be undone."
                 actionTitle="Delete this node"
                 actionDescription="Once you delete a node, there is no going back. This will delete the node and run a teardown script. Please be certain."
                 actionLabel="Delete Node"

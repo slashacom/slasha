@@ -67,13 +67,12 @@ export function AppEnvEditor(props: AppEnvEditorProps) {
       });
       if (!runningDeployment) {
         toast.success('Environment variables saved', {
-          description: 'They take effect on the next deployment.',
+          description: 'Applied on the next deploy.',
         });
       } else {
         const deploymentId = runningDeployment.id;
         toast.success('Environment variables saved', {
-          description:
-            'The running deployment still has the old values. Apply them now, or they take effect on the next deployment.',
+          description: 'Apply now, or they apply on the next deploy.',
           duration: 15000,
           action: {
             label: 'Apply now',

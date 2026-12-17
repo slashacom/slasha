@@ -42,7 +42,7 @@ export default function NewNodePage() {
     <Page>
       <PageHeader
         title="Connect Node"
-        description="Connect a remote node to use as a server for app deployments. Slasha will connect via SSH and automatically provision it."
+        description="A server Slasha provisions over SSH."
       />
 
       <div className="mt-6">

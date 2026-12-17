@@ -61,7 +61,7 @@ export default function UsersPage() {
     <Page>
       <PageHeader
         title="Users"
-        description="Manage who has access to this instance."
+        description="Who can access this instance."
         actions={
           <Button
             label="Add user"
@@ -83,7 +83,7 @@ export default function UsersPage() {
             icon={Users}
             fill
             title="No users yet."
-            subtitle="Invite teammates so they can deploy apps and respond to alerts alongside you."
+            subtitle="Add teammates to share deploys and alerts."
             actionLabel="Add user"
             actionIcon={<PlusIcon className="size-3.5" />}
             actionTo="/users/new"

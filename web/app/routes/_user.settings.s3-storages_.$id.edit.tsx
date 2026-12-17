@@ -54,7 +54,7 @@ export default function EditS3Storage() {
     <div className="max-w-xl">
       <PageHeader
         title={`Edit ${data.storage.name}`}
-        description="Update S3 endpoint, credentials, or addressing style."
+        description="Endpoint, credentials and addressing."
       />
 
       <div className="mt-6">

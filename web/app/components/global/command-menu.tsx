@@ -100,7 +100,7 @@ export function CommandMenu(props: CommandMenuProps) {
       open={open}
       onOpenChange={onOpenChange}
       title="Command menu"
-      description="Search for a page, an app, or an action."
+      description="Pages, apps and actions."
     >
       <CommandInput placeholder="Search pages, apps and actions..." />
       <CommandList>

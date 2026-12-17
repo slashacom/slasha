@@ -356,7 +356,7 @@ export function GithubConnectionManager(props: Props) {
         open={isDisconnectDialogOpen}
         onOpenChange={setIsDisconnectDialogOpen}
         title="Disconnect Repository"
-        description="Are you sure you want to disconnect this repository?"
+        description="Pushes will stop deploying."
         confirmLabel="Disconnect"
         onConfirm={handleDisconnect}
       />

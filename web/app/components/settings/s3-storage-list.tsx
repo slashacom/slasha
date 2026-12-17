@@ -20,7 +20,7 @@ export function S3StorageList(props: S3StorageListProps) {
           icon={Cloud}
           fill
           title="No S3 storages configured."
-          subtitle="Add an S3-compatible storage bucket (AWS S3, Cloudflare R2, MinIO, Wasabi) to store automated database backups."
+          subtitle="Add an S3-compatible bucket for backups."
           actionLabel="Add your first storage"
           onAction={onAddFirst}
         />

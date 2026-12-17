@@ -57,7 +57,7 @@ export default function AppScalingPage() {
         fill
         icon={Layers}
         title="App is not running."
-        subtitle="Scaling controls unlock once a deployment is live. Deploy the app to manage process replicas."
+        subtitle="Available once a deployment is live."
         actionLabel="View deployments"
         actionColor="neutral"
         actionTo={`/apps/${slug}/deployments`}

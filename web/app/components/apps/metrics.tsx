@@ -57,7 +57,7 @@ export function AppMetricsView(props: AppMetricsViewProps) {
 
       <div className="custom-scrollbar flex flex-1 flex-col overflow-y-auto px-8 py-6">
         {metrics.length === 0 ? (
-          <MetricsEmptyState description="System metrics are collected every 10 seconds. Graphs will begin appearing shortly." />
+          <MetricsEmptyState description="Collected every 10s. Graphs appear shortly." />
         ) : (
           <VStack space={6}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

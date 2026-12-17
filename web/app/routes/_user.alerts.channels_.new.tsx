@@ -10,7 +10,7 @@ export default function NewAlertChannelPage() {
       <PageHeader
         className="mb-8"
         title="New channel"
-        description="Add a reusable destination for alert notifications."
+        description="Where alerts are sent."
       />
       <AlertChannelForm
         onCancel={() => navigate('/alerts/channels')}

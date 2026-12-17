@@ -58,7 +58,7 @@ export function AppRootDirManager(props: AppRootDirManagerProps) {
           value={rootDir}
           onChange={(event) => setRootDir(event.target.value)}
           disabled={isLoading}
-          className="w-64"
+          className="w-56"
         >
           {allDirectories.map((dir) => (
             <option key={dir} value={dir}>

@@ -19,7 +19,7 @@ export function SshKeyList(props: SshKeyListProps) {
           icon={KeyIcon}
           fill
           title="No SSH keys yet."
-          subtitle="Add a public key to push code and reach your applications over Git via SSH."
+          subtitle="Add one to push over SSH."
           actionLabel="Add your first key"
           onAction={onAddFirst}
         />

@@ -1,3 +1,4 @@
+import { TabActions } from '~/components/interface/tab-actions';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -186,12 +187,13 @@ export function DomainManager(props: DomainManagerProps) {
   );
 
   return (
-    <SettingsCard
-      actions={
-        domains.length > 0 ? (
+    <>
+      <SettingsCard body={body} />
+      <TabActions>
+        {domains.length > 0 ? (
           <Button
             label="Recheck"
-            variant="ghost"
+            color="neutral"
             size="sm"
             onClick={() => refetchHealth()}
             isDisabled={healthFetching}
@@ -201,10 +203,9 @@ export function DomainManager(props: DomainManagerProps) {
               />
             }
           />
-        ) : null
-      }
-      body={body}
-    />
+        ) : null}
+      </TabActions>
+    </>
   );
 }
 

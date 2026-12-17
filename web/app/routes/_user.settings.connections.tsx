@@ -125,7 +125,7 @@ function EnabledGithubConnections() {
             size="sm"
             bordered={false}
             title="No GitHub accounts connected yet."
-            subtitle="Connect an account to deploy straight from your repositories."
+            subtitle="Deploy straight from your repos."
             actionLabel="Connect GitHub account"
             actionColor="neutral"
             onAction={handleConnect}
@@ -174,7 +174,7 @@ function EnabledGithubConnections() {
         open={disconnectId !== null}
         onOpenChange={(open) => !open && setDisconnectId(null)}
         title="Disconnect GitHub Installation"
-        description="Are you sure you want to disconnect this GitHub installation? This may affect apps using it."
+        description="Apps using it will stop syncing."
         confirmLabel="Disconnect"
         onConfirm={handleDisconnect}
       />
@@ -319,7 +319,7 @@ function GithubAppSetupManager() {
         open={isDeleteDialogOpen}
         onOpenChange={setIsDeleteDialogOpen}
         title="Delete GitHub App Setup"
-        description="Are you sure you want to delete the GitHub App configuration?"
+        description="GitHub deploys stop working until it's set up again."
         confirmLabel="Delete"
         onConfirm={handleDelete}
       />

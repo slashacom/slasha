@@ -58,7 +58,7 @@ export default function AppCronsPage() {
             icon={Clock}
             fill
             title="No scheduled jobs yet."
-            subtitle="Cron jobs run a command against this app on a recurring schedule, like backups, digests and cleanups."
+            subtitle="Run a command on a schedule."
             actionLabel="Create job"
             actionIcon={<Plus className="size-3.5" />}
             actionTo={`/apps/${slug}/crons/new`}
