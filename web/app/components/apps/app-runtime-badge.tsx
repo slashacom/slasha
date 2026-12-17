@@ -1,14 +1,12 @@
-import {
-  CheckCircle2,
-  CircleDashed,
-  Loader2,
-  XCircle,
-  Database,
-  Activity,
-  RefreshCw,
-  Trash2,
-  type LucideIcon,
-} from 'lucide-react';
+import type { IconComponent } from '~/components/icons/types';
+import { ChartActivityOutline18 } from '~/components/icons/nucleo/ChartActivityOutline18';
+import { CircleCheckOutline18 } from '~/components/icons/nucleo/CircleCheckOutline18';
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
+import { CircleXmarkOutline18 } from '~/components/icons/nucleo/CircleXmarkOutline18';
+import { DatabaseOutline18 } from '~/components/icons/nucleo/DatabaseOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import type { AppRuntimeStatus } from '~/queries/apps';
 import { cn } from '~/utils/classname';
 
@@ -18,50 +16,50 @@ type AppRuntimeBadgeProps = {
 
 const STATUS_STYLES: Record<
   AppRuntimeStatus,
-  { label: string; icon: LucideIcon; className: string; spin?: boolean }
+  { label: string; icon: IconComponent; className: string; spin?: boolean }
 > = {
   running: {
     label: 'Live',
-    icon: CheckCircle2,
+    icon: CircleCheckOutline18,
     className: 'bg-emerald-400/10 text-emerald-400',
   },
   deploying: {
     label: 'Deploying',
-    icon: Loader2,
+    icon: LoaderOutline18,
     className: 'bg-sky-400/10 text-sky-400',
     spin: true,
   },
   failed: {
     label: 'Failed',
-    icon: XCircle,
+    icon: CircleXmarkOutline18,
     className: 'bg-red-400/10 text-red-400',
   },
   idle: {
     label: 'Idle',
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     className: 'bg-white/[0.06] text-text-tertiary',
   },
   migrating: {
     label: 'Migrating',
-    icon: Database,
+    icon: DatabaseOutline18,
     className: 'bg-purple-400/10 text-purple-400',
     spin: false,
   },
   scaling: {
     label: 'Scaling',
-    icon: Activity,
+    icon: ChartActivityOutline18,
     className: 'bg-indigo-400/10 text-indigo-400',
     spin: false,
   },
   syncing: {
     label: 'Syncing',
-    icon: RefreshCw,
+    icon: RefreshClockwiseOutline18,
     className: 'bg-amber-400/10 text-amber-400',
     spin: true,
   },
   purging: {
     label: 'Purging',
-    icon: Trash2,
+    icon: TrashOutline18,
     className: 'bg-rose-400/10 text-rose-400',
     spin: false,
   },

@@ -1,6 +1,9 @@
+import { GaugeOutline18 } from '~/components/icons/nucleo/GaugeOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { useMemo, useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Gauge, Plus, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AlertStatusBadge } from '~/components/alerts/alert-status-badge';
 import {
@@ -53,7 +56,7 @@ export default function AlertsRulesPage() {
           to="/alerts/rules/new"
           label="New rule"
           size="sm"
-          icon={<Plus className="size-3.5" />}
+          icon={<PlusOutline18 className="size-3.5" />}
         />
       </TabActions>
 
@@ -64,12 +67,12 @@ export default function AlertsRulesPage() {
       <div className="mt-6 flex flex-1 flex-col">
         {rulesData.rules.length === 0 ? (
           <EmptyPage
-            icon={Gauge}
+            icon={GaugeOutline18}
             fill
             title="No alert rules yet."
             subtitle="Alert when CPU, memory, disk or health crosses a threshold."
             actionLabel="Create rule"
-            actionIcon={<Plus className="size-3.5" />}
+            actionIcon={<PlusOutline18 className="size-3.5" />}
             actionTo="/alerts/rules/new"
             secondaryLabel={
               channelsData.channels.length === 0 ? 'Add a channel' : undefined
@@ -119,12 +122,12 @@ export default function AlertsRulesPage() {
                       actions={[
                         {
                           label: 'Edit rule',
-                          icon: Pencil,
+                          icon: PencilOutline18,
                           to: `/alerts/rules/${rule.id}/edit`,
                         },
                         {
                           label: 'Delete rule',
-                          icon: Trash2,
+                          icon: TrashOutline18,
                           isDestructive: true,
                           onClick: () => setRuleToDelete(rule),
                         },

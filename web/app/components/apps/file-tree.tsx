@@ -1,5 +1,9 @@
+import { ChevronRightOutline18 } from '~/components/icons/nucleo/ChevronRightOutline18';
+import { FolderOpenOutline18 } from '~/components/icons/nucleo/FolderOpenOutline18';
+import { FolderOutline18 } from '~/components/icons/nucleo/FolderOutline18';
+import { MagnifierOutline18 } from '~/components/icons/nucleo/MagnifierOutline18';
+import { XmarkOutline18 } from '~/components/icons/nucleo/XmarkOutline18';
 import { useMemo, useState } from 'react';
-import { ChevronRight, Folder, FolderOpen, Search, X } from 'lucide-react';
 import { cn } from '~/utils/classname';
 import { getFileIcon } from '~/utils/file-icon';
 import type { FileTreeNode } from '~/queries/files';
@@ -57,7 +61,7 @@ function TreeNode(props: TreeNodeProps) {
             aria-label={isExpanded ? 'Collapse folder' : 'Expand folder'}
             className="relative z-10 flex size-4 shrink-0 items-center justify-center text-text-tertiary hover:text-text before:absolute before:-inset-1.5 before:content-['']"
           >
-            <ChevronRight
+            <ChevronRightOutline18
               className={cn(
                 'size-3 transition-transform',
                 isExpanded && 'rotate-90'
@@ -70,9 +74,9 @@ function TreeNode(props: TreeNodeProps) {
         <div className="pointer-events-none relative flex min-w-0 flex-1 items-center gap-1.5 pl-1 group-hover:text-text">
           {isDir ? (
             isExpanded ? (
-              <FolderOpen className="size-3.5 shrink-0 text-text-secondary" />
+              <FolderOpenOutline18 className="size-3.5 shrink-0 text-text-secondary" />
             ) : (
-              <Folder className="size-3.5 shrink-0 text-text-tertiary" />
+              <FolderOutline18 className="size-3.5 shrink-0 text-text-tertiary" />
             )
           ) : FileIcon ? (
             <FileIcon className="size-3.5 shrink-0 text-text-tertiary" />
@@ -158,7 +162,7 @@ export function FileTree(props: FileTreeProps) {
     <div className="flex w-64 shrink-0 flex-col border-r border-border">
       <div className="px-3 pt-3 pb-2">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-text-tertiary" />
+          <MagnifierOutline18 className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-text-tertiary" />
           <input
             type="text"
             value={query}
@@ -176,7 +180,7 @@ export function FileTree(props: FileTreeProps) {
               className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-text-tertiary hover:bg-white/[0.06] hover:text-text"
               aria-label="Clear search"
             >
-              <X className="size-3" />
+              <XmarkOutline18 className="size-3" />
             </button>
           )}
         </div>

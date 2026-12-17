@@ -1,5 +1,5 @@
+import { FolderOutline18 } from '~/components/icons/nucleo/FolderOutline18';
 import { useMemo } from 'react';
-import { Folder } from 'lucide-react';
 import { getFileIcon } from '~/utils/file-icon';
 import type { FileTreeNode } from '~/queries/files';
 import { PathBreadcrumb } from './path-breadcrumb';
@@ -41,7 +41,7 @@ export function FolderViewer(props: FolderViewerProps) {
           <ul className="divide-y divide-border">
             {children.map((child) => {
               const isDir = child.node_type === 'directory';
-              const Icon = isDir ? Folder : getFileIcon(child.name);
+              const Icon = isDir ? FolderOutline18 : getFileIcon(child.name);
               return (
                 <li key={child.path}>
                   <button

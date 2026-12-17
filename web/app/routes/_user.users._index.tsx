@@ -1,8 +1,11 @@
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
+import { UsersOutline18 } from '~/components/icons/nucleo/UsersOutline18';
 import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
-import { Pencil, PlusIcon, Trash2, Users } from 'lucide-react';
 import { Page } from '~/components/global/page';
 import { Button } from '~/components/interface/button';
 import { ConfirmationDialog } from '~/components/interface/confirmation-dialog';
@@ -65,7 +68,7 @@ export default function UsersPage() {
         actions={
           <Button
             label="Add user"
-            icon={<PlusIcon className="size-4" />}
+            icon={<PlusOutline18 className="size-4" />}
             onClick={() => navigate('/users/new')}
           />
         }
@@ -80,12 +83,12 @@ export default function UsersPage() {
       >
         {usersData.users.length === 0 ? (
           <EmptyPage
-            icon={Users}
+            icon={UsersOutline18}
             fill
             title="No users yet."
             subtitle="Add teammates to share deploys and alerts."
             actionLabel="Add user"
-            actionIcon={<PlusIcon className="size-3.5" />}
+            actionIcon={<PlusOutline18 className="size-3.5" />}
             actionTo="/users/new"
           />
         ) : (
@@ -120,7 +123,7 @@ export default function UsersPage() {
                     actions={[
                       {
                         label: 'Edit user',
-                        icon: Pencil,
+                        icon: PencilOutline18,
                         to: `/users/${user.id}/edit`,
                       },
                       ...(user.id === me.user?.id
@@ -128,7 +131,7 @@ export default function UsersPage() {
                         : [
                             {
                               label: 'Delete user',
-                              icon: Trash2,
+                              icon: TrashOutline18,
                               isDestructive: true,
                               isDisabled: deleteUser.isPending,
                               onClick: () => setPendingDelete(user),

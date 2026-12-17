@@ -1,4 +1,5 @@
-import { KeyIcon, Trash2Icon } from 'lucide-react';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import type { SshKey } from '~/models/ssh-key';
 import { formatDate } from '~/utils/date';
 import { TableRowActions } from '~/components/interface/table-row-actions';
@@ -14,7 +15,7 @@ export function SshKeyRow(props: SshKeyRowProps) {
     <tr className="group transition-colors hover:bg-white/[0.01]">
       <td className="py-4 pr-4 align-top">
         <div className="flex items-center gap-2.5">
-          <KeyIcon className="size-3.5 text-text-tertiary" />
+          <KeyOutline18 className="size-3.5 text-text-tertiary" />
           <span className="font-medium text-text">{sshKey.name}</span>
         </div>
       </td>
@@ -31,7 +32,7 @@ export function SshKeyRow(props: SshKeyRowProps) {
           actions={[
             {
               label: 'Delete key',
-              icon: Trash2Icon,
+              icon: TrashOutline18,
               isDestructive: true,
               onClick: () => onDelete(sshKey),
             },

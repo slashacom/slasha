@@ -1,14 +1,12 @@
+import { ArrowRotateAnticlockwiseOutline18 } from '~/components/icons/nucleo/ArrowRotateAnticlockwiseOutline18';
+import { ChevronMaximizeDiagonalOutline18 } from '~/components/icons/nucleo/ChevronMaximizeDiagonalOutline18';
+import { ChevronMinimizeDiagonalOutline18 } from '~/components/icons/nucleo/ChevronMinimizeDiagonalOutline18';
+import { SquareTerminalOutline18 } from '~/components/icons/nucleo/SquareTerminalOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Terminal } from '@xterm/xterm';
 import type { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
-import {
-  Maximize2,
-  Minimize2,
-  RotateCcw,
-  SquareTerminal,
-  Trash2,
-} from 'lucide-react';
 import { Button } from '~/components/interface/button';
 import { HStack } from '~/components/interface/stacks';
 import { TabActions } from '~/components/interface/tab-actions';
@@ -386,7 +384,9 @@ export function NodeConsole({ node }: NodeConsoleProps) {
                 size="sm"
                 color="neutral"
                 onClick={handleReconnect}
-                icon={<RotateCcw className="size-3.5" />}
+                icon={
+                  <ArrowRotateAnticlockwiseOutline18 className="size-3.5" />
+                }
                 label="Reconnect"
               />
             )}
@@ -395,7 +395,7 @@ export function NodeConsole({ node }: NodeConsoleProps) {
               variant="ghost"
               color="neutral"
               onClick={handleClear}
-              icon={<Trash2 className="size-3.5" />}
+              icon={<TrashOutline18 className="size-3.5" />}
               label="Clear"
             />
             <Button
@@ -403,7 +403,7 @@ export function NodeConsole({ node }: NodeConsoleProps) {
               variant="ghost"
               color="neutral"
               onClick={toggleFullscreen}
-              icon={<Maximize2 className="size-3.5" />}
+              icon={<ChevronMaximizeDiagonalOutline18 className="size-3.5" />}
               label="Fullscreen"
             />
           </HStack>
@@ -417,7 +417,7 @@ export function NodeConsole({ node }: NodeConsoleProps) {
           className="h-11 shrink-0 border-b border-border bg-surface/50 px-4 select-none"
         >
           <HStack space={3} alignItems="center">
-            <SquareTerminal className="size-4 text-text-tertiary" />
+            <SquareTerminalOutline18 className="size-4 text-text-tertiary" />
             <span className="text-[12px] font-medium text-text">
               {node.name}
             </span>
@@ -435,7 +435,9 @@ export function NodeConsole({ node }: NodeConsoleProps) {
                     size="sm"
                     color="neutral"
                     onClick={handleReconnect}
-                    icon={<RotateCcw className="size-3.5" />}
+                    icon={
+                      <ArrowRotateAnticlockwiseOutline18 className="size-3.5" />
+                    }
                   />
                 </TooltipTrigger>
                 <TooltipContent>Reconnect console</TooltipContent>
@@ -448,7 +450,7 @@ export function NodeConsole({ node }: NodeConsoleProps) {
                   variant="ghost"
                   color="neutral"
                   onClick={handleClear}
-                  icon={<Trash2 className="size-3.5" />}
+                  icon={<TrashOutline18 className="size-3.5" />}
                 />
               </TooltipTrigger>
               <TooltipContent>Clear console output</TooltipContent>
@@ -462,9 +464,9 @@ export function NodeConsole({ node }: NodeConsoleProps) {
                   onClick={toggleFullscreen}
                   icon={
                     isFullscreen ? (
-                      <Minimize2 className="size-3.5" />
+                      <ChevronMinimizeDiagonalOutline18 className="size-3.5" />
                     ) : (
-                      <Maximize2 className="size-3.5" />
+                      <ChevronMaximizeDiagonalOutline18 className="size-3.5" />
                     )
                   }
                 />

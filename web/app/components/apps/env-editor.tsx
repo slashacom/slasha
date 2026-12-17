@@ -1,5 +1,6 @@
+import { FloppyDiskOutline18 } from '~/components/icons/nucleo/FloppyDiskOutline18';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
 import { useState, useEffect, useMemo, type ReactNode } from 'react';
-import { Save, KeyRound } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '~/components/interface/button';
@@ -148,7 +149,7 @@ export function EnvEditor(props: EnvEditorProps) {
             {!readOnly && (
               <Button
                 label="Save changes"
-                icon={<Save className="size-4" />}
+                icon={<FloppyDiskOutline18 className="size-4" />}
                 onClick={handleSave}
                 isLoading={isSaving}
                 size="sm"
@@ -166,7 +167,7 @@ export function EnvEditor(props: EnvEditorProps) {
 
   return (
     <SettingsCard
-      icon={KeyRound}
+      icon={KeyOutline18}
       title={title ?? undefined}
       description={title ? description : undefined}
       body={body}

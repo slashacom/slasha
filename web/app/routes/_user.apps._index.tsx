@@ -1,6 +1,6 @@
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
-import { PlusIcon } from 'lucide-react';
 import { Page } from '~/components/global/page';
 import { Button } from '~/components/interface/button';
 import { AppList } from '~/components/apps/app-list';
@@ -24,7 +24,7 @@ export default function AppsIndex() {
         actions={
           <Button
             label="New app"
-            icon={<PlusIcon className="size-4" />}
+            icon={<PlusOutline18 className="size-4" />}
             onClick={() => navigate('/apps/new')}
           />
         }

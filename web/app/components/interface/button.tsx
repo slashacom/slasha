@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
 import { forwardRef } from 'react';
 import { Link } from 'react-router';
 import { cn } from '~/utils/classname';
@@ -83,7 +83,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     if (to) {
       return (
         <Link to={to} className={classes} target={target}>
-          {isLoading && <LoaderCircle className={loaderClasses} />}
+          {isLoading && <LoaderOutline18 className={loaderClasses} />}
           {!isLoading && (
             <>
               {icon}
@@ -103,7 +103,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={classes}
         {...rest}
       >
-        {isLoading && <LoaderCircle className={loaderClasses} />}
+        {isLoading && <LoaderOutline18 className={loaderClasses} />}
         {!isLoading && (
           <>
             {icon}

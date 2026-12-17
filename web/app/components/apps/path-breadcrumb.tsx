@@ -1,4 +1,5 @@
-import { ChevronRight, Folder } from 'lucide-react';
+import { ChevronRightOutline18 } from '~/components/icons/nucleo/ChevronRightOutline18';
+import { FolderOutline18 } from '~/components/icons/nucleo/FolderOutline18';
 import { getFileIcon } from '~/utils/file-icon';
 
 type PathBreadcrumbProps = {
@@ -12,7 +13,7 @@ export function PathBreadcrumb(props: PathBreadcrumbProps) {
   const segments = path.split('/').filter(Boolean);
   const lastIdx = segments.length - 1;
   const lastName = segments[lastIdx] ?? '';
-  const LeadingIcon = isDirectory ? Folder : getFileIcon(lastName);
+  const LeadingIcon = isDirectory ? FolderOutline18 : getFileIcon(lastName);
 
   return (
     <div className="flex min-w-0 items-center gap-1 text-[12px]">
@@ -38,7 +39,7 @@ export function PathBreadcrumb(props: PathBreadcrumbProps) {
               </button>
             )}
             {!isLast && (
-              <ChevronRight className="size-3 shrink-0 text-text-tertiary/60" />
+              <ChevronRightOutline18 className="size-3 shrink-0 text-text-tertiary/60" />
             )}
           </div>
         );

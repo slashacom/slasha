@@ -1,4 +1,6 @@
-import { Bell, Plus, ShieldCheck } from 'lucide-react';
+import { BellOutline18 } from '~/components/icons/nucleo/BellOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { ShieldCheckOutline18 } from '~/components/icons/nucleo/ShieldCheckOutline18';
 import { EmptyPage } from '~/components/global/empty-page';
 
 type AlertEmptyStateProps = {
@@ -13,7 +15,7 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
   if (type === 'notifications') {
     return (
       <EmptyPage
-        icon={Bell}
+        icon={BellOutline18}
         size="sm"
         bordered={false}
         title="No triggers recorded."
@@ -26,12 +28,12 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
   if (!hasRules) {
     return (
       <EmptyPage
-        icon={Bell}
+        icon={BellOutline18}
         fill
         title="Nothing is being watched yet."
         subtitle="Create a rule to start getting alerts."
         actionLabel="Create rule"
-        actionIcon={<Plus className="size-3.5" />}
+        actionIcon={<PlusOutline18 className="size-3.5" />}
         actionTo="/alerts/rules/new"
         secondaryLabel="Add a channel"
         secondaryTo="/alerts/channels/new"
@@ -42,7 +44,7 @@ export function AlertEmptyState(props: AlertEmptyStateProps) {
 
   return (
     <EmptyPage
-      icon={ShieldCheck}
+      icon={ShieldCheckOutline18}
       fill
       title="All clear. No alerts."
       subtitle="Rules are running. Alerts show up here."

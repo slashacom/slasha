@@ -1,4 +1,4 @@
-import { GripVertical } from 'lucide-react';
+import { GripDotsVerticalOutline18 } from '~/components/icons/nucleo/GripDotsVerticalOutline18';
 import { Group, Panel, Separator } from 'react-resizable-panels';
 import type { Orientation } from 'react-resizable-panels';
 import { cn } from '~/utils/classname';
@@ -39,7 +39,7 @@ const ResizableHandle = (
     >
       {withHandle && (
         <div className="z-10 flex h-[30px] w-3 items-center justify-center rounded-sm bg-gray-200 text-black hover:bg-gray-300">
-          <GripVertical className="size-5" />
+          <GripDotsVerticalOutline18 className="size-5" />
         </div>
       )}
     </Separator>

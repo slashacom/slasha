@@ -1,5 +1,5 @@
+import { TerminalOutline18 } from '~/components/icons/nucleo/TerminalOutline18';
 import { useParams } from 'react-router';
-import { Terminal } from 'lucide-react';
 import { LogStream } from '~/components/global/log-stream';
 
 export default function NodeLogsTab() {

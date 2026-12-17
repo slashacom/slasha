@@ -1,7 +1,7 @@
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
 import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
-import { PlusIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '~/components/interface/button';
 import { ConfirmationDialog } from '~/components/interface/confirmation-dialog';
@@ -53,7 +53,7 @@ export default function S3Storages() {
         <Button
           label="Add storage"
           size="sm"
-          icon={<PlusIcon className="size-3.5" />}
+          icon={<PlusOutline18 className="size-3.5" />}
           onClick={() => navigate('/settings/s3-storages/new')}
         />
       </TabActions>

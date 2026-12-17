@@ -1,5 +1,5 @@
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
 import { useQueryClient } from '@tanstack/react-query';
-import { GitBranch } from 'lucide-react';
 import { toast } from 'sonner';
 import { useUpdateAppSettings } from '~/queries/apps';
 import type { App } from '~/models/app';
@@ -30,7 +30,7 @@ export function AutoDeployManager(props: AutoDeployManagerProps) {
 
   return (
     <SettingsCard
-      icon={GitBranch}
+      icon={CodeBranchOutline18}
       title="Auto-deploy"
       description={
         <>

@@ -1,9 +1,9 @@
-import type { LucideIcon } from 'lucide-react';
+import type { IconComponent } from '~/components/icons/types';
 import { HStack, VStack } from '~/components/interface/stacks';
 import { cn } from '~/utils/classname';
 
 type IncidentCardProps = {
-  icon: LucideIcon;
+  icon: IconComponent;
   title: string;
   children: React.ReactNode;
 };

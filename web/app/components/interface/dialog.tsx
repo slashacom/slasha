@@ -1,6 +1,6 @@
+import { XmarkOutline18 } from '~/components/icons/nucleo/XmarkOutline18';
 import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { X } from 'lucide-react';
 
 import { cn } from '~/utils/classname';
 
@@ -67,7 +67,7 @@ const DialogContent = React.forwardRef<
               closeButtonClassName
             )}
           >
-            <X className="h-4 w-4" />
+            <XmarkOutline18 className="h-4 w-4" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}

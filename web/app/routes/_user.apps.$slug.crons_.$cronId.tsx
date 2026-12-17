@@ -1,6 +1,7 @@
+import { MediaPlayOutline18 } from '~/components/icons/nucleo/MediaPlayOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
 import { useParams } from 'react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { Pencil, Play } from 'lucide-react';
 import { toast } from 'sonner';
 import { AlertStatusBadge } from '~/components/alerts/alert-status-badge';
 import { Button } from '~/components/interface/button';
@@ -91,12 +92,12 @@ export default function CronDetailPage() {
           label="Edit"
           variant="ghost"
           size="sm"
-          icon={<Pencil className="size-3.5" />}
+          icon={<PencilOutline18 className="size-3.5" />}
         />
         <Button
           label="Run now"
           size="sm"
-          icon={<Play className="size-3.5" />}
+          icon={<MediaPlayOutline18 className="size-3.5" />}
           onClick={handleRun}
           isLoading={runCron.isPending}
         />

@@ -1,10 +1,8 @@
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  LoaderCircle,
-  RefreshCw,
-} from 'lucide-react';
+import { ChevronDownOutline18 } from '~/components/icons/nucleo/ChevronDownOutline18';
+import { ChevronLeftOutline18 } from '~/components/icons/nucleo/ChevronLeftOutline18';
+import { ChevronRightOutline18 } from '~/components/icons/nucleo/ChevronRightOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,7 +33,7 @@ function PaginationButton(props: PaginationButtonProps) {
       )}
     >
       {isFetching ? (
-        <LoaderCircle className="size-3.5" />
+        <LoaderOutline18 className="size-3.5" />
       ) : (
         <Icon className="size-3.5" />
       )}
@@ -73,14 +71,14 @@ export function TablePagination(props: TablePaginationProps) {
       <PaginationButton
         onClick={onPrevPage}
         disabled={disablePrev}
-        icon={ChevronLeft}
+        icon={ChevronLeftOutline18}
       />
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button className="flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-hover hover:text-text focus:outline-none focus:ring-0">
             {limit} rows
-            <ChevronDown className="size-3.5" />
+            <ChevronDownOutline18 className="size-3.5" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
@@ -99,14 +97,14 @@ export function TablePagination(props: TablePaginationProps) {
       <PaginationButton
         onClick={onNextPage}
         disabled={disableNext || isFetchingNextPage}
-        icon={ChevronRight}
+        icon={ChevronRightOutline18}
         isFetching={isFetchingNextPage}
       />
 
       {onRefresh && (
         <PaginationButton
           onClick={onRefresh}
-          icon={RefreshCw}
+          icon={RefreshClockwiseOutline18}
           label="Refresh"
           disabled={isFetchingNextPage}
         />

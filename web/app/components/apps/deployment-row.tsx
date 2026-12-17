@@ -1,15 +1,13 @@
+import { ArrowRotateAnticlockwiseOutline18 } from '~/components/icons/nucleo/ArrowRotateAnticlockwiseOutline18';
+import { CircleXmarkOutline18 } from '~/components/icons/nucleo/CircleXmarkOutline18';
+import { DotsOutline18 } from '~/components/icons/nucleo/DotsOutline18';
+import { HistoryOutline18 } from '~/components/icons/nucleo/HistoryOutline18';
+import { MediaPlayOutline18 } from '~/components/icons/nucleo/MediaPlayOutline18';
+import { MediaStopOutline18 } from '~/components/icons/nucleo/MediaStopOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  History,
-  MoreHorizontal,
-  Play,
-  RotateCcw,
-  Square,
-  Trash2,
-  XCircle,
-} from 'lucide-react';
 import type { Deployment } from '~/models/deployment';
 import {
   useStopDeployment,
@@ -189,37 +187,37 @@ export function DeploymentRow(props: DeploymentRowProps) {
                 aria-label="Deployment actions"
                 className="flex size-7 items-center justify-center rounded-md text-text-tertiary opacity-60 transition-all hover:bg-hover hover:text-text group-hover:opacity-100 data-[state=open]:bg-white/5 data-[state=open]:text-text data-[state=open]:opacity-100"
               >
-                <MoreHorizontal className="size-4" />
+                <DotsOutline18 className="size-4" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {canCancel ? (
                 <DropdownMenuItem onClick={() => setShowCancelConfirm(true)}>
-                  <XCircle className="size-3.5" />
+                  <CircleXmarkOutline18 className="size-3.5" />
                   Cancel
                 </DropdownMenuItem>
               ) : null}
               {canStop ? (
                 <DropdownMenuItem onClick={() => setShowStopConfirm(true)}>
-                  <Square className="size-3.5" />
+                  <MediaStopOutline18 className="size-3.5" />
                   Stop
                 </DropdownMenuItem>
               ) : null}
               {canRestart ? (
                 <DropdownMenuItem onClick={handleRestart}>
-                  <Play className="size-3.5" />
+                  <MediaPlayOutline18 className="size-3.5" />
                   Restart
                 </DropdownMenuItem>
               ) : null}
               {canRedeploy ? (
                 <DropdownMenuItem onClick={handleRedeploy}>
-                  <RotateCcw className="size-3.5" />
+                  <ArrowRotateAnticlockwiseOutline18 className="size-3.5" />
                   Redeploy
                 </DropdownMenuItem>
               ) : null}
               {canRollback ? (
                 <DropdownMenuItem onClick={() => setShowRollbackConfirm(true)}>
-                  <History className="size-3.5" />
+                  <HistoryOutline18 className="size-3.5" />
                   Rollback
                 </DropdownMenuItem>
               ) : null}
@@ -230,7 +228,7 @@ export function DeploymentRow(props: DeploymentRowProps) {
                     variant="destructive"
                     onClick={() => setShowDeleteConfirm(true)}
                   >
-                    <Trash2 className="size-3.5" />
+                    <TrashOutline18 className="size-3.5" />
                     Delete
                   </DropdownMenuItem>
                 </>

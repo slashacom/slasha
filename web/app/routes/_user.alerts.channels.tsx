@@ -1,6 +1,10 @@
+import { PaperPlaneOutline18 } from '~/components/icons/nucleo/PaperPlaneOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
+import { WebhookOutline18 } from '~/components/icons/nucleo/WebhookOutline18';
 import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Plus, Webhook, Send, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AlertStatusBadge } from '~/components/alerts/alert-status-badge';
 import { Button } from '~/components/interface/button';
@@ -43,7 +47,7 @@ export default function AlertsChannelsPage() {
           to="/alerts/channels/new"
           label="New channel"
           size="sm"
-          icon={<Plus className="size-3.5" />}
+          icon={<PlusOutline18 className="size-3.5" />}
         />
       </TabActions>
 
@@ -54,12 +58,12 @@ export default function AlertsChannelsPage() {
       <div className="mt-6 flex flex-1 flex-col">
         {data.channels.length === 0 ? (
           <EmptyPage
-            icon={Webhook}
+            icon={WebhookOutline18}
             fill
             title="No delivery channels yet."
             subtitle="Where alerts are sent: Slack, webhook or email."
             actionLabel="Create channel"
-            actionIcon={<Plus className="size-3.5" />}
+            actionIcon={<PlusOutline18 className="size-3.5" />}
             actionTo="/alerts/channels/new"
           />
         ) : (
@@ -100,7 +104,7 @@ export default function AlertsChannelsPage() {
                       actions={[
                         {
                           label: 'Test channel',
-                          icon: Send,
+                          icon: PaperPlaneOutline18,
                           isDisabled: testChannel.isPending,
                           onClick: () => {
                             toast.promise(testChannel.mutateAsync(channel.id), {
@@ -113,12 +117,12 @@ export default function AlertsChannelsPage() {
                         },
                         {
                           label: 'Edit channel',
-                          icon: Pencil,
+                          icon: PencilOutline18,
                           to: `/alerts/channels/${channel.id}/edit`,
                         },
                         {
                           label: 'Delete channel',
-                          icon: Trash2,
+                          icon: TrashOutline18,
                           isDestructive: true,
                           onClick: () => setChannelToDelete(channel),
                         },

@@ -1,3 +1,12 @@
+import { ArrowDownOutline18 } from '~/components/icons/nucleo/ArrowDownOutline18';
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { ChevronDownOutline18 } from '~/components/icons/nucleo/ChevronDownOutline18';
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
+import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
+import { DownloadOutline18 } from '~/components/icons/nucleo/DownloadOutline18';
+import { MagnifierOutline18 } from '~/components/icons/nucleo/MagnifierOutline18';
+import { TerminalOutline18 } from '~/components/icons/nucleo/TerminalOutline18';
+import { XmarkOutline18 } from '~/components/icons/nucleo/XmarkOutline18';
 import {
   useCallback,
   useEffect,
@@ -6,16 +15,6 @@ import {
   useState,
   useReducer,
 } from 'react';
-import {
-  ArrowDown,
-  CircleDashed,
-  Download,
-  Search,
-  X,
-  Copy,
-  Check,
-  ChevronDown,
-} from 'lucide-react';
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
 import {
   DropdownMenu,
@@ -26,7 +25,6 @@ import {
 import { getAuthToken } from '~/utils/jwt';
 import { cn } from '~/utils/classname';
 import { parseUTC } from '~/utils/date';
-import { Terminal } from 'lucide-react';
 import type {
   LogRecord,
   LogStream,
@@ -195,11 +193,11 @@ function LogRow({
       <div className="absolute right-4 top-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
         {copied ? (
           <span className="flex items-center gap-1.5 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400 border border-emerald-500/20">
-            <Check className="size-3" /> Copied
+            <CheckOutline18 className="size-3" /> Copied
           </span>
         ) : (
           <span className="flex items-center gap-1.5 rounded bg-surface px-2 py-0.5 text-[10px] font-medium text-text-tertiary border border-border shadow-sm">
-            <Copy className="size-3" /> Click to copy
+            <CopyOutline18 className="size-3" /> Click to copy
           </span>
         )}
       </div>
@@ -537,14 +535,14 @@ export function LogStream(props: LogStreamProps) {
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         {title ? (
           <div className="flex items-center gap-2 mr-auto">
-            <Terminal className="size-4 text-text-tertiary" />
+            <TerminalOutline18 className="size-4 text-text-tertiary" />
             <h3 className="text-sm font-semibold text-text">{title}</h3>
           </div>
         ) : null}
 
         <div className="flex items-center gap-2 ml-auto">
           <div className="relative flex items-center">
-            <Search className="absolute left-2.5 size-3.5 text-text-tertiary pointer-events-none" />
+            <MagnifierOutline18 className="absolute left-2.5 size-3.5 text-text-tertiary pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -558,7 +556,7 @@ export function LogStream(props: LogStreamProps) {
                 onClick={() => setSearch('')}
                 className="absolute right-2 text-text-tertiary hover:text-text"
               >
-                <X className="size-3" />
+                <XmarkOutline18 className="size-3" />
               </button>
             ) : null}
           </div>
@@ -570,13 +568,13 @@ export function LogStream(props: LogStreamProps) {
                 className="flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-2 text-[11px] font-medium text-text-secondary transition-colors hover:bg-white/[0.06] hover:text-text"
               >
                 {selectedPrefix === 'all' ? 'All processes' : selectedPrefix}
-                <ChevronDown className="size-3 text-text-tertiary" />
+                <ChevronDownOutline18 className="size-3 text-text-tertiary" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => setSelectedPrefix('all')}>
                 {selectedPrefix === 'all' ? (
-                  <Check className="size-3.5" />
+                  <CheckOutline18 className="size-3.5" />
                 ) : (
                   <span className="size-3.5" />
                 )}
@@ -588,7 +586,7 @@ export function LogStream(props: LogStreamProps) {
                   onClick={() => setSelectedPrefix(option)}
                 >
                   {selectedPrefix === option ? (
-                    <Check className="size-3.5" />
+                    <CheckOutline18 className="size-3.5" />
                   ) : (
                     <span className="size-3.5" />
                   )}
@@ -605,7 +603,7 @@ export function LogStream(props: LogStreamProps) {
               title="Download logs"
               className="flex size-7 items-center justify-center rounded-lg border border-border bg-surface text-text-tertiary transition-colors hover:bg-white/[0.06] hover:text-text"
             >
-              <Download className="size-3" />
+              <DownloadOutline18 className="size-3" />
             </button>
           </div>
         </div>
@@ -616,7 +614,7 @@ export function LogStream(props: LogStreamProps) {
           <div className="flex h-full flex-col items-center justify-center gap-3 py-16 text-text-tertiary">
             {loadingHistory ? (
               <>
-                <CircleDashed className="size-5 animate-spin text-text-tertiary" />
+                <CircleDashedOutline18 className="size-5 animate-spin text-text-tertiary" />
                 <p className="text-sm font-medium text-text-secondary">
                   Fetching log history...
                 </p>
@@ -672,7 +670,7 @@ export function LogStream(props: LogStreamProps) {
             title="Scroll to latest"
             className="absolute bottom-6 right-8 z-10 flex size-8 items-center justify-center rounded-full border border-border bg-surface text-text-tertiary shadow-none backdrop-blur transition-all hover:bg-white/[0.06] hover:text-text"
           >
-            <ArrowDown className="size-4" />
+            <ArrowDownOutline18 className="size-4" />
           </button>
         ) : null}
       </div>

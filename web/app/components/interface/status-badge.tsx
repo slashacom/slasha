@@ -1,11 +1,9 @@
-import {
-  AlertCircle,
-  CheckCircle2,
-  CircleDashed,
-  Clock,
-  XCircle,
-  type LucideIcon,
-} from 'lucide-react';
+import type { IconComponent } from '~/components/icons/types';
+import { CircleCheckOutline18 } from '~/components/icons/nucleo/CircleCheckOutline18';
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
+import { CircleWarningOutline18 } from '~/components/icons/nucleo/CircleWarningOutline18';
+import { CircleXmarkOutline18 } from '~/components/icons/nucleo/CircleXmarkOutline18';
+import { ClockOutline18 } from '~/components/icons/nucleo/ClockOutline18';
 import type { NodeStatus } from '~/models/node';
 import type { NodeConnectionStatus } from '~/queries/nodes';
 import { cn } from '~/utils/classname';
@@ -25,7 +23,7 @@ export type StatusKind =
   | string;
 
 type StatusConfig = {
-  icon: LucideIcon;
+  icon: IconComponent;
   color: string;
   bg: string;
   spin?: boolean;
@@ -34,73 +32,73 @@ type StatusConfig = {
 
 const STATUS_CONFIG: Record<string, StatusConfig> = {
   pending: {
-    icon: Clock,
+    icon: ClockOutline18,
     color: 'text-text-tertiary',
     bg: 'bg-white/[0.06]',
     label: 'Pending',
   },
   building: {
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     color: 'text-sky-400',
     bg: 'bg-sky-400/10',
     spin: true,
     label: 'Building',
   },
   provisioning: {
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     color: 'text-sky-400',
     bg: 'bg-sky-400/10',
     spin: true,
     label: 'Provisioning',
   },
   running: {
-    icon: CheckCircle2,
+    icon: CircleCheckOutline18,
     color: 'text-emerald-400',
     bg: 'bg-emerald-400/10',
     label: 'Running',
   },
   failed: {
-    icon: XCircle,
+    icon: CircleXmarkOutline18,
     color: 'text-red-400',
     bg: 'bg-red-400/10',
     label: 'Failed',
   },
   stopped: {
-    icon: AlertCircle,
+    icon: CircleWarningOutline18,
     color: 'text-text-tertiary',
     bg: 'bg-white/5',
     label: 'Stopped',
   },
   restoring: {
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     color: 'text-amber-400',
     bg: 'bg-amber-400/10',
     spin: true,
     label: 'Restoring',
   },
   'backing up': {
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     color: 'text-sky-400',
     bg: 'bg-sky-400/10',
     spin: true,
     label: 'Backing up',
   },
   restarting: {
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     color: 'text-sky-400',
     bg: 'bg-sky-400/10',
     spin: true,
     label: 'Restarting',
   },
   stopping: {
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     color: 'text-text-tertiary',
     bg: 'bg-white/5',
     spin: true,
     label: 'Stopping',
   },
   deleting: {
-    icon: CircleDashed,
+    icon: CircleDashedOutline18,
     color: 'text-red-400',
     bg: 'bg-red-400/10',
     spin: true,
@@ -116,7 +114,7 @@ export function StatusBadge(props: StatusBadgeProps) {
   const { status } = props;
   const normalizedKey = status.toLowerCase();
   const config = STATUS_CONFIG[normalizedKey] ?? {
-    icon: AlertCircle,
+    icon: CircleWarningOutline18,
     color: 'text-text-secondary',
     bg: 'bg-white/5',
     label: status,
@@ -165,7 +163,7 @@ export function NodeStatusBadge(props: NodeStatusBadgeProps) {
   if (status === 'SettingUp') {
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-amber-400/10 px-1.5 py-px text-[12px] font-medium text-amber-400">
-        <CircleDashed className="size-3 animate-spin" />
+        <CircleDashedOutline18 className="size-3 animate-spin" />
         Setting Up
       </span>
     );
@@ -174,7 +172,7 @@ export function NodeStatusBadge(props: NodeStatusBadgeProps) {
   if (status === 'Deleting') {
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-red-400/10 px-1.5 py-px text-[12px] font-medium text-red-400">
-        <CircleDashed className="size-3 animate-spin" />
+        <CircleDashedOutline18 className="size-3 animate-spin" />
         Deleting
       </span>
     );
@@ -182,7 +180,7 @@ export function NodeStatusBadge(props: NodeStatusBadgeProps) {
 
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md bg-red-400/10 px-1.5 py-px text-[12px] font-medium text-red-400">
-      <AlertCircle className="size-3" />
+      <CircleWarningOutline18 className="size-3" />
       Error
     </span>
   );

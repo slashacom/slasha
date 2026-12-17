@@ -1,5 +1,7 @@
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
+import { XmarkOutline18 } from '~/components/icons/nucleo/XmarkOutline18';
 import type { ComponentProps } from 'react';
-import { Check, Loader2, X } from 'lucide-react';
 import { cn } from '~/utils/classname';
 
 type TextInputProps = Omit<ComponentProps<'input'>, 'onChange'> & {
@@ -49,10 +51,10 @@ export function TextInput(props: TextInputProps) {
       {showIcon && (
         <div className="absolute top-1/2 right-3 -translate-y-1/2">
           {isLoading && (
-            <Loader2 className="size-4 animate-spin text-text-tertiary" />
+            <LoaderOutline18 className="size-4 animate-spin text-text-tertiary" />
           )}
-          {isValid && <Check className="size-4 text-green-500" />}
-          {isInvalid && <X className="size-4 text-red-500" />}
+          {isValid && <CheckOutline18 className="size-4 text-green-500" />}
+          {isInvalid && <XmarkOutline18 className="size-4 text-red-500" />}
         </div>
       )}
     </div>

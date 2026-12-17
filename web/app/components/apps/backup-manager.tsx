@@ -1,12 +1,10 @@
+import { DatabaseCloudOutline18 } from '~/components/icons/nucleo/DatabaseCloudOutline18';
+import { FloppyDiskOutline18 } from '~/components/icons/nucleo/FloppyDiskOutline18';
+import { HistoryOutline18 } from '~/components/icons/nucleo/HistoryOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
+import { TriangleWarningOutline18 } from '~/components/icons/nucleo/TriangleWarningOutline18';
 import { memo, useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  AlertTriangle,
-  DatabaseBackup,
-  History,
-  Loader2,
-  Save,
-} from 'lucide-react';
 import { toast } from 'sonner';
 
 import {
@@ -108,7 +106,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
   if (isLoading) {
     return (
       <div className="flex h-32 items-center justify-center text-text-tertiary">
-        <Loader2 className="size-5 animate-spin" />
+        <LoaderOutline18 className="size-5 animate-spin" />
       </div>
     );
   }
@@ -137,7 +135,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
                 alignItems="start"
                 className="mt-1.5 rounded-md border border-amber-500/20 bg-amber-500/5 px-2.5 py-2"
               >
-                <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
+                <TriangleWarningOutline18 className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
                 <p className="text-[11px] leading-5 text-amber-500/90">
                   Not on a volume, so it's restored on every restart. Use{' '}
                   <span className="font-mono">/data</span>.
@@ -217,7 +215,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
             disabled={restoreBackup.isPending}
             className="inline-flex items-center gap-1.5 text-[12px] text-text-tertiary transition-colors hover:text-text disabled:opacity-50"
           >
-            <History className="size-3.5" />
+            <HistoryOutline18 className="size-3.5" />
             {backup.restore_pending ? 'Restore queued' : 'Restore latest'}
           </button>
         ) : (
@@ -225,7 +223,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
         )}
         <Button
           label="Save Changes"
-          icon={<Save className="size-3.5" />}
+          icon={<FloppyDiskOutline18 className="size-3.5" />}
           size="sm"
           onClick={handleSave}
           isLoading={saveBackup.isPending}
@@ -237,7 +235,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
   return (
     <>
       <SettingsCard
-        icon={DatabaseBackup}
+        icon={DatabaseCloudOutline18}
         title="Litestream backups"
         description="Stream SQLite to S3 for point-in-time restore."
         actions={<Switch checked={enabled} onCheckedChange={setEnabled} />}

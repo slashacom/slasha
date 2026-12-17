@@ -1,13 +1,11 @@
+import { ArrowsOppositeDirectionXOutline18 } from '~/components/icons/nucleo/ArrowsOppositeDirectionXOutline18';
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { ExternalLinkOutline18 } from '~/components/icons/nucleo/ExternalLinkOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
+import { XmarkOutline18 } from '~/components/icons/nucleo/XmarkOutline18';
 import { useState, useEffect } from 'react';
-import {
-  ExternalLink,
-  Check,
-  X,
-  RefreshCw,
-  Trash2,
-  ArrowRightLeft,
-  Pencil,
-} from 'lucide-react';
 import { toast } from 'sonner';
 import { Github } from '~/components/icons/github';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -181,7 +179,7 @@ export function GithubConnectionManager(props: Props) {
                     className="flex items-center gap-1.5 text-[13px] font-medium text-text hover:underline"
                   >
                     {repository.full_name}
-                    <ExternalLink className="size-3.5 text-text-tertiary" />
+                    <ExternalLinkOutline18 className="size-3.5 text-text-tertiary" />
                   </a>
                   <div className="text-[12px] text-text-secondary mt-1">
                     <div className="flex items-center gap-2">
@@ -208,7 +206,7 @@ export function GithubConnectionManager(props: Props) {
                             color="primary"
                             size="sm"
                             variant="ghost"
-                            icon={<Check className="size-3.5" />}
+                            icon={<CheckOutline18 className="size-3.5" />}
                             onClick={handleSaveBranch}
                             isLoading={updateBranch.isPending}
                           />
@@ -216,7 +214,7 @@ export function GithubConnectionManager(props: Props) {
                             color="neutral"
                             size="sm"
                             variant="ghost"
-                            icon={<X className="size-3.5" />}
+                            icon={<XmarkOutline18 className="size-3.5" />}
                             onClick={() => {
                               setIsEditingBranch(false);
                               setBranchValue(app.default_branch);
@@ -233,7 +231,7 @@ export function GithubConnectionManager(props: Props) {
                             color="neutral"
                             size="sm"
                             variant="ghost"
-                            icon={<Pencil className="size-3.5" />}
+                            icon={<PencilOutline18 className="size-3.5" />}
                             onClick={() => setIsEditingBranch(true)}
                             title="Edit Branch"
                           />
@@ -254,14 +252,14 @@ export function GithubConnectionManager(props: Props) {
               <>
                 <Button
                   variant="ghost"
-                  icon={<RefreshCw className="size-4" />}
+                  icon={<RefreshClockwiseOutline18 className="size-4" />}
                   onClick={handleSync}
                   isDisabled={syncApp.isPending}
                   title="Sync"
                 />
                 <Button
                   variant="ghost"
-                  icon={<Trash2 className="size-4" />}
+                  icon={<TrashOutline18 className="size-4" />}
                   onClick={() => setIsDisconnectDialogOpen(true)}
                   isDisabled={disconnectGithub.isPending}
                   className="text-red-500 hover:text-red-500"
@@ -272,7 +270,7 @@ export function GithubConnectionManager(props: Props) {
             {isConnected ? (
               <Button
                 variant="ghost"
-                icon={<ArrowRightLeft className="size-4" />}
+                icon={<ArrowsOppositeDirectionXOutline18 className="size-4" />}
                 onClick={() => setIsEditing(true)}
                 title="Change Repository"
               />

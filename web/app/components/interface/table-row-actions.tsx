@@ -1,4 +1,4 @@
-import { MoreHorizontal } from 'lucide-react';
+import { DotsOutline18 } from '~/components/icons/nucleo/DotsOutline18';
 import { useNavigate } from 'react-router';
 import {
   DropdownMenu,
@@ -36,7 +36,7 @@ export function TableRowActions(props: TableRowActionsProps) {
             aria-label="Row actions"
             className="flex size-7 items-center justify-center rounded-md text-text-tertiary opacity-60 transition-all hover:bg-white/5 hover:text-text group-hover:opacity-100 data-[state=open]:bg-white/5 data-[state=open]:text-text data-[state=open]:opacity-100"
           >
-            <MoreHorizontal className="size-4" />
+            <DotsOutline18 className="size-4" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">

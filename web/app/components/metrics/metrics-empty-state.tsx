@@ -1,4 +1,4 @@
-import { Activity } from 'lucide-react';
+import { ChartActivityOutline18 } from '~/components/icons/nucleo/ChartActivityOutline18';
 import { EmptyPage } from '~/components/global/empty-page';
 
 type MetricsEmptyStateProps = {
@@ -10,7 +10,7 @@ export function MetricsEmptyState(props: MetricsEmptyStateProps) {
 
   return (
     <EmptyPage
-      icon={Activity}
+      icon={ChartActivityOutline18}
       fill
       title="Waiting for the first data points."
       subtitle={description}

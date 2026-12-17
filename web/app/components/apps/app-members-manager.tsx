@@ -1,15 +1,13 @@
+import { ArrowDoorOutOutline18 } from '~/components/icons/nucleo/ArrowDoorOutOutline18';
+import { CrownOutline18 } from '~/components/icons/nucleo/CrownOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { ShieldOutline18 } from '~/components/icons/nucleo/ShieldOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
+import { UsersOutline18 } from '~/components/icons/nucleo/UsersOutline18';
 import { TabActions } from '~/components/interface/tab-actions';
 import { useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import {
-  Crown,
-  LogOut,
-  Pencil,
-  Plus,
-  Shield,
-  Trash2,
-  Users,
-} from 'lucide-react';
 import { toast } from 'sonner';
 import type { AppMemberPermissions, AppMemberWithUser } from '~/models/app';
 import {
@@ -271,7 +269,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
     if (member.is_owner) {
       return (
         <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-400/10 px-1.5 py-px text-xs font-medium text-amber-300">
-          <Crown className="size-3 text-amber-400" />
+          <CrownOutline18 className="size-3 text-amber-400" />
           Owner
         </span>
       );
@@ -282,7 +280,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
     if (isMemberAdmin) {
       return (
         <span className="inline-flex items-center gap-1.5 rounded-md bg-purple-400/10 px-1.5 py-px text-xs font-medium text-purple-300">
-          <Shield className="size-3 text-purple-400" />
+          <ShieldOutline18 className="size-3 text-purple-400" />
           Admin
         </span>
       );
@@ -335,7 +333,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
     <div>
       {displayedMembers.length === 0 ? (
         <div className="p-8 text-center text-text-tertiary">
-          <Users className="mx-auto mb-2 size-8 opacity-40" />
+          <UsersOutline18 className="mx-auto mb-2 size-8 opacity-40" />
           <p className="text-sm">No team members added yet.</p>
         </div>
       ) : (
@@ -394,7 +392,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
                               : [
                                   {
                                     label: 'Edit permissions',
-                                    icon: Pencil,
+                                    icon: PencilOutline18,
                                     onClick: () => handleOpenEdit(member),
                                   },
                                 ]),
@@ -405,8 +403,8 @@ export function AppMembersManager(props: AppMembersManagerProps) {
                                   : 'Remove member',
                               icon:
                                 member.user_id === me?.user?.id
-                                  ? LogOut
-                                  : Trash2,
+                                  ? ArrowDoorOutOutline18
+                                  : TrashOutline18,
                               isDestructive: true,
                               onClick: () => setRemovingMember(member),
                             },
@@ -430,7 +428,7 @@ export function AppMembersManager(props: AppMembersManagerProps) {
       <TabActions>
         <Button
           size="sm"
-          icon={<Plus className="size-3.5" />}
+          icon={<PlusOutline18 className="size-3.5" />}
           label="Add member"
           onClick={handleOpenAdd}
         />

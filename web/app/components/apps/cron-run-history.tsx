@@ -1,5 +1,5 @@
+import { HistoryOutline18 } from '~/components/icons/nucleo/HistoryOutline18';
 import { useState } from 'react';
-import { History } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -74,7 +74,7 @@ export function CronRunHistory(props: CronRunHistoryProps) {
   if (runs.length === 0) {
     return (
       <EmptyPage
-        icon={History}
+        icon={HistoryOutline18}
         size="sm"
         bordered={false}
         title="No runs yet."

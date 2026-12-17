@@ -1,6 +1,9 @@
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
+import { DownloadOutline18 } from '~/components/icons/nucleo/DownloadOutline18';
+import { FileAlertOutline18 } from '~/components/icons/nucleo/FileAlertOutline18';
 import { useEffect, useState, useMemo } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { FileWarning, Download, Copy, Check } from 'lucide-react';
 import { codeToHtml } from 'shiki';
 import { getFileContentOptions } from '~/queries/files';
 import { VStack, HStack } from '~/components/interface/stacks';
@@ -114,7 +117,7 @@ export function CodeViewer(props: CodeViewerProps) {
   if (error) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 text-text-tertiary">
-        <FileWarning className="size-6" />
+        <FileAlertOutline18 className="size-6" />
         <p className="text-xs">Failed to load file</p>
       </div>
     );
@@ -151,9 +154,9 @@ export function CodeViewer(props: CodeViewerProps) {
                   size="sm"
                   icon={
                     copied ? (
-                      <Check className="size-4 text-emerald-400" />
+                      <CheckOutline18 className="size-4 text-emerald-400" />
                     ) : (
-                      <Copy className="size-4" />
+                      <CopyOutline18 className="size-4" />
                     )
                   }
                   onClick={handleCopy}
@@ -168,7 +171,7 @@ export function CodeViewer(props: CodeViewerProps) {
                   variant="ghost"
                   color="neutral"
                   size="sm"
-                  icon={<Download className="size-4" />}
+                  icon={<DownloadOutline18 className="size-4" />}
                   onClick={handleDownload}
                   isDisabled={!data.content}
                 />
@@ -182,7 +185,7 @@ export function CodeViewer(props: CodeViewerProps) {
       <div className="custom-scrollbar flex-1 overflow-auto">
         {data.is_binary ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 text-text-tertiary">
-            <FileWarning className="size-6" />
+            <FileAlertOutline18 className="size-6" />
             <p className="text-xs">Binary file cannot be displayed</p>
           </div>
         ) : highlightedHtml ? (

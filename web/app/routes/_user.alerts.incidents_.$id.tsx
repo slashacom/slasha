@@ -1,6 +1,8 @@
+import { BellOutline18 } from '~/components/icons/nucleo/BellOutline18';
+import { ClockOutline18 } from '~/components/icons/nucleo/ClockOutline18';
+import { GaugeOutline18 } from '~/components/icons/nucleo/GaugeOutline18';
 import { useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Bell, Clock, Gauge } from 'lucide-react';
 import { useParams } from 'react-router';
 import { AlertCard } from '~/components/alerts/alert-card';
 import {
@@ -85,7 +87,7 @@ export default function AlertIncidentDetailPage() {
       />
 
       <IncidentMeta>
-        <IncidentCard icon={Clock} title="Timeline">
+        <IncidentCard icon={ClockOutline18} title="Timeline">
           <IncidentTimeline
             openedAt={formatDateTime(incident.opened_at)}
             resolvedAt={
@@ -95,7 +97,7 @@ export default function AlertIncidentDetailPage() {
           />
         </IncidentCard>
 
-        <IncidentCard icon={Gauge} title="Measurements">
+        <IncidentCard icon={GaugeOutline18} title="Measurements">
           <VStack space={2}>
             {values.map((entry) => (
               <IncidentRow key={entry.label} label={entry.label}>
@@ -105,7 +107,7 @@ export default function AlertIncidentDetailPage() {
           </VStack>
         </IncidentCard>
 
-        <IncidentCard icon={Bell} title="Notifications">
+        <IncidentCard icon={BellOutline18} title="Notifications">
           <VStack space={2}>
             <IncidentRow label="Sent">{notifications.length}</IncidentRow>
             <IncidentRow label="Latest">

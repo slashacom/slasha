@@ -1,11 +1,9 @@
+import { ArrowLeftOutline18 } from '~/components/icons/nucleo/ArrowLeftOutline18';
+import { ChevronDownOutline18 } from '~/components/icons/nucleo/ChevronDownOutline18';
+import { ChevronUpOutline18 } from '~/components/icons/nucleo/ChevronUpOutline18';
+import { TriangleWarningOutline18 } from '~/components/icons/nucleo/TriangleWarningOutline18';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import {
-  AlertTriangle,
-  ArrowLeftIcon,
-  ChevronDownIcon,
-  ChevronUpIcon,
-} from 'lucide-react';
 import { isRouteErrorResponse } from 'react-router';
 
 type ErrorViewProps = {
@@ -46,7 +44,7 @@ export function ErrorView(props: ErrorViewProps) {
     <div className="flex h-full w-full flex-col items-center justify-center p-8">
       <div className="flex max-w-md flex-col items-center text-center">
         <div className="mb-5 flex size-12 items-center justify-center rounded-full border border-red-500/20 bg-red-500/10">
-          <AlertTriangle className="size-5 text-red-400" />
+          <TriangleWarningOutline18 className="size-5 text-red-400" />
         </div>
 
         <h1 className="mb-1.5 text-balance text-[15px] font-medium tracking-tight text-text">
@@ -63,9 +61,9 @@ export function ErrorView(props: ErrorViewProps) {
               className="mx-auto flex cursor-pointer items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-text-tertiary transition-colors hover:text-text-secondary"
             >
               {showStack ? (
-                <ChevronUpIcon className="size-3" />
+                <ChevronUpOutline18 className="size-3" />
               ) : (
-                <ChevronDownIcon className="size-3" />
+                <ChevronDownOutline18 className="size-3" />
               )}
               {showStack ? 'Hide details' : 'Show details'}
             </button>
@@ -81,7 +79,7 @@ export function ErrorView(props: ErrorViewProps) {
           className="mt-6 flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-4 text-[12.5px] font-medium text-text-secondary transition-colors hover:bg-white/5 hover:text-text"
           onClick={() => navigate(-1)}
         >
-          <ArrowLeftIcon className="size-3.5" />
+          <ArrowLeftOutline18 className="size-3.5" />
           Go back
         </button>
       </div>

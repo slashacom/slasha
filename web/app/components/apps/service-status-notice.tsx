@@ -1,4 +1,6 @@
-import { AlertCircle, CircleDashed, XCircle } from 'lucide-react';
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
+import { CircleWarningOutline18 } from '~/components/icons/nucleo/CircleWarningOutline18';
+import { CircleXmarkOutline18 } from '~/components/icons/nucleo/CircleXmarkOutline18';
 import { toast } from 'sonner';
 import type { Service } from '~/models/service';
 import {
@@ -47,7 +49,7 @@ export function ServiceStatusNotice(props: ServiceStatusNoticeProps) {
         alignItems="start"
         className="rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3"
       >
-        <CircleDashed className="mt-0.5 size-4 shrink-0 animate-spin text-amber-400" />
+        <CircleDashedOutline18 className="mt-0.5 size-4 shrink-0 animate-spin text-amber-400" />
         <VStack space={1}>
           <span className="text-[13px] font-medium text-text">
             Restoring database snapshot
@@ -68,7 +70,7 @@ export function ServiceStatusNotice(props: ServiceStatusNoticeProps) {
         alignItems="start"
         className="rounded-xl border border-sky-400/20 bg-sky-400/[0.06] px-4 py-3"
       >
-        <CircleDashed className="mt-0.5 size-4 shrink-0 animate-spin text-sky-400" />
+        <CircleDashedOutline18 className="mt-0.5 size-4 shrink-0 animate-spin text-sky-400" />
         <VStack space={1}>
           <span className="text-[13px] font-medium text-text">
             Generating database snapshot
@@ -88,7 +90,7 @@ export function ServiceStatusNotice(props: ServiceStatusNoticeProps) {
         alignItems="start"
         className="rounded-xl border border-sky-400/20 bg-sky-400/[0.06] px-4 py-3"
       >
-        <CircleDashed className="mt-0.5 size-4 shrink-0 animate-spin text-sky-400" />
+        <CircleDashedOutline18 className="mt-0.5 size-4 shrink-0 animate-spin text-sky-400" />
         <VStack space={1}>
           <span className="text-[13px] font-medium text-text">
             Provisioning
@@ -110,7 +112,7 @@ export function ServiceStatusNotice(props: ServiceStatusNoticeProps) {
         alignItems="start"
         className="rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3"
       >
-        <XCircle className="mt-0.5 size-4 shrink-0 text-red-400" />
+        <CircleXmarkOutline18 className="mt-0.5 size-4 shrink-0 text-red-400" />
         <VStack space={1} className="min-w-0 flex-1">
           <span className="text-[13px] font-medium text-text">
             Failed to start
@@ -141,7 +143,7 @@ export function ServiceStatusNotice(props: ServiceStatusNoticeProps) {
         alignItems="start"
         className="rounded-xl border border-border bg-surface/50 px-4 py-3"
       >
-        <AlertCircle className="mt-0.5 size-4 shrink-0 text-text-tertiary" />
+        <CircleWarningOutline18 className="mt-0.5 size-4 shrink-0 text-text-tertiary" />
         <VStack space={1} className="min-w-0 flex-1">
           <span className="text-[13px] font-medium text-text">Stopped</span>
           <span className="text-[12px] leading-5 text-text-tertiary">

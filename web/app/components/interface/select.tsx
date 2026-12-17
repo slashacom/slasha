@@ -1,5 +1,5 @@
+import { ChevronDownOutline18 } from '~/components/icons/nucleo/ChevronDownOutline18';
 import type { ComponentPropsWithRef } from 'react';
-import { ChevronDown } from 'lucide-react';
 import { cn } from '~/utils/classname';
 
 export function Select(props: ComponentPropsWithRef<'select'>) {
@@ -15,7 +15,7 @@ export function Select(props: ComponentPropsWithRef<'select'>) {
       >
         {children}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+      <ChevronDownOutline18 className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
     </div>
   );
 }

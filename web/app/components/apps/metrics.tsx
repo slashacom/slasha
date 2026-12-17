@@ -1,6 +1,9 @@
+import { DatabaseOutline18 } from '~/components/icons/nucleo/DatabaseOutline18';
+import { GlobeOutline18 } from '~/components/icons/nucleo/GlobeOutline18';
+import { HardDriveOutline18 } from '~/components/icons/nucleo/HardDriveOutline18';
+import { MicrochipOutline18 } from '~/components/icons/nucleo/MicrochipOutline18';
 import { useState } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { Cpu, Database, Globe, HardDrive } from 'lucide-react';
 import {
   getAppMetricsOptions,
   getLatestAppMetricOptions,
@@ -63,19 +66,19 @@ export function AppMetricsView(props: AppMetricsViewProps) {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <MetricStatCard
                 label="CPU Usage"
-                icon={Cpu}
+                icon={MicrochipOutline18}
                 value={`${latest?.cpu_usage.toFixed(2) ?? '0.00'}%`}
                 hint="Aggregated across all containers"
               />
               <MetricStatCard
                 label="Memory Usage"
-                icon={Database}
+                icon={DatabaseOutline18}
                 value={formatMiB(latest?.memory_used ?? 0)}
                 hint={`Limit: ${latest?.memory_limit ? formatMiB(latest.memory_limit) : 'Uncapped'}`}
               />
               <MetricStatCard
                 label="Network IO"
-                icon={Globe}
+                icon={GlobeOutline18}
                 value={formatBps(latest?.network_rx_bps ?? 0)}
                 hint={
                   <HStack space={2}>
@@ -86,7 +89,7 @@ export function AppMetricsView(props: AppMetricsViewProps) {
               />
               <MetricStatCard
                 label="Disk IO"
-                icon={HardDrive}
+                icon={HardDriveOutline18}
                 value={formatBps(
                   (latest?.disk_read_bps ?? 0) + (latest?.disk_write_bps ?? 0)
                 )}

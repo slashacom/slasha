@@ -1,6 +1,7 @@
+import { DatabaseOutline18 } from '~/components/icons/nucleo/DatabaseOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Database, Plus } from 'lucide-react';
 import {
   getAppServicesOptions,
   isServiceTransitional,
@@ -53,7 +54,7 @@ export function ServicesView(props: ServicesViewProps) {
       <TabActions>
         <Button
           label="Provision service"
-          icon={<Plus className="size-3.5" />}
+          icon={<PlusOutline18 className="size-3.5" />}
           size="sm"
           onClick={() => setProvisionModalOpen(true)}
         />
@@ -63,11 +64,11 @@ export function ServicesView(props: ServicesViewProps) {
         <EmptyPage
           className="mx-8 my-6 flex-1"
           fill
-          icon={Database}
+          icon={DatabaseOutline18}
           title="No services running."
           subtitle="Add a database, cache or queue. Credentials are wired in."
           actionLabel="Provision service"
-          actionIcon={<Plus className="size-3.5" />}
+          actionIcon={<PlusOutline18 className="size-3.5" />}
           onAction={() => setProvisionModalOpen(true)}
         />
       ) : (

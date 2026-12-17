@@ -1,7 +1,9 @@
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
+import { TerminalOutline18 } from '~/components/icons/nucleo/TerminalOutline18';
 import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Check, Copy, Terminal } from 'lucide-react';
 import { toast } from 'sonner';
 import { getDeploymentOptions } from '~/queries/deployments';
 import { getAppOptions } from '~/queries/apps';
@@ -37,9 +39,9 @@ function CommitButton(props: CommitButtonProps) {
     >
       {sha.slice(0, 7)}
       {copied ? (
-        <Check className="size-3 text-emerald-400" />
+        <CheckOutline18 className="size-3 text-emerald-400" />
       ) : (
-        <Copy className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
+        <CopyOutline18 className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
       )}
     </button>
   );

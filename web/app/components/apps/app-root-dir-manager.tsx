@@ -1,6 +1,6 @@
+import { FolderOutline18 } from '~/components/icons/nucleo/FolderOutline18';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Folder } from 'lucide-react';
 import { toast } from 'sonner';
 import { useUpdateAppSettings, getAppDirectoriesOptions } from '~/queries/apps';
 import type { App } from '~/models/app';
@@ -49,7 +49,7 @@ export function AppRootDirManager(props: AppRootDirManagerProps) {
 
   return (
     <SettingsCard
-      icon={Folder}
+      icon={FolderOutline18}
       title="Root directory"
       description="Where the app lives in the repo."
     >

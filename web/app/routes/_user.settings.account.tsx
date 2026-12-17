@@ -1,5 +1,6 @@
+import { EnvelopeOutline18 } from '~/components/icons/nucleo/EnvelopeOutline18';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { MailIcon, KeyRoundIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { FormCard } from '~/components/interface/form-card';
 import { FormActions } from '~/components/interface/form-actions';
@@ -71,7 +72,7 @@ export default function AccountSettings() {
           <VStack space={2}>
             <Label htmlFor="email">Email address</Label>
             <div className="relative">
-              <MailIcon className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
+              <EnvelopeOutline18 className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
               <Input
                 id="email"
                 name="email"
@@ -89,7 +90,7 @@ export default function AccountSettings() {
           <VStack space={2}>
             <Label htmlFor="newPassword">New Password</Label>
             <div className="relative">
-              <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
+              <KeyOutline18 className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
                 id="newPassword"
                 name="newPassword"
@@ -108,7 +109,7 @@ export default function AccountSettings() {
           <VStack space={2}>
             <Label htmlFor="confirmNewPassword">Confirm New Password</Label>
             <div className="relative">
-              <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
+              <KeyOutline18 className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
                 id="confirmNewPassword"
                 name="confirmNewPassword"
@@ -124,7 +125,7 @@ export default function AccountSettings() {
           <VStack space={2}>
             <Label htmlFor="currentPassword">Current Password</Label>
             <div className="relative">
-              <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
+              <KeyOutline18 className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
                 id="currentPassword"
                 name="currentPassword"

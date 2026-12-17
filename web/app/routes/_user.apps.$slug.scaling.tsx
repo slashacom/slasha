@@ -1,6 +1,6 @@
+import { LayersOutline18 } from '~/components/icons/nucleo/LayersOutline18';
 import { useParams } from 'react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { Layers } from 'lucide-react';
 import {
   getDeploymentsOptions,
   getProcessesOptions,
@@ -55,7 +55,7 @@ export default function AppScalingPage() {
       <EmptyPage
         className="mx-8 my-6 flex-1"
         fill
-        icon={Layers}
+        icon={LayersOutline18}
         title="App is not running."
         subtitle="Available once a deployment is live."
         actionLabel="View deployments"

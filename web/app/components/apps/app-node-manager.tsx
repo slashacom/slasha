@@ -1,6 +1,6 @@
+import { ServerOutline18 } from '~/components/icons/nucleo/ServerOutline18';
 import { useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { Server } from 'lucide-react';
 import { toast } from 'sonner';
 import { useMoveAppNode } from '~/queries/apps';
 import { getNodesOptions } from '~/queries/nodes';
@@ -47,7 +47,7 @@ export function AppNodeManager(props: AppNodeManagerProps) {
 
   return (
     <SettingsCard
-      icon={Server}
+      icon={ServerOutline18}
       title="Node"
       description="Moving redeploys the app."
     >

@@ -1,4 +1,4 @@
-import { KeyIcon } from 'lucide-react';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
 import type { SshKey } from '~/models/ssh-key';
 import { SshKeyRow } from './ssh-key-row';
 import { EmptyPage } from '~/components/global/empty-page';
@@ -16,7 +16,7 @@ export function SshKeyList(props: SshKeyListProps) {
     <div className="flex min-w-0 flex-1 flex-col overflow-x-auto">
       {keys.length === 0 ? (
         <EmptyPage
-          icon={KeyIcon}
+          icon={KeyOutline18}
           fill
           title="No SSH keys yet."
           subtitle="Add one to push over SSH."

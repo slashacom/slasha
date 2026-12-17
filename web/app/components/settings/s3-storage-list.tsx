@@ -1,4 +1,4 @@
-import { Cloud } from 'lucide-react';
+import { CloudOutline18 } from '~/components/icons/nucleo/CloudOutline18';
 import type { S3Storage } from '~/models/s3-storage';
 import { S3StorageRow } from './s3-storage-row';
 import { EmptyPage } from '~/components/global/empty-page';
@@ -17,7 +17,7 @@ export function S3StorageList(props: S3StorageListProps) {
     <div className="flex min-w-0 flex-1 flex-col overflow-x-auto">
       {storages.length === 0 ? (
         <EmptyPage
-          icon={Cloud}
+          icon={CloudOutline18}
           fill
           title="No S3 storages configured."
           subtitle="Add an S3-compatible bucket for backups."

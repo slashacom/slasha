@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
 import { useEffect, useState } from 'react';
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import { Input } from '~/components/interface/input';
@@ -96,7 +96,7 @@ export function ConfirmationDialog(props: ConfirmationDialogProps) {
               )}
             >
               {isPending ? (
-                <LoaderCircle className="size-3.5 animate-spin" />
+                <LoaderOutline18 className="size-3.5 animate-spin" />
               ) : null}
               {confirmLabel}
             </button>

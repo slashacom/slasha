@@ -1,7 +1,8 @@
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
+import { FileContentOutline18 } from '~/components/icons/nucleo/FileContentOutline18';
 import { useCallback, useMemo, useState } from 'react';
 import { useParams } from 'react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { FileText, GitBranch } from 'lucide-react';
 import { findNodeByPath, getFileTreeOptions } from '~/queries/files';
 import type { FileTreeNode } from '~/queries/files';
 import { FileTree } from '~/components/apps/file-tree';
@@ -77,7 +78,7 @@ export default function AppFilesPage() {
         <EmptyPage
           className="mx-8 my-6 flex-1"
           fill
-          icon={GitBranch}
+          icon={CodeBranchOutline18}
           title="No commits yet."
           subtitle={
             appData.app.source === 'local'
@@ -112,7 +113,7 @@ export default function AppFilesPage() {
             )
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-text-tertiary">
-              <FileText className="size-6" />
+              <FileContentOutline18 className="size-6" />
               <p className="text-xs">Select a file to view its contents</p>
             </div>
           )}

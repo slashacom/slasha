@@ -1,7 +1,11 @@
+import { ClockOutline18 } from '~/components/icons/nucleo/ClockOutline18';
+import { MediaPlayOutline18 } from '~/components/icons/nucleo/MediaPlayOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Clock, Pencil, Play, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AlertStatusBadge } from '~/components/alerts/alert-status-badge';
 import { CronRunStatusBadge } from '~/components/apps/cron-run-status-badge';
@@ -48,19 +52,19 @@ export default function AppCronsPage() {
           to={`/apps/${slug}/crons/new`}
           label="New job"
           size="sm"
-          icon={<Plus className="size-3.5" />}
+          icon={<PlusOutline18 className="size-3.5" />}
         />
       </TabActions>
 
       <div className="flex flex-1 flex-col px-8 py-6">
         {data.crons.length === 0 ? (
           <EmptyPage
-            icon={Clock}
+            icon={ClockOutline18}
             fill
             title="No scheduled jobs yet."
             subtitle="Run a command on a schedule."
             actionLabel="Create job"
-            actionIcon={<Plus className="size-3.5" />}
+            actionIcon={<PlusOutline18 className="size-3.5" />}
             actionTo={`/apps/${slug}/crons/new`}
           />
         ) : (
@@ -118,17 +122,17 @@ export default function AppCronsPage() {
                       actions={[
                         {
                           label: 'Run now',
-                          icon: Play,
+                          icon: MediaPlayOutline18,
                           onClick: () => handleRun(cron),
                         },
                         {
                           label: 'Edit job',
-                          icon: Pencil,
+                          icon: PencilOutline18,
                           to: `/apps/${slug}/crons/${cron.id}/edit`,
                         },
                         {
                           label: 'Delete job',
-                          icon: Trash2,
+                          icon: TrashOutline18,
                           isDestructive: true,
                           onClick: () => setCronToDelete(cron),
                         },

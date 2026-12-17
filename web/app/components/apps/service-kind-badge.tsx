@@ -1,12 +1,15 @@
-import { Database, Layers, Zap, type LucideIcon } from 'lucide-react';
+import type { IconComponent } from '~/components/icons/types';
+import { BoltOutline18 } from '~/components/icons/nucleo/BoltOutline18';
+import { DatabaseOutline18 } from '~/components/icons/nucleo/DatabaseOutline18';
+import { LayersOutline18 } from '~/components/icons/nucleo/LayersOutline18';
 import type { Service, ServiceKind } from '~/models/service';
 import { cn } from '~/utils/classname';
 
-const KIND_ICONS: Record<ServiceKind, LucideIcon> = {
-  PostgreSQL: Database,
-  MySQL: Database,
-  MongoDB: Layers,
-  Redis: Zap,
+const KIND_ICONS: Record<ServiceKind, IconComponent> = {
+  PostgreSQL: DatabaseOutline18,
+  MySQL: DatabaseOutline18,
+  MongoDB: LayersOutline18,
+  Redis: BoltOutline18,
 };
 
 type ServiceKindBadgeProps = {

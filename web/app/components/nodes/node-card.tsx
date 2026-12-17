@@ -1,5 +1,6 @@
+import { HardDriveOutline18 } from '~/components/icons/nucleo/HardDriveOutline18';
+import { SitemapOutline18 } from '~/components/icons/nucleo/SitemapOutline18';
 import { useNavigate } from 'react-router';
-import { HardDrive, Network } from 'lucide-react';
 import type { NodeWithInfo } from '~/queries/nodes';
 import { NodeStatusBadge } from '~/components/interface/status-badge';
 import { HStack, VStack } from '~/components/interface/stacks';
@@ -49,9 +50,9 @@ export function NodeCard(props: NodeCardProps) {
       >
         <HStack space={1.5} className="min-w-0">
           {isLocal ? (
-            <HardDrive className="size-3 shrink-0 text-text-tertiary" />
+            <HardDriveOutline18 className="size-3 shrink-0 text-text-tertiary" />
           ) : (
-            <Network className="size-3 shrink-0 text-text-tertiary" />
+            <SitemapOutline18 className="size-3 shrink-0 text-text-tertiary" />
           )}
           <span className="truncate text-[12px] capitalize text-text-tertiary">
             {node.os || 'Unknown OS'}

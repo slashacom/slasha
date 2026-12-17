@@ -1,6 +1,7 @@
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { ServerOutline18 } from '~/components/icons/nucleo/ServerOutline18';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useNavigate, redirect } from 'react-router';
-import { PlusIcon, Server } from 'lucide-react';
 import { Page } from '~/components/global/page';
 import { Button } from '~/components/interface/button';
 import { queryClient } from '~/utils/query-client';
@@ -38,7 +39,7 @@ export default function NodesPage() {
         actions={
           <Button
             label="Add Node"
-            icon={<PlusIcon className="size-4" />}
+            icon={<PlusOutline18 className="size-4" />}
             onClick={() => navigate('/nodes/new')}
           />
         }
@@ -47,12 +48,12 @@ export default function NodesPage() {
       {nodesData.nodes.length === 0 ? (
         <EmptyPage
           className="mt-6"
-          icon={Server}
+          icon={ServerOutline18}
           fill
           title="No nodes configured."
           subtitle="Add a server to deploy apps onto."
           actionLabel="Add node"
-          actionIcon={<PlusIcon className="size-3.5" />}
+          actionIcon={<PlusOutline18 className="size-3.5" />}
           actionTo="/nodes/new"
         />
       ) : (

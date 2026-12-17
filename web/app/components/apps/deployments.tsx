@@ -1,16 +1,14 @@
+import { ArrowRotateAnticlockwiseOutline18 } from '~/components/icons/nucleo/ArrowRotateAnticlockwiseOutline18';
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { ChevronDownOutline18 } from '~/components/icons/nucleo/ChevronDownOutline18';
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
+import { CodeCommitOutline18 } from '~/components/icons/nucleo/CodeCommitOutline18';
+import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
+import { HistoryOutline18 } from '~/components/icons/nucleo/HistoryOutline18';
+import { MediaPlayOutline18 } from '~/components/icons/nucleo/MediaPlayOutline18';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  Play,
-  History,
-  RotateCcw,
-  Copy,
-  Check,
-  ChevronDown,
-  GitCommit,
-  CircleDashed,
-} from 'lucide-react';
 import {
   getCommitsOptions,
   getDeploymentsOptions,
@@ -63,9 +61,9 @@ function GitSetupInstructions(props: {
           className="cursor-pointer rounded p-1 text-text-tertiary transition-colors hover:bg-white/10 hover:text-text"
         >
           {copied ? (
-            <Check className="size-3.5 text-emerald-400" />
+            <CheckOutline18 className="size-3.5 text-emerald-400" />
           ) : (
-            <Copy className="size-3.5" />
+            <CopyOutline18 className="size-3.5" />
           )}
         </button>
       </div>
@@ -154,7 +152,7 @@ export function DeploymentsView(props: DeploymentsViewProps) {
         />
         <Button
           label="Deploy latest"
-          icon={<Play className="size-3.5" />}
+          icon={<MediaPlayOutline18 className="size-3.5" />}
           size="sm"
           onClick={handleDeploy}
           isLoading={triggerDeploy.isPending}
@@ -166,7 +164,7 @@ export function DeploymentsView(props: DeploymentsViewProps) {
         <EmptyPage
           className="mx-8 my-6 flex-1"
           fill
-          icon={RotateCcw}
+          icon={ArrowRotateAnticlockwiseOutline18}
           title="No deployments yet."
           subtitle={
             app.source === 'local'

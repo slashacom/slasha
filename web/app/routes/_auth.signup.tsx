@@ -1,4 +1,5 @@
-import { MailIcon, KeyRoundIcon } from 'lucide-react';
+import { EnvelopeOutline18 } from '~/components/icons/nucleo/EnvelopeOutline18';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
 import { redirect, useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 import { Button } from '~/components/interface/button';
@@ -90,7 +91,7 @@ export default function Signup() {
               Email address
             </Label>
             <div className="relative">
-              <MailIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+              <EnvelopeOutline18 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
               <Input
                 id="email"
                 name="email"
@@ -111,7 +112,7 @@ export default function Signup() {
               Password
             </Label>
             <div className="relative">
-              <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+              <KeyOutline18 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
                 id="password"
                 name="password"
@@ -136,7 +137,7 @@ export default function Signup() {
               Confirm password
             </Label>
             <div className="relative">
-              <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+              <KeyOutline18 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
                 id="confirmPassword"
                 name="confirmPassword"

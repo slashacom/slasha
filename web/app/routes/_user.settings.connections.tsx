@@ -1,5 +1,6 @@
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Trash2Icon, PencilIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
@@ -160,7 +161,7 @@ function EnabledGithubConnections() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  icon={<Trash2Icon className="size-4" />}
+                  icon={<TrashOutline18 className="size-4" />}
                   onClick={() => setDisconnectId(installation.installation_id)}
                   className="text-red-500/80 hover:text-red-500 hover:bg-red-500/10"
                 />
@@ -381,7 +382,7 @@ function GithubAppSetupManager() {
             <Button
               size="sm"
               variant="ghost"
-              icon={<PencilIcon className="size-4" />}
+              icon={<PencilOutline18 className="size-4" />}
               onClick={() => setIsEditing(true)}
             />
             <Button
@@ -390,7 +391,7 @@ function GithubAppSetupManager() {
               color="error"
               onClick={() => setIsDeleteDialogOpen(true)}
               isLoading={deleteSetup.isPending}
-              icon={<Trash2Icon className="size-4" />}
+              icon={<TrashOutline18 className="size-4" />}
             />
           </div>
         </div>

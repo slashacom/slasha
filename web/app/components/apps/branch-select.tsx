@@ -1,5 +1,7 @@
+import { ChevronDownOutline18 } from '~/components/icons/nucleo/ChevronDownOutline18';
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
+import { MagnifierOutline18 } from '~/components/icons/nucleo/MagnifierOutline18';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, GitBranch, Search } from 'lucide-react';
 import { cn } from '~/utils/classname';
 
 interface BranchSelectProps {
@@ -51,13 +53,13 @@ export function BranchSelect({
           <span className="text-text-tertiary">Loading branches...</span>
         ) : value ? (
           <div className="flex items-center gap-2 truncate">
-            <GitBranch className="size-3.5 text-text-secondary shrink-0" />
+            <CodeBranchOutline18 className="size-3.5 text-text-secondary shrink-0" />
             <span className="font-mono text-[13px] truncate">{value}</span>
           </div>
         ) : (
           <span className="text-text-tertiary">Select a branch...</span>
         )}
-        <ChevronDown
+        <ChevronDownOutline18
           className={cn(
             'size-4 text-text-tertiary transition-transform duration-200',
             isOpen && 'rotate-180'
@@ -68,7 +70,7 @@ export function BranchSelect({
       {isOpen && !isLoading && (
         <div className="absolute z-50 mt-1.5 w-full rounded-md border border-border bg-surface shadow-lg animate-in fade-in-50 slide-in-from-top-1">
           <div className="relative border-b border-border p-2">
-            <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+            <MagnifierOutline18 className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
             <input
               type="text"
               placeholder="Search branches..."
@@ -102,7 +104,7 @@ export function BranchSelect({
                       )}
                     >
                       <div className="flex items-center gap-2 truncate">
-                        <GitBranch className="size-3.5 text-text-tertiary shrink-0" />
+                        <CodeBranchOutline18 className="size-3.5 text-text-tertiary shrink-0" />
                         <span className="font-mono text-[13px] truncate">
                           {branch}
                         </span>

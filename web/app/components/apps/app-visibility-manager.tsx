@@ -1,5 +1,8 @@
+import { EyeOutline18 } from '~/components/icons/nucleo/EyeOutline18';
+import { EyeSlashOutline18 } from '~/components/icons/nucleo/EyeSlashOutline18';
+import { GlobeOutline18 } from '~/components/icons/nucleo/GlobeOutline18';
+import { LockOutline18 } from '~/components/icons/nucleo/LockOutline18';
 import { useState } from 'react';
-import { Lock, Globe, Eye, EyeOff } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { App, AppVisibility } from '~/models/app';
@@ -24,19 +27,19 @@ const VISIBILITY_OPTIONS: {
     value: 'public',
     label: 'Public',
     description: 'Anyone with the URL.',
-    icon: Globe,
+    icon: GlobeOutline18,
   },
   {
     value: 'password',
     label: 'Password Protected',
     description: 'Visitors enter a password.',
-    icon: Lock,
+    icon: LockOutline18,
   },
   {
     value: 'private',
     label: 'Private',
     description: 'App members only.',
-    icon: Eye,
+    icon: EyeOutline18,
   },
 ];
 
@@ -158,5 +161,5 @@ export function AppVisibilityManager(props: AppVisibilityManagerProps) {
     </div>
   );
 
-  return <SettingsCard icon={Lock} title="Visibility" body={body} />;
+  return <SettingsCard icon={LockOutline18} title="Visibility" body={body} />;
 }

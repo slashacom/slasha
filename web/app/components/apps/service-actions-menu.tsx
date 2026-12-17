@@ -1,15 +1,13 @@
+import { ArrowRotateAnticlockwiseOutline18 } from '~/components/icons/nucleo/ArrowRotateAnticlockwiseOutline18';
+import { BoxArchiveOutline18 } from '~/components/icons/nucleo/BoxArchiveOutline18';
+import { DotsOutline18 } from '~/components/icons/nucleo/DotsOutline18';
+import { EyeOutline18 } from '~/components/icons/nucleo/EyeOutline18';
+import { MediaStopOutline18 } from '~/components/icons/nucleo/MediaStopOutline18';
+import { PlugOutline18 } from '~/components/icons/nucleo/PlugOutline18';
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import {
-  Archive,
-  Eye,
-  MoreHorizontal,
-  Plug,
-  RefreshCw,
-  RotateCcw,
-  Square,
-  Trash2,
-} from 'lucide-react';
 import { toast } from 'sonner';
 import type { Service } from '~/models/service';
 import {
@@ -107,7 +105,7 @@ export function ServiceActionsMenu(props: ServiceActionsMenuProps) {
             aria-label="Service actions"
             className={triggerClasses}
           >
-            <MoreHorizontal className="size-4" />
+            <DotsOutline18 className="size-4" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -117,37 +115,37 @@ export function ServiceActionsMenu(props: ServiceActionsMenuProps) {
                 navigate(`/apps/${appSlug}/services/${service.id}`)
               }
             >
-              <Eye className="size-3.5" />
+              <EyeOutline18 className="size-3.5" />
               View service
             </DropdownMenuItem>
           ) : null}
           {isRunning ? (
             <DropdownMenuItem onClick={() => setShowConnect(true)}>
-              <Plug className="size-3.5" />
+              <PlugOutline18 className="size-3.5" />
               Connect
             </DropdownMenuItem>
           ) : null}
           {canRestart ? (
             <DropdownMenuItem onClick={() => setShowRestartConfirm(true)}>
-              <RefreshCw className="size-3.5" />
+              <RefreshClockwiseOutline18 className="size-3.5" />
               Restart
             </DropdownMenuItem>
           ) : null}
           {canRedeploy ? (
             <DropdownMenuItem onClick={() => setShowRedeployConfirm(true)}>
-              <RotateCcw className="size-3.5" />
+              <ArrowRotateAnticlockwiseOutline18 className="size-3.5" />
               Redeploy
             </DropdownMenuItem>
           ) : null}
           {isRunning ? (
             <DropdownMenuItem onClick={() => setShowStopConfirm(true)}>
-              <Square className="size-3.5" />
+              <MediaStopOutline18 className="size-3.5" />
               Stop
             </DropdownMenuItem>
           ) : null}
           {service.kind !== 'Redis' ? (
             <DropdownMenuItem onClick={() => setShowBackupConfig(true)}>
-              <Archive className="size-3.5" />
+              <BoxArchiveOutline18 className="size-3.5" />
               Backup settings
             </DropdownMenuItem>
           ) : null}
@@ -156,7 +154,7 @@ export function ServiceActionsMenu(props: ServiceActionsMenuProps) {
             variant="destructive"
             onClick={() => setShowDeleteConfirm(true)}
           >
-            <Trash2 className="size-3.5" />
+            <TrashOutline18 className="size-3.5" />
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>

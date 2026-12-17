@@ -1,14 +1,12 @@
+import { ExternalLinkOutline18 } from '~/components/icons/nucleo/ExternalLinkOutline18';
+import { GlobeOutline18 } from '~/components/icons/nucleo/GlobeOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { TabActions } from '~/components/interface/tab-actions';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  Globe,
-  Plus,
-  RefreshCw,
-  Trash2,
-  Loader2,
-  ExternalLink,
-} from 'lucide-react';
 import { toast } from 'sonner';
 
 import {
@@ -77,7 +75,7 @@ export function DomainManager(props: DomainManagerProps) {
   if (domainsLoading) {
     return (
       <div className="flex h-32 items-center justify-center text-text-tertiary">
-        <Loader2 className="size-5 animate-spin" />
+        <LoaderOutline18 className="size-5 animate-spin" />
         <span className="ml-2">Loading domains...</span>
       </div>
     );
@@ -94,7 +92,7 @@ export function DomainManager(props: DomainManagerProps) {
       <form onSubmit={handleAdd} className="mb-6">
         <HStack space={2}>
           <div className="relative flex-1">
-            <Globe className="absolute left-3 top-1/2 z-10 size-3.5 -translate-y-1/2 text-text-tertiary" />
+            <GlobeOutline18 className="absolute left-3 top-1/2 z-10 size-3.5 -translate-y-1/2 text-text-tertiary" />
             <Input
               placeholder="example.com"
               value={newDomain}
@@ -105,7 +103,7 @@ export function DomainManager(props: DomainManagerProps) {
           <Button
             type="submit"
             label="Add domain"
-            icon={<Plus className="size-3.5" />}
+            icon={<PlusOutline18 className="size-3.5" />}
             isLoading={addDomain.isPending}
           />
         </HStack>
@@ -126,7 +124,7 @@ export function DomainManager(props: DomainManagerProps) {
 
       {domains.length === 0 ? (
         <EmptyPage
-          icon={Globe}
+          icon={GlobeOutline18}
           size="sm"
           title="No custom domains yet."
           subtitle="Add one above. HTTPS is automatic."
@@ -141,7 +139,7 @@ export function DomainManager(props: DomainManagerProps) {
                 <HStack justifyContent="between" alignItems="start">
                   <VStack space={0} className="min-w-0">
                     <HStack space={3}>
-                      <Globe className="size-3.5 shrink-0 text-text-tertiary" />
+                      <GlobeOutline18 className="size-3.5 shrink-0 text-text-tertiary" />
                       <span className="truncate text-[13px] font-medium text-text">
                         {domain.domain}
                       </span>
@@ -152,7 +150,7 @@ export function DomainManager(props: DomainManagerProps) {
                         className="inline-flex items-center gap-1 text-[11px] text-text-tertiary transition-colors hover:text-text"
                       >
                         Open
-                        <ExternalLink className="size-3" />
+                        <ExternalLinkOutline18 className="size-3" />
                       </a>
                     </HStack>
                   </VStack>
@@ -167,7 +165,7 @@ export function DomainManager(props: DomainManagerProps) {
                     <Button
                       variant="ghost"
                       color="error"
-                      icon={<Trash2 className="size-3.5" />}
+                      icon={<TrashOutline18 className="size-3.5" />}
                       onClick={() => handleDelete(domain.id)}
                       isLoading={
                         deleteDomain.isPending &&
@@ -198,7 +196,7 @@ export function DomainManager(props: DomainManagerProps) {
             onClick={() => refetchHealth()}
             isDisabled={healthFetching}
             icon={
-              <RefreshCw
+              <RefreshClockwiseOutline18
                 className={cn('size-3.5', healthFetching && 'animate-spin')}
               />
             }

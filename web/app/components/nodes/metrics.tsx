@@ -1,6 +1,9 @@
+import { DatabaseOutline18 } from '~/components/icons/nucleo/DatabaseOutline18';
+import { GaugeOutline18 } from '~/components/icons/nucleo/GaugeOutline18';
+import { HardDriveOutline18 } from '~/components/icons/nucleo/HardDriveOutline18';
+import { MicrochipOutline18 } from '~/components/icons/nucleo/MicrochipOutline18';
 import { useState } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { Cpu, Database, Gauge, HardDrive } from 'lucide-react';
 import {
   getNodeMetricsOptions,
   getLatestNodeMetricOptions,
@@ -72,25 +75,25 @@ export function NodeMetricsView(props: NodeMetricsViewProps) {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <MetricStatCard
                 label="CPU Usage"
-                icon={Cpu}
+                icon={MicrochipOutline18}
                 value={`${latest?.cpu_usage.toFixed(2) ?? '0.00'}%`}
                 hint="Host-wide utilization"
               />
               <MetricStatCard
                 label="Memory Usage"
-                icon={Database}
+                icon={DatabaseOutline18}
                 value={formatMiB(latest?.memory_used ?? 0)}
                 hint={`${percent(latest?.memory_used ?? 0, latest?.memory_total ?? 0)}% of ${formatMiB(latest?.memory_total ?? 0)}`}
               />
               <MetricStatCard
                 label="Disk Usage"
-                icon={HardDrive}
+                icon={HardDriveOutline18}
                 value={formatMiB(latest?.disk_used ?? 0)}
                 hint={`${percent(latest?.disk_used ?? 0, latest?.disk_total ?? 0)}% of ${formatMiB(latest?.disk_total ?? 0)}`}
               />
               <MetricStatCard
                 label="Load Average"
-                icon={Gauge}
+                icon={GaugeOutline18}
                 value={latest?.load_average.toFixed(2) ?? '0.00'}
                 hint="1-minute average"
               />

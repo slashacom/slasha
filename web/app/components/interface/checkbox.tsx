@@ -1,6 +1,6 @@
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
 import * as React from 'react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
-import { CheckIcon } from 'lucide-react';
 
 import { cn } from '~/utils/classname';
 
@@ -21,7 +21,7 @@ function Checkbox(
         data-slot="checkbox-indicator"
         className="flex items-center justify-center text-current transition-none"
       >
-        <CheckIcon className="size-3.5" />
+        <CheckOutline18 className="size-3.5" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

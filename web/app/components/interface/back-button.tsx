@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftOutline18 } from '~/components/icons/nucleo/ArrowLeftOutline18';
 import { Link } from 'react-router';
 
 type BackButtonProps = {
@@ -16,7 +16,7 @@ export function BackButton(props: BackButtonProps) {
       title={label}
       className="group flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-surface !no-underline transition-colors hover:bg-hover"
     >
-      <ArrowLeft className="size-3.5 text-text-tertiary transition-colors group-hover:text-text" />
+      <ArrowLeftOutline18 className="size-3.5 text-text-tertiary transition-colors group-hover:text-text" />
     </Link>
   );
 }

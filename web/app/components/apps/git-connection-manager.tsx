@@ -1,13 +1,11 @@
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
+import { ExternalLinkOutline18 } from '~/components/icons/nucleo/ExternalLinkOutline18';
+import { LinkOutline18 } from '~/components/icons/nucleo/LinkOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
+import { XmarkOutline18 } from '~/components/icons/nucleo/XmarkOutline18';
 import { useState } from 'react';
-import {
-  ExternalLink,
-  GitBranch,
-  Link as LinkIcon,
-  Check,
-  X,
-  RefreshCw,
-  Pencil,
-} from 'lucide-react';
 import type { App } from '~/models/app';
 import type { GitAppConnection } from '~/queries/apps';
 import {
@@ -69,7 +67,7 @@ export function GitConnectionManager(props: Props) {
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-[12px] text-text-tertiary">
-            <LinkIcon className="size-3.5" />
+            <LinkOutline18 className="size-3.5" />
             Repository
           </div>
           <a
@@ -79,12 +77,12 @@ export function GitConnectionManager(props: Props) {
             className="mt-1.5 flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-text hover:underline"
           >
             <span className="truncate">{connection.clone_url}</span>
-            <ExternalLink className="size-3.5 shrink-0 text-text-tertiary" />
+            <ExternalLinkOutline18 className="size-3.5 shrink-0 text-text-tertiary" />
           </a>
         </div>
         <div>
           <div className="flex items-center gap-2 text-[12px] text-text-tertiary">
-            <GitBranch className="size-3.5" />
+            <CodeBranchOutline18 className="size-3.5" />
             Branch
           </div>
           {isEditingBranch ? (
@@ -109,7 +107,7 @@ export function GitConnectionManager(props: Props) {
                 color="primary"
                 size="sm"
                 variant="ghost"
-                icon={<Check className="size-4" />}
+                icon={<CheckOutline18 className="size-4" />}
                 onClick={handleSaveBranch}
                 isLoading={updateBranch.isPending}
               />
@@ -117,7 +115,7 @@ export function GitConnectionManager(props: Props) {
                 color="neutral"
                 size="sm"
                 variant="ghost"
-                icon={<X className="size-4" />}
+                icon={<XmarkOutline18 className="size-4" />}
                 onClick={() => {
                   setIsEditingBranch(false);
                   setBranchValue(app.default_branch);
@@ -134,7 +132,7 @@ export function GitConnectionManager(props: Props) {
                 color="neutral"
                 size="sm"
                 variant="ghost"
-                icon={<Pencil className="size-3.5" />}
+                icon={<PencilOutline18 className="size-3.5" />}
                 onClick={() => setIsEditingBranch(true)}
                 title="Edit Branch"
               />
@@ -147,12 +145,12 @@ export function GitConnectionManager(props: Props) {
 
   return (
     <SettingsCard
-      icon={GitBranch}
+      icon={CodeBranchOutline18}
       title="Repository"
       actions={
         <Button
           variant="ghost"
-          icon={<RefreshCw className="size-4" />}
+          icon={<RefreshClockwiseOutline18 className="size-4" />}
           onClick={handleSync}
           isDisabled={syncApp.isPending}
           title="Sync"

@@ -1,5 +1,6 @@
+import { HardDriveOutline18 } from '~/components/icons/nucleo/HardDriveOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
 import { useQuery } from '@tanstack/react-query';
-import { HardDrive, Loader2 } from 'lucide-react';
 
 import { getVolumesOptions } from '~/queries/storage';
 import { EmptyPage } from '~/components/global/empty-page';
@@ -21,11 +22,11 @@ export function StorageManager(props: StorageManagerProps) {
     <div className="p-6">
       {isLoading ? (
         <div className="flex h-24 items-center justify-center text-text-tertiary">
-          <Loader2 className="size-5 animate-spin" />
+          <LoaderOutline18 className="size-5 animate-spin" />
         </div>
       ) : volumes.length === 0 ? (
         <EmptyPage
-          icon={HardDrive}
+          icon={HardDriveOutline18}
           size="sm"
           title="No persistent storage."
           subtitle="Mount one to keep files across deploys."
@@ -36,7 +37,7 @@ export function StorageManager(props: StorageManagerProps) {
             <div key={volume.path} className="px-4 py-3">
               <HStack justifyContent="between">
                 <HStack space={3}>
-                  <HardDrive className="size-3.5 text-text-tertiary" />
+                  <HardDriveOutline18 className="size-3.5 text-text-tertiary" />
                   <span className="font-mono text-[13px] text-text">
                     {volume.path}
                   </span>
@@ -70,7 +71,7 @@ export function StorageManager(props: StorageManagerProps) {
 
   return (
     <SettingsCard
-      icon={HardDrive}
+      icon={HardDriveOutline18}
       title="Volumes"
       description="Files outside volumes reset on every deploy."
       body={body}

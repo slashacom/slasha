@@ -1,6 +1,6 @@
+import { SlidersOutline18 } from '~/components/icons/nucleo/SlidersOutline18';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Settings2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useUpdateAppSettings } from '~/queries/apps';
 import type { App } from '~/models/app';
@@ -43,7 +43,7 @@ export function AppNameManager(props: AppNameManagerProps) {
 
   return (
     <SettingsCard
-      icon={Settings2}
+      icon={SlidersOutline18}
       title="Name"
       description="Slug and URL stay the same."
     >

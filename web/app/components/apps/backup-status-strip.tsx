@@ -1,5 +1,5 @@
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
 import { useQuery } from '@tanstack/react-query';
-import { RefreshCw } from 'lucide-react';
 
 import {
   getBackupStatusOptions,
@@ -81,7 +81,9 @@ export function BackupStatusStrip(props: BackupStatusStripProps) {
           disabled={isChecking}
           className="inline-flex items-center gap-1 text-[11px] text-text-tertiary transition-colors hover:text-text disabled:opacity-50"
         >
-          <RefreshCw className={cn('size-3', isChecking && 'animate-spin')} />
+          <RefreshClockwiseOutline18
+            className={cn('size-3', isChecking && 'animate-spin')}
+          />
           Check replica
         </button>
       </div>

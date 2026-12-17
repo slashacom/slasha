@@ -1,4 +1,5 @@
-import { Boxes, CircleDashed } from 'lucide-react';
+import { BoxOutline18 } from '~/components/icons/nucleo/BoxOutline18';
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
 import type { ProcessContainer } from '~/models/app-scale';
 import type { DeploymentStatus } from '~/models/deployment';
 import { EmptyPage } from '~/components/global/empty-page';
@@ -46,7 +47,7 @@ export function ProcessExplorer(props: ProcessExplorerProps) {
         alignItems="center"
         className="rounded-lg border border-dashed border-border bg-surface/30 px-6 py-14"
       >
-        <CircleDashed className="size-5 animate-spin text-text-tertiary" />
+        <CircleDashedOutline18 className="size-5 animate-spin text-text-tertiary" />
         <p className="text-[13px] text-text-tertiary">
           Starting containers for this deployment.
         </p>
@@ -57,7 +58,7 @@ export function ProcessExplorer(props: ProcessExplorerProps) {
   if (processes.length === 0) {
     return (
       <EmptyPage
-        icon={Boxes}
+        icon={BoxOutline18}
         title="No processes running."
         subtitle={emptySubtitle(deploymentStatus)}
       />

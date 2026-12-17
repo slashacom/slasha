@@ -1,6 +1,8 @@
+import { CircleWarningOutline18 } from '~/components/icons/nucleo/CircleWarningOutline18';
+import { ClockOutline18 } from '~/components/icons/nucleo/ClockOutline18';
+import { HardDriveOutline18 } from '~/components/icons/nucleo/HardDriveOutline18';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { AlertCircle, Clock, HardDrive } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '~/components/interface/button';
 import {
@@ -149,7 +151,7 @@ export function ServiceBackupConfigModal(props: ServiceBackupConfigModalProps) {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-text-secondary">
-                  <Clock className="size-4" />
+                  <ClockOutline18 className="size-4" />
                 </div>
                 <div>
                   <h4 className="text-[13px] font-semibold text-text">
@@ -270,7 +272,7 @@ export function ServiceBackupConfigModal(props: ServiceBackupConfigModalProps) {
           <div className="rounded-lg border border-border bg-surface/30 p-4 space-y-3.5">
             <div className="flex items-center gap-2.5">
               <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-text-secondary">
-                <HardDrive className="size-4" />
+                <HardDriveOutline18 className="size-4" />
               </div>
               <div>
                 <h4 className="text-[13px] font-semibold text-text">
@@ -323,7 +325,7 @@ export function ServiceBackupConfigModal(props: ServiceBackupConfigModalProps) {
 
               {!keepLocal && !s3StorageId && (
                 <div className="flex items-center gap-2 rounded-md border border-red-500/20 bg-red-500/10 px-3 py-2 text-[12px] text-red-400">
-                  <AlertCircle className="size-3.5 shrink-0" />
+                  <CircleWarningOutline18 className="size-3.5 shrink-0" />
                   <span>
                     At least one destination (Local Storage or S3) must be
                     enabled.

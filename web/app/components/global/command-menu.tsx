@@ -1,27 +1,25 @@
+import { ArrowDoorOutOutline18 } from '~/components/icons/nucleo/ArrowDoorOutOutline18';
+import { BellOutline18 } from '~/components/icons/nucleo/BellOutline18';
+import { BoxOutline18 } from '~/components/icons/nucleo/BoxOutline18';
+import { ChartActivityOutline18 } from '~/components/icons/nucleo/ChartActivityOutline18';
+import { ClockOutline18 } from '~/components/icons/nucleo/ClockOutline18';
+import { CloudOutline18 } from '~/components/icons/nucleo/CloudOutline18';
+import { DatabaseOutline18 } from '~/components/icons/nucleo/DatabaseOutline18';
+import { FileContentOutline18 } from '~/components/icons/nucleo/FileContentOutline18';
+import { GaugeOutline18 } from '~/components/icons/nucleo/GaugeOutline18';
+import { GearOutline18 } from '~/components/icons/nucleo/GearOutline18';
+import { Grid2Outline18 } from '~/components/icons/nucleo/Grid2Outline18';
+import { HistoryOutline18 } from '~/components/icons/nucleo/HistoryOutline18';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
+import { LayersOutline18 } from '~/components/icons/nucleo/LayersOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
+import { ServerOutline18 } from '~/components/icons/nucleo/ServerOutline18';
+import { UserOutline18 } from '~/components/icons/nucleo/UserOutline18';
+import { UsersOutline18 } from '~/components/icons/nucleo/UsersOutline18';
+import { WebhookOutline18 } from '~/components/icons/nucleo/WebhookOutline18';
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import {
-  Activity,
-  Bell,
-  Box,
-  Clock,
-  Cloud,
-  Database,
-  FileText,
-  Gauge,
-  History,
-  KeyRound,
-  Layers,
-  LayoutGrid,
-  LogOut,
-  Plus,
-  Server,
-  Settings,
-  User as UserIcon,
-  Users,
-  Webhook,
-} from 'lucide-react';
 import {
   CommandDialog,
   CommandEmpty,
@@ -112,56 +110,56 @@ export function CommandMenu(props: CommandMenuProps) {
               value={`Deployments ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/deployments`)}
             >
-              <History />
+              <HistoryOutline18 />
               Deployments
             </CommandItem>
             <CommandItem
               value={`Scaling ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/scaling`)}
             >
-              <Layers />
+              <LayersOutline18 />
               Scaling
             </CommandItem>
             <CommandItem
               value={`Services ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/services`)}
             >
-              <Database />
+              <DatabaseOutline18 />
               Services
             </CommandItem>
             <CommandItem
               value={`Crons ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/crons`)}
             >
-              <Clock />
+              <ClockOutline18 />
               Crons
             </CommandItem>
             <CommandItem
               value={`Metrics ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/metrics`)}
             >
-              <Activity />
+              <ChartActivityOutline18 />
               Metrics
             </CommandItem>
             <CommandItem
               value={`Files ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/files`)}
             >
-              <FileText />
+              <FileContentOutline18 />
               Files
             </CommandItem>
             <CommandItem
               value={`App settings ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/settings`)}
             >
-              <Settings />
+              <GearOutline18 />
               App settings
             </CommandItem>
             <CommandItem
               value={`New cron job ${appSlug}`}
               onSelect={() => go(`/apps/${appSlug}/crons/new`)}
             >
-              <Plus />
+              <PlusOutline18 />
               New cron job
             </CommandItem>
           </CommandGroup>
@@ -169,36 +167,36 @@ export function CommandMenu(props: CommandMenuProps) {
 
         <CommandGroup heading="Go to">
           <CommandItem onSelect={() => go('/apps')}>
-            <LayoutGrid />
+            <Grid2Outline18 />
             Apps
           </CommandItem>
           {isAdmin ? (
             <CommandItem onSelect={() => go('/nodes')}>
-              <Server />
+              <ServerOutline18 />
               Nodes
             </CommandItem>
           ) : null}
           {isAdmin ? (
             <CommandItem onSelect={() => go('/alerts')}>
-              <Bell />
+              <BellOutline18 />
               Alerts
             </CommandItem>
           ) : null}
           {isAdmin ? (
             <CommandItem onSelect={() => go('/users')}>
-              <Users />
-              Users
+              <UsersOutline18 />
+              UsersOutline18
             </CommandItem>
           ) : null}
           {isAdmin ? (
             <CommandItem onSelect={() => go('/settings/s3-storages')}>
-              <Cloud />
+              <CloudOutline18 />
               S3 Storages
             </CommandItem>
           ) : null}
           <CommandItem onSelect={() => go('/settings/account')}>
-            <Settings />
-            Settings
+            <GearOutline18 />
+            GearOutline18
           </CommandItem>
         </CommandGroup>
 
@@ -210,7 +208,7 @@ export function CommandMenu(props: CommandMenuProps) {
                 value={`${item.app.name} ${item.app.slug}`}
                 onSelect={() => go(`/apps/${item.app.slug}`)}
               >
-                <Box />
+                <BoxOutline18 />
                 {item.app.name}
                 <CommandShortcut>{item.app.slug}</CommandShortcut>
               </CommandItem>
@@ -226,7 +224,7 @@ export function CommandMenu(props: CommandMenuProps) {
                 value={`${node.name} node ${node.id}`}
                 onSelect={() => go(`/nodes/${node.id}`)}
               >
-                <Server />
+                <ServerOutline18 />
                 {node.name}
               </CommandItem>
             ))}
@@ -241,7 +239,7 @@ export function CommandMenu(props: CommandMenuProps) {
                 value={`${rule.name} rule ${rule.id}`}
                 onSelect={() => go(`/alerts/rules/${rule.id}/edit`)}
               >
-                <Gauge />
+                <GaugeOutline18 />
                 {rule.name}
               </CommandItem>
             ))}
@@ -256,7 +254,7 @@ export function CommandMenu(props: CommandMenuProps) {
                 value={`${channel.name} channel ${channel.id}`}
                 onSelect={() => go(`/alerts/channels/${channel.id}/edit`)}
               >
-                <Webhook />
+                <WebhookOutline18 />
                 {channel.name}
               </CommandItem>
             ))}
@@ -271,7 +269,7 @@ export function CommandMenu(props: CommandMenuProps) {
                 value={`${user.email} user ${user.id}`}
                 onSelect={() => go(`/users/${user.id}/edit`)}
               >
-                <UserIcon />
+                <UserOutline18 />
                 {user.email}
               </CommandItem>
             ))}
@@ -280,41 +278,41 @@ export function CommandMenu(props: CommandMenuProps) {
 
         <CommandGroup heading="Create">
           <CommandItem onSelect={() => go('/apps/new')}>
-            <Plus />
+            <PlusOutline18 />
             New app
           </CommandItem>
           {isAdmin ? (
             <CommandItem onSelect={() => go('/nodes/new')}>
-              <Plus />
+              <PlusOutline18 />
               Connect node
             </CommandItem>
           ) : null}
           {isAdmin ? (
             <CommandItem onSelect={() => go('/alerts/rules/new')}>
-              <Plus />
+              <PlusOutline18 />
               New alert rule
             </CommandItem>
           ) : null}
           {isAdmin ? (
             <CommandItem onSelect={() => go('/alerts/channels/new')}>
-              <Plus />
+              <PlusOutline18 />
               New channel
             </CommandItem>
           ) : null}
           {isAdmin ? (
             <CommandItem onSelect={() => go('/users/new')}>
-              <Plus />
+              <PlusOutline18 />
               Add user
             </CommandItem>
           ) : null}
           {isAdmin ? (
             <CommandItem onSelect={() => go('/settings/s3-storages/new')}>
-              <Plus />
+              <PlusOutline18 />
               Add S3 storage
             </CommandItem>
           ) : null}
           <CommandItem onSelect={() => go('/settings/ssh-keys/new')}>
-            <KeyRound />
+            <KeyOutline18 />
             Add SSH key
           </CommandItem>
         </CommandGroup>
@@ -329,7 +327,7 @@ export function CommandMenu(props: CommandMenuProps) {
               })
             }
           >
-            <LogOut />
+            <ArrowDoorOutOutline18 />
             Log out
           </CommandItem>
         </CommandGroup>

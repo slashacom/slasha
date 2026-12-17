@@ -1,5 +1,6 @@
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '~/utils/classname';
 
@@ -38,9 +39,9 @@ export function CopyButton(props: CopyButtonProps) {
       )}
     >
       {copied ? (
-        <Check className="size-3 text-emerald-400" />
+        <CheckOutline18 className="size-3 text-emerald-400" />
       ) : (
-        <Copy className="size-3" />
+        <CopyOutline18 className="size-3" />
       )}
     </button>
   );

@@ -1,5 +1,6 @@
+import { ArrowUpRightOutline18 } from '~/components/icons/nucleo/ArrowUpRightOutline18';
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
 import { useNavigate } from 'react-router';
-import { ArrowUpRight, GitBranch } from 'lucide-react';
 import type { AppSource } from '~/models/app';
 import type { AppListItem } from '~/queries/apps';
 import { AppRuntimeBadge } from '~/components/apps/app-runtime-badge';
@@ -52,7 +53,7 @@ export function AppCard(props: AppCardProps) {
         className="mt-4 gap-2 border-t border-border/50 pt-3"
       >
         <HStack space={1.5} className="min-w-0">
-          <GitBranch className="size-3 shrink-0 text-text-tertiary" />
+          <CodeBranchOutline18 className="size-3 shrink-0 text-text-tertiary" />
           <span className="truncate text-[12px] text-text-tertiary">
             {app.default_branch}
           </span>
@@ -71,7 +72,7 @@ export function AppCard(props: AppCardProps) {
             className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-text-tertiary no-underline transition-colors hover:text-text"
           >
             Visit
-            <ArrowUpRight className="size-3" />
+            <ArrowUpRightOutline18 className="size-3" />
           </a>
         ) : (
           <span className="shrink-0 whitespace-nowrap text-[12px] text-text-tertiary/70">

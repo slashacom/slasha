@@ -1,4 +1,8 @@
-import { Activity, Clock, Cpu, HardDrive, MemoryStick } from 'lucide-react';
+import { ChartActivityOutline18 } from '~/components/icons/nucleo/ChartActivityOutline18';
+import { ClockOutline18 } from '~/components/icons/nucleo/ClockOutline18';
+import { HardDriveOutline18 } from '~/components/icons/nucleo/HardDriveOutline18';
+import { MicrochipOutline18 } from '~/components/icons/nucleo/MicrochipOutline18';
+import { RamOutline18 } from '~/components/icons/nucleo/RamOutline18';
 import type { Service } from '~/models/service';
 import type { ServiceStats } from '~/queries/services';
 import { HStack } from '~/components/interface/stacks';
@@ -89,7 +93,7 @@ export function ServiceStatsBar(props: ServiceStatsBarProps) {
         space={2}
         className="rounded-xl border border-border bg-surface/50 px-4 py-3"
       >
-        <Activity className="size-3.5 shrink-0 text-text-tertiary" />
+        <ChartActivityOutline18 className="size-3.5 shrink-0 text-text-tertiary" />
         <span className="text-[12px] text-text-tertiary">
           No live usage yet. Docker reports uptime, CPU, memory and disk once
           the container has been running for a few seconds.
@@ -101,27 +105,27 @@ export function ServiceStatsBar(props: ServiceStatsBarProps) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <StatTile
-        icon={Clock}
+        icon={ClockOutline18}
         label="Uptime"
         value={
           isRunning && stats?.started_at ? formatUptime(stats.started_at) : '—'
         }
       />
       <StatTile
-        icon={Cpu}
+        icon={MicrochipOutline18}
         label="CPU"
         value={
           stats?.cpu_percent != null ? `${stats.cpu_percent.toFixed(1)}%` : '—'
         }
       />
       <StatTile
-        icon={MemoryStick}
+        icon={RamOutline18}
         label="Memory"
         value={memValue}
         fraction={memFraction}
       />
       <StatTile
-        icon={HardDrive}
+        icon={HardDriveOutline18}
         label="Disk"
         value={
           stats?.disk_bytes != null ? formatFileSize(stats.disk_bytes) : '—'

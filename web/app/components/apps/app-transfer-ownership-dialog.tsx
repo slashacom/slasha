@@ -1,6 +1,8 @@
+import { CrownOutline18 } from '~/components/icons/nucleo/CrownOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
+import { TriangleWarningOutline18 } from '~/components/icons/nucleo/TriangleWarningOutline18';
 import { useEffect, useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { AlertTriangle, Crown, LoaderCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   Dialog,
@@ -83,7 +85,7 @@ export function AppTransferOwnershipDialog(
       <DialogContent className="max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2 text-amber-400">
-            <Crown className="size-4" />
+            <CrownOutline18 className="size-4" />
             <DialogTitle>Transfer Ownership</DialogTitle>
           </div>
           <DialogDescription className="mt-1.5 text-[13px] leading-relaxed">
@@ -95,7 +97,7 @@ export function AppTransferOwnershipDialog(
 
         <div className="space-y-4 py-2">
           <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 text-[12px] leading-relaxed text-amber-200/90">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-400" />
+            <TriangleWarningOutline18 className="mt-0.5 size-4 shrink-0 text-amber-400" />
             <span>
               The new owner will have full administrative control over this
               application. If you are not a system administrator, you will
@@ -163,9 +165,9 @@ export function AppTransferOwnershipDialog(
             )}
           >
             {transferOwnership.isPending ? (
-              <LoaderCircle className="size-3.5 animate-spin" />
+              <LoaderOutline18 className="size-3.5 animate-spin" />
             ) : (
-              <Crown className="size-3.5" />
+              <CrownOutline18 className="size-3.5" />
             )}
             Transfer Ownership
           </button>

@@ -1,8 +1,9 @@
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
+import { LinkOutline18 } from '~/components/icons/nucleo/LinkOutline18';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { GitBranch, Link as LinkIcon } from 'lucide-react';
 import { Page } from '~/components/global/page';
 import { Github } from '~/components/icons/github';
 import { Button } from '~/components/interface/button';
@@ -46,7 +47,7 @@ const SOURCE_OPTIONS: Array<{
 }> = [
   { id: 'local', label: 'Slasha Git' },
   { id: 'github', label: 'GitHub', icon: Github },
-  { id: 'git', label: 'Git URL', icon: GitBranch },
+  { id: 'git', label: 'Git URL', icon: CodeBranchOutline18 },
 ];
 
 export default function NewApp() {
@@ -336,7 +337,7 @@ export default function NewApp() {
                               />
                             ) : (
                               <>
-                                <GitBranch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+                                <CodeBranchOutline18 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
                                 <Input
                                   value={githubBranch}
                                   onChange={(event) =>
@@ -374,7 +375,7 @@ export default function NewApp() {
                     Repository URL
                   </Label>
                   <div className="relative">
-                    <LinkIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+                    <LinkOutline18 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
                     <Input
                       id="git-url"
                       type="url"
@@ -406,7 +407,7 @@ export default function NewApp() {
                       />
                     ) : (
                       <>
-                        <GitBranch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+                        <CodeBranchOutline18 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
                         <Input
                           id="git-branch"
                           value={gitBranch}

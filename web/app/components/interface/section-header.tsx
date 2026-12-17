@@ -1,11 +1,11 @@
-import type { LucideIcon } from 'lucide-react';
+import type { IconComponent } from '~/components/icons/types';
 import { BackButton } from '~/components/interface/back-button';
 import { HStack, VStack } from '~/components/interface/stacks';
 import { cn } from '~/utils/classname';
 
 type SectionHeaderProps = {
   backTo?: string;
-  icon?: LucideIcon;
+  icon?: IconComponent;
   title?: string;
   description?: string;
   actions?: React.ReactNode;

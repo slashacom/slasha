@@ -1,6 +1,7 @@
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
+import { MagnifierOutline18 } from '~/components/icons/nucleo/MagnifierOutline18';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { CircleDashed, Search } from 'lucide-react';
 import { getCommitsOptions } from '~/queries/deployments';
 import {
   Dialog,
@@ -44,7 +45,7 @@ export function CommitSelector(props: CommitSelectorProps) {
 
         <div className="px-6 py-4 border-b border-border">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+            <MagnifierOutline18 className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
             <Input
               placeholder="Search by message or SHA..."
               value={search}
@@ -58,7 +59,7 @@ export function CommitSelector(props: CommitSelectorProps) {
         <div className="max-h-[400px] overflow-y-auto">
           {isLoading ? (
             <VStack className="p-8 items-center" space={4}>
-              <CircleDashed className="size-6 animate-spin text-text-tertiary" />
+              <CircleDashedOutline18 className="size-6 animate-spin text-text-tertiary" />
               <p className="text-xs text-text-tertiary">Fetching commits...</p>
             </VStack>
           ) : filteredCommits.length === 0 ? (

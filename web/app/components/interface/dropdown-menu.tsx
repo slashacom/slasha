@@ -1,6 +1,7 @@
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { ChevronRightOutline18 } from '~/components/icons/nucleo/ChevronRightOutline18';
 import * as React from 'react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react';
 
 import { cn } from '~/utils/classname';
 
@@ -99,7 +100,7 @@ function DropdownMenuCheckboxItem(
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon className="size-4" />
+          <CheckOutline18 className="size-4" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -134,7 +135,7 @@ function DropdownMenuRadioItem(
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         <DropdownMenuPrimitive.ItemIndicator>
-          <CircleIcon className="size-2 fill-current" />
+          <span className="size-2 rounded-full bg-current" />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -214,7 +215,7 @@ function DropdownMenuSubTrigger(
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto size-4" />
+      <ChevronRightOutline18 className="ml-auto size-4" />
     </DropdownMenuPrimitive.SubTrigger>
   );
 }

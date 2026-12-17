@@ -1,15 +1,13 @@
+import { ArrowDoorInOutline18 } from '~/components/icons/nucleo/ArrowDoorInOutline18';
+import { ArrowRightOutline18 } from '~/components/icons/nucleo/ArrowRightOutline18';
+import { HouseOutline18 } from '~/components/icons/nucleo/HouseOutline18';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
+import { LockOutline18 } from '~/components/icons/nucleo/LockOutline18';
+import { TriangleWarningOutline18 } from '~/components/icons/nucleo/TriangleWarningOutline18';
+import { UserXmarkOutline18 } from '~/components/icons/nucleo/UserXmarkOutline18';
 import { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
-import {
-  Lock,
-  KeyRoundIcon,
-  ArrowRight,
-  UserX,
-  Home,
-  Loader2,
-  LogIn,
-  AlertTriangle,
-} from 'lucide-react';
 import { toast } from 'sonner';
 import { useVerifyAppAccess } from '~/queries/apps';
 import { Button } from '~/components/interface/button';
@@ -97,13 +95,13 @@ export default function AppAccessPage(props: Props) {
         <div className="w-full rounded-2xl border border-border bg-surface/80 p-8 shadow-2xl backdrop-blur-xl">
           {checking ? (
             <div className="flex flex-col items-center py-6 text-center">
-              <Loader2 className="mb-3 size-8 animate-spin text-text-secondary" />
+              <LoaderOutline18 className="mb-3 size-8 animate-spin text-text-secondary" />
               <p className="text-sm font-medium text-text">Verifying access…</p>
             </div>
           ) : unauthenticated ? (
             <div className="flex flex-col items-center text-center">
               <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/10 text-amber-400 shadow-inner">
-                <Lock className="size-5" />
+                <LockOutline18 className="size-5" />
               </div>
               <h1 className="text-xl font-semibold tracking-tight text-text">
                 Authentication Required
@@ -121,7 +119,7 @@ export default function AppAccessPage(props: Props) {
                     )
                   }
                   label="Log In to Slasha"
-                  icon={<LogIn className="size-4" />}
+                  icon={<ArrowDoorInOutline18 className="size-4" />}
                   className="h-11 w-full justify-center bg-white text-bg font-medium hover:bg-white/90 focus:ring-0 focus:ring-offset-0"
                 />
               </VStack>
@@ -129,7 +127,7 @@ export default function AppAccessPage(props: Props) {
           ) : forbiddenReason ? (
             <div className="flex flex-col items-center text-center">
               <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-red-500/20 bg-red-500/10 text-red-400 shadow-inner">
-                <UserX className="size-5" />
+                <UserXmarkOutline18 className="size-5" />
               </div>
               <h1 className="text-xl font-semibold tracking-tight text-text">
                 Access Denied
@@ -143,7 +141,7 @@ export default function AppAccessPage(props: Props) {
                 <Button
                   onClick={() => navigate('/apps')}
                   label="Go to Dashboard"
-                  icon={<Home className="size-4" />}
+                  icon={<HouseOutline18 className="size-4" />}
                   className="h-11 w-full justify-center bg-white text-bg font-medium hover:bg-white/90 focus:ring-0 focus:ring-offset-0"
                 />
               </VStack>
@@ -151,7 +149,7 @@ export default function AppAccessPage(props: Props) {
           ) : errorReason ? (
             <div className="flex flex-col items-center text-center">
               <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/10 text-amber-400 shadow-inner">
-                <AlertTriangle className="size-5" />
+                <TriangleWarningOutline18 className="size-5" />
               </div>
               <h1 className="text-xl font-semibold tracking-tight text-text">
                 Invalid Verification Request
@@ -163,7 +161,7 @@ export default function AppAccessPage(props: Props) {
                 <Button
                   onClick={() => navigate('/apps')}
                   label="Go to Dashboard"
-                  icon={<Home className="size-4" />}
+                  icon={<HouseOutline18 className="size-4" />}
                   className="h-11 w-full justify-center bg-white text-bg font-medium hover:bg-white/90 focus:ring-0 focus:ring-offset-0"
                 />
               </VStack>
@@ -172,7 +170,7 @@ export default function AppAccessPage(props: Props) {
             <>
               <div className="mb-6 flex flex-col items-center text-center">
                 <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-border/80 bg-bg/60 text-text shadow-inner">
-                  <Lock className="size-5 text-text-secondary" />
+                  <LockOutline18 className="size-5 text-text-secondary" />
                 </div>
                 <h1 className="text-xl font-semibold tracking-tight text-text">
                   Access Required
@@ -193,7 +191,7 @@ export default function AppAccessPage(props: Props) {
                       Password
                     </Label>
                     <div className="relative">
-                      <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+                      <KeyOutline18 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
                       <PasswordInput
                         id="app-password"
                         placeholder="Enter password…"
@@ -209,7 +207,7 @@ export default function AppAccessPage(props: Props) {
                   <Button
                     type="submit"
                     label={verifyAccess.isPending ? 'Verifying…' : 'Continue'}
-                    icon={<ArrowRight className="size-4" />}
+                    icon={<ArrowRightOutline18 className="size-4" />}
                     isLoading={verifyAccess.isPending}
                     isDisabled={verifyAccess.isPending}
                     className="mt-1 h-11 w-full justify-center bg-white text-bg font-medium hover:bg-white/90 focus:ring-0 focus:ring-offset-0"

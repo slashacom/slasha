@@ -1,6 +1,8 @@
+import { EyeOutline18 } from '~/components/icons/nucleo/EyeOutline18';
+import { EyeSlashOutline18 } from '~/components/icons/nucleo/EyeSlashOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Eye, EyeOff, Pencil } from 'lucide-react';
 import type { Service } from '~/models/service';
 import { getServiceEnvVarsOptions } from '~/queries/services';
 import { Button } from '~/components/interface/button';
@@ -65,9 +67,9 @@ function VariableRow(props: VariableRowProps) {
           className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-text-tertiary transition-colors hover:bg-white/5 hover:text-text"
         >
           {revealed ? (
-            <EyeOff className="size-3" />
+            <EyeSlashOutline18 className="size-3" />
           ) : (
-            <Eye className="size-3" />
+            <EyeOutline18 className="size-3" />
           )}
         </button>
       ) : null}
@@ -115,7 +117,7 @@ export function ServiceConnectionCard(props: ServiceConnectionCardProps) {
           label="Edit variables"
           variant="ghost"
           size="sm"
-          icon={<Pencil className="size-3.5" />}
+          icon={<PencilOutline18 className="size-3.5" />}
           onClick={() => setEditing(true)}
         />
       </HStack>

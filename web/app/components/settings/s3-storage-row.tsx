@@ -1,4 +1,7 @@
-import { Cloud, Pencil, RefreshCw, Trash2Icon } from 'lucide-react';
+import { CloudOutline18 } from '~/components/icons/nucleo/CloudOutline18';
+import { PencilOutline18 } from '~/components/icons/nucleo/PencilOutline18';
+import { RefreshClockwiseOutline18 } from '~/components/icons/nucleo/RefreshClockwiseOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import type { S3Storage } from '~/models/s3-storage';
@@ -37,7 +40,7 @@ export function S3StorageRow(props: S3StorageRowProps) {
     <tr className="group transition-colors hover:bg-white/[0.01]">
       <td className="py-4 pr-4 align-top">
         <div className="flex items-center gap-2.5">
-          <Cloud className="size-4 text-text-tertiary" />
+          <CloudOutline18 className="size-4 text-text-tertiary" />
           <div className="min-w-0">
             <span className="block font-medium text-text">{storage.name}</span>
             <span className="block font-mono text-[11px] text-text-tertiary">
@@ -70,7 +73,7 @@ export function S3StorageRow(props: S3StorageRowProps) {
             label="Test"
             variant="ghost"
             size="sm"
-            icon={<RefreshCw className="size-3.5" />}
+            icon={<RefreshClockwiseOutline18 className="size-3.5" />}
             isLoading={testMutation.isPending}
             isDisabled={testMutation.isPending}
             onClick={handleTestConnection}
@@ -79,13 +82,13 @@ export function S3StorageRow(props: S3StorageRowProps) {
             actions={[
               {
                 label: 'Edit storage',
-                icon: Pencil,
+                icon: PencilOutline18,
                 onClick: () =>
                   navigate(`/settings/s3-storages/${storage.id}/edit`),
               },
               {
                 label: 'Delete storage',
-                icon: Trash2Icon,
+                icon: TrashOutline18,
                 isDestructive: true,
                 onClick: () => onDelete(storage),
               },

@@ -1,12 +1,13 @@
+import { EyeOutline18 } from '~/components/icons/nucleo/EyeOutline18';
+import { EyeSlashOutline18 } from '~/components/icons/nucleo/EyeSlashOutline18';
 import { type ComponentPropsWithRef, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
 import { Input } from '~/components/interface/input';
 import { cn } from '~/utils/classname';
 
 export function PasswordInput(props: ComponentPropsWithRef<'input'>) {
   const { className, ...rest } = props;
   const [isVisible, setIsVisible] = useState(false);
-  const Icon = isVisible ? EyeOff : Eye;
+  const Icon = isVisible ? EyeSlashOutline18 : EyeOutline18;
 
   return (
     <div className="relative">

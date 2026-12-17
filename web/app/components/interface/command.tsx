@@ -1,6 +1,6 @@
+import { MagnifierOutline18 } from '~/components/icons/nucleo/MagnifierOutline18';
 import * as React from 'react';
 import { Command as CommandPrimitive } from 'cmdk';
-import { SearchIcon } from 'lucide-react';
 
 import {
   Dialog,
@@ -51,7 +51,7 @@ function CommandInput(
   const { className, ...props } = componentProps;
   return (
     <div className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3">
-      <SearchIcon className="size-4 shrink-0 text-text-tertiary" />
+      <MagnifierOutline18 className="size-4 shrink-0 text-text-tertiary" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(

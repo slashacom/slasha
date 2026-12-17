@@ -1,4 +1,5 @@
-import { Boxes, Plus } from 'lucide-react';
+import { BoxOutline18 } from '~/components/icons/nucleo/BoxOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
 import { AppCard } from './app-card';
 import { EmptyPage } from '~/components/global/empty-page';
 import { CardGrid } from '~/components/interface/card-grid';
@@ -13,12 +14,12 @@ export function AppList(props: AppListProps) {
   if (apps.length === 0) {
     return (
       <EmptyPage
-        icon={Boxes}
+        icon={BoxOutline18}
         fill
         title="No apps yet."
         subtitle="Create one to deploy your first service."
         actionLabel="Create app"
-        actionIcon={<Plus className="size-3.5" />}
+        actionIcon={<PlusOutline18 className="size-3.5" />}
         actionTo="/apps/new"
       />
     );

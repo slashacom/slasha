@@ -1,6 +1,9 @@
+import { ChevronDownOutline18 } from '~/components/icons/nucleo/ChevronDownOutline18';
+import { ChevronRightOutline18 } from '~/components/icons/nucleo/ChevronRightOutline18';
+import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
+import { LoaderOutline18 } from '~/components/icons/nucleo/LoaderOutline18';
 import { useState, useMemo, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronDown, ChevronRight, KeyRound, Loader2 } from 'lucide-react';
 import type { ServiceKind } from '~/models/service';
 import {
   getServiceKindsOptions,
@@ -260,9 +263,9 @@ function EnvConfigSection(props: EnvConfigSectionProps) {
             className="flex items-center gap-1 text-xs font-medium text-text-secondary transition-colors hover:text-text"
           >
             {isOpen ? (
-              <ChevronDown className="size-3.5" />
+              <ChevronDownOutline18 className="size-3.5" />
             ) : (
-              <ChevronRight className="size-3.5" />
+              <ChevronRightOutline18 className="size-3.5" />
             )}
             {isOpen ? 'Hide' : 'Customize'}
           </button>
@@ -271,7 +274,7 @@ function EnvConfigSection(props: EnvConfigSectionProps) {
 
       {loading ? (
         <div className="flex min-h-[135px] items-center justify-center rounded-lg border border-border bg-surface/30">
-          <Loader2 className="size-4 animate-spin text-text-tertiary" />
+          <LoaderOutline18 className="size-4 animate-spin text-text-tertiary" />
         </div>
       ) : isOpen ? (
         <div className="max-h-[400px] overflow-auto rounded-lg border border-border bg-surface/30 custom-scrollbar">
@@ -288,7 +291,7 @@ function EnvConfigSection(props: EnvConfigSectionProps) {
         <div className="min-h-[135px] rounded-lg border border-border bg-surface/30 p-4">
           <HStack space={3} alignItems="start">
             <div className="rounded-md bg-white/5 p-1.5 text-text-secondary">
-              <KeyRound className="size-4" />
+              <KeyOutline18 className="size-4" />
             </div>
             <VStack space={2} className="min-w-0 flex-1">
               <span className="text-[13px] text-text">
@@ -350,9 +353,9 @@ function AdvancedResourcesSection(props: AdvancedResourcesSectionProps) {
         className="flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-text transition-colors w-fit"
       >
         {isOpen ? (
-          <ChevronDown className="size-3.5" />
+          <ChevronDownOutline18 className="size-3.5" />
         ) : (
-          <ChevronRight className="size-3.5" />
+          <ChevronRightOutline18 className="size-3.5" />
         )}
         Advanced
       </button>

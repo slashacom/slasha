@@ -1,21 +1,19 @@
+import { ArrowRotateAnticlockwiseOutline18 } from '~/components/icons/nucleo/ArrowRotateAnticlockwiseOutline18';
+import { BoxArchiveOutline18 } from '~/components/icons/nucleo/BoxArchiveOutline18';
+import { CircleCheckOutline18 } from '~/components/icons/nucleo/CircleCheckOutline18';
+import { CircleDashedOutline18 } from '~/components/icons/nucleo/CircleDashedOutline18';
+import { CircleWarningOutline18 } from '~/components/icons/nucleo/CircleWarningOutline18';
+import { CircleXmarkOutline18 } from '~/components/icons/nucleo/CircleXmarkOutline18';
+import { CloudOutline18 } from '~/components/icons/nucleo/CloudOutline18';
+import { CloudSlashOutline18 } from '~/components/icons/nucleo/CloudSlashOutline18';
+import { DownloadOutline18 } from '~/components/icons/nucleo/DownloadOutline18';
+import { HardDriveOutline18 } from '~/components/icons/nucleo/HardDriveOutline18';
+import { MediaPlayOutline18 } from '~/components/icons/nucleo/MediaPlayOutline18';
+import { SlidersOutline18 } from '~/components/icons/nucleo/SlidersOutline18';
+import { TrashOutline18 } from '~/components/icons/nucleo/TrashOutline18';
+import { TriangleWarningOutline18 } from '~/components/icons/nucleo/TriangleWarningOutline18';
 import { useState, useEffect } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import {
-  AlertCircle,
-  AlertTriangle,
-  Archive,
-  CheckCircle2,
-  CircleDashed,
-  Cloud,
-  CloudOff,
-  Download,
-  HardDrive,
-  Play,
-  RotateCcw,
-  Settings2,
-  Trash2,
-  XCircle,
-} from 'lucide-react';
 import { toast } from 'sonner';
 import { EmptyPage } from '~/components/global/empty-page';
 import { Button } from '~/components/interface/button';
@@ -77,7 +75,7 @@ function BackupStatusBadge({
   if (isRestoring || restoreStatus === 'restoring') {
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-400">
-        <CircleDashed className="size-3 animate-spin" />
+        <CircleDashedOutline18 className="size-3 animate-spin" />
         Restoring
       </span>
     );
@@ -91,7 +89,7 @@ function BackupStatusBadge({
         title="Restore failed. Click to view error details."
         className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded bg-red-400/10 px-2 py-0.5 text-[11px] font-medium text-red-400 transition-opacity hover:opacity-80"
       >
-        <XCircle className="size-3" />
+        <CircleXmarkOutline18 className="size-3" />
         Restore Failed
       </button>
     );
@@ -100,7 +98,7 @@ function BackupStatusBadge({
   if (status === 'running') {
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded bg-sky-400/10 px-2 py-0.5 text-[11px] font-medium text-sky-400">
-        <CircleDashed className="size-3 animate-spin" />
+        <CircleDashedOutline18 className="size-3 animate-spin" />
         Running
       </span>
     );
@@ -115,7 +113,7 @@ function BackupStatusBadge({
           title="Local snapshot saved, but S3 replication failed. Click to view error."
           className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded bg-amber-400/10 px-2 py-0.5 text-[11px] font-medium text-amber-400 transition-opacity hover:opacity-80"
         >
-          <AlertTriangle className="size-3 shrink-0" />
+          <TriangleWarningOutline18 className="size-3 shrink-0" />
           S3 Failed
         </button>
       );
@@ -123,7 +121,7 @@ function BackupStatusBadge({
 
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded bg-emerald-400/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
-        <CheckCircle2 className="size-3" />
+        <CircleCheckOutline18 className="size-3" />
         Succeeded
       </span>
     );
@@ -136,7 +134,7 @@ function BackupStatusBadge({
       title="Backup failed. Click to view error."
       className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded bg-red-400/10 px-2 py-0.5 text-[11px] font-medium text-red-400 transition-opacity hover:opacity-80"
     >
-      <XCircle className="size-3" />
+      <CircleXmarkOutline18 className="size-3" />
       Failed
     </button>
   );
@@ -322,7 +320,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
     <div className="flex min-h-0 flex-1 flex-col gap-5">
       {/* Backup Configuration Card */}
       <SettingsCard
-        icon={Archive}
+        icon={BoxArchiveOutline18}
         title="Backup Configuration"
         description={
           <span className="flex flex-col gap-1">
@@ -358,14 +356,14 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
               variant="default"
               color="neutral"
               size="sm"
-              icon={<Settings2 className="size-3.5" />}
+              icon={<SlidersOutline18 className="size-3.5" />}
               onClick={() => setShowConfigModal(true)}
             />
 
             <Button
               label={isAnyBackingUp ? 'Backing up...' : 'Backup now'}
               size="sm"
-              icon={<Play className="size-3" />}
+              icon={<MediaPlayOutline18 className="size-3" />}
               isLoading={isAnyBackingUp}
               isDisabled={isAnyBackingUp || isAnyRestoring || !isRunning}
               onClick={handleTriggerBackup}
@@ -377,7 +375,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
       {/* Snapshots Section: Empty State or Data Table */}
       {backups.length === 0 ? (
         <EmptyPage
-          icon={HardDrive}
+          icon={HardDriveOutline18}
           size="lg"
           title="No database snapshots yet."
           subtitle={
@@ -386,7 +384,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
               : 'Trigger a manual snapshot now or configure an automated schedule above to protect your database.'
           }
           actionLabel={isRunning ? 'Backup now' : undefined}
-          actionIcon={<Play className="size-3.5" />}
+          actionIcon={<MediaPlayOutline18 className="size-3.5" />}
           onAction={handleTriggerBackup}
           secondaryLabel="Configure backups"
           onSecondaryAction={() => setShowConfigModal(true)}
@@ -396,7 +394,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <HardDrive className="size-4 text-text-secondary" />
+              <HardDriveOutline18 className="size-4 text-text-secondary" />
               <h3 className="text-xs font-semibold text-text">Snapshots</h3>
               <span className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-medium text-text-tertiary">
                 {backups.length}
@@ -488,7 +486,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
                           }
                           className="mt-0.5 inline-flex cursor-pointer items-center gap-1 text-[11px] text-red-400 hover:text-red-300"
                         >
-                          <AlertCircle className="size-2.5 shrink-0" />
+                          <CircleWarningOutline18 className="size-2.5 shrink-0" />
                           <span>Restore failed · View error</span>
                         </button>
                       ) : null}
@@ -499,7 +497,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
                           className="mt-0.5 flex items-center gap-1 text-[11px] text-text-tertiary"
                           title={`Restored at ${formatDateTime(backup.last_restored_at)}`}
                         >
-                          <RotateCcw className="size-2.5 shrink-0 text-emerald-400" />
+                          <ArrowRotateAnticlockwiseOutline18 className="size-2.5 shrink-0 text-emerald-400" />
                           <span>
                             Restored{' '}
                             {formatRelativeTime(backup.last_restored_at)}
@@ -529,12 +527,12 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
                             className="inline-flex cursor-pointer items-center gap-1.5 text-amber-400 hover:text-amber-300"
                             title="S3 upload failed. Click to view error."
                           >
-                            <CloudOff className="size-3.5 shrink-0" />
+                            <CloudSlashOutline18 className="size-3.5 shrink-0" />
                             <span>Local only (S3 failed)</span>
                           </button>
                         ) : (
                           <div className="flex items-center gap-1.5 text-text-secondary">
-                            <Cloud className="size-3.5 text-sky-400 shrink-0" />
+                            <CloudOutline18 className="size-3.5 text-sky-400 shrink-0" />
                             <span>Local + {storageObj.name}</span>
                           </div>
                         )
@@ -552,18 +550,18 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
                             className="inline-flex cursor-pointer items-center gap-1.5 text-red-400 hover:text-red-300"
                             title="S3 upload failed. Click to view error."
                           >
-                            <CloudOff className="size-3.5 shrink-0" />
+                            <CloudSlashOutline18 className="size-3.5 shrink-0" />
                             <span>{storageObj.name} (failed)</span>
                           </button>
                         ) : (
                           <div className="flex items-center gap-1.5 text-text-secondary">
-                            <Cloud className="size-3.5 text-sky-400 shrink-0" />
+                            <CloudOutline18 className="size-3.5 text-sky-400 shrink-0" />
                             <span>{storageObj.name}</span>
                           </div>
                         )
                       ) : (
                         <div className="flex items-center gap-1.5 text-text-secondary">
-                          <HardDrive className="size-3.5 text-emerald-400 shrink-0" />
+                          <HardDriveOutline18 className="size-3.5 text-emerald-400 shrink-0" />
                           <span>Local</span>
                         </div>
                       )}
@@ -593,7 +591,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
                             className="inline-flex size-7 cursor-pointer items-center justify-center rounded text-text-tertiary transition-colors hover:bg-white/5 hover:text-text"
                             title="Download snapshot"
                           >
-                            <Download className="size-3.5" />
+                            <DownloadOutline18 className="size-3.5" />
                           </button>
                         )}
 
@@ -609,7 +607,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
                                         : !isRunning
                                           ? 'Service not running'
                                           : 'Restore database',
-                                    icon: RotateCcw,
+                                    icon: ArrowRotateAnticlockwiseOutline18,
                                     isDestructive: true,
                                     isDisabled:
                                       isAnyRestoring ||
@@ -621,7 +619,7 @@ function ServiceBackupContent(props: ServiceBackupManagerProps) {
                               : []),
                             {
                               label: 'Delete snapshot',
-                              icon: Trash2,
+                              icon: TrashOutline18,
                               isDestructive: true,
                               isDisabled:
                                 isAnyRestoring &&
@@ -753,7 +751,7 @@ export function ServiceBackupManager(props: ServiceBackupManagerProps) {
   if (service.kind === 'Redis') {
     return (
       <EmptyPage
-        icon={Archive}
+        icon={BoxArchiveOutline18}
         size="lg"
         title="Backups not supported for Redis."
         subtitle="Backups are for PostgreSQL, MySQL and MongoDB."

@@ -1,5 +1,7 @@
+import { CircleInfoOutline18 } from '~/components/icons/nucleo/CircleInfoOutline18';
+import { MinusOutline18 } from '~/components/icons/nucleo/MinusOutline18';
+import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
 import { useEffect, useState } from 'react';
-import { Info, Minus, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import type { ProcessType } from '~/models/app-scale';
 import { useScaleDeployment } from '~/queries/deployments';
@@ -75,7 +77,7 @@ export function ScaleCard(props: ScaleCardProps) {
                   aria-label={`What is ${processType}?`}
                   className="text-text-tertiary transition-colors hover:text-text"
                 >
-                  <Info className="size-3.5" />
+                  <CircleInfoOutline18 className="size-3.5" />
                 </button>
               </TooltipTrigger>
               <TooltipContent className="max-w-[220px]">
@@ -97,7 +99,7 @@ export function ScaleCard(props: ScaleCardProps) {
               disabled={count <= 1}
               className="flex h-full w-9 items-center justify-center text-text-tertiary transition-colors hover:text-text disabled:opacity-40"
             >
-              <Minus className="size-3.5" />
+              <MinusOutline18 className="size-3.5" />
             </button>
             <div className="flex-1 text-center font-mono text-sm font-semibold text-text tabular-nums">
               {count}
@@ -108,7 +110,7 @@ export function ScaleCard(props: ScaleCardProps) {
               onClick={() => setCount((c) => c + 1)}
               className="flex h-full w-9 items-center justify-center text-text-tertiary transition-colors hover:text-text"
             >
-              <Plus className="size-3.5" />
+              <PlusOutline18 className="size-3.5" />
             </button>
           </div>
           <Button
