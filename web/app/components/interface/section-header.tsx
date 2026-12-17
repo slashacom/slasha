@@ -36,13 +36,13 @@ export function SectionHeader(props: SectionHeaderProps) {
         ) : null}
         <VStack space={0.5} className="min-w-0">
           {title ? (
-            <h2 className="truncate text-sm font-semibold text-text">
+            <h2 className="truncate text-[14px] font-medium text-text">
               {title}
             </h2>
           ) : null}
           {description ? (
             <p
-              className="truncate text-[12px] text-text-tertiary"
+              className="truncate text-[13px] text-text-tertiary"
               title={description}
             >
               {description}

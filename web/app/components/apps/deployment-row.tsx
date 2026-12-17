@@ -168,7 +168,7 @@ export function DeploymentRow(props: DeploymentRowProps) {
             </span>
             <StatusBadge status={deployment.status} />
             {isCurrent ? (
-              <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-400">
+              <span className="rounded-[4px] bg-highlight px-1.5 py-px text-[12px] text-highlight-text">
                 Current
               </span>
             ) : null}
@@ -187,7 +187,7 @@ export function DeploymentRow(props: DeploymentRowProps) {
               <button
                 type="button"
                 aria-label="Deployment actions"
-                className="flex size-7 items-center justify-center rounded-md text-text-tertiary opacity-60 transition-all hover:bg-white/5 hover:text-text group-hover:opacity-100 data-[state=open]:bg-white/5 data-[state=open]:text-text data-[state=open]:opacity-100"
+                className="flex size-7 items-center justify-center rounded-md text-text-tertiary opacity-60 transition-all hover:bg-hover hover:text-text group-hover:opacity-100 data-[state=open]:bg-white/5 data-[state=open]:text-text data-[state=open]:opacity-100"
               >
                 <MoreHorizontal className="size-4" />
               </button>

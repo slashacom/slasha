@@ -31,7 +31,7 @@ export function StorageManager(props: StorageManagerProps) {
           subtitle="Mount a volume to keep files on disk across deployments and restarts."
         />
       ) : (
-        <div className="divide-y divide-border rounded-lg border border-border bg-surface/20">
+        <div className="divide-y divide-border/60 rounded-2xl border border-border/60 bg-surface">
           {volumes.map((volume) => (
             <div key={volume.path} className="px-4 py-3">
               <HStack justifyContent="between">
@@ -41,7 +41,7 @@ export function StorageManager(props: StorageManagerProps) {
                     {volume.path}
                   </span>
                   {volume.is_managed ? (
-                    <span className="rounded border border-border bg-white/5 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-tertiary">
+                    <span className="rounded-[4px] bg-white/[0.06] px-1.5 py-px text-[12px] text-text-tertiary">
                       managed
                     </span>
                   ) : null}

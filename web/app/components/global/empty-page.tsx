@@ -59,25 +59,26 @@ export function EmptyPage(props: EmptyPageProps) {
       className={cn(
         'relative w-full justify-center overflow-hidden text-center',
         sizeClasses[size],
-        bordered &&
-          'rounded-lg border border-dashed border-border bg-surface/30',
+        bordered && 'rounded-2xl bg-surface',
         className
       )}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(hsl(0_0%_100%/6%)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_45%,#000,transparent)]"
-      />
-
-      <VStack alignItems="center" space={4} className="relative">
-        <div className="flex size-11 items-center justify-center rounded-xl border border-border bg-surface text-text-secondary shadow-none">
-          <Icon className="size-5" />
-        </div>
+      <VStack alignItems="center" space={3} className="relative">
+        <Icon className="size-5 text-text-tertiary" />
 
         <VStack alignItems="center" space={1.5}>
-          <p className="text-balance text-sm font-medium text-text">{title}</p>
+          <p
+            className={cn(
+              'text-balance text-text',
+              size === 'lg'
+                ? 'font-serif text-[30px] leading-9 tracking-[-0.01em]'
+                : 'text-[15px] font-medium'
+            )}
+          >
+            {title}
+          </p>
           {subtitle ? (
-            <p className="max-w-[380px] text-balance text-[13px] leading-relaxed text-text-tertiary">
+            <p className="max-w-[420px] text-balance text-[14px] leading-relaxed text-text-tertiary">
               {subtitle}
             </p>
           ) : null}

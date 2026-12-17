@@ -33,7 +33,7 @@ export function AppCard(props: AppCardProps) {
 
         navigate(`/apps/${app.slug}`);
       }}
-      className="group cursor-pointer rounded-lg border border-border bg-surface/60 p-4 transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-none"
+      className="group cursor-pointer rounded-2xl border border-border/60 bg-surface p-4 transition-colors hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-none"
     >
       <HStack justifyContent="between" alignItems="start" className="gap-2">
         <VStack space={0.5} className="min-w-0">
@@ -49,15 +49,15 @@ export function AppCard(props: AppCardProps) {
 
       <HStack
         justifyContent="between"
-        className="mt-4 gap-2 border-t border-border/60 pt-3"
+        className="mt-4 gap-2 border-t border-border/50 pt-3"
       >
         <HStack space={1.5} className="min-w-0">
           <GitBranch className="size-3 shrink-0 text-text-tertiary" />
-          <span className="truncate text-[11px] text-text-tertiary">
+          <span className="truncate text-[12px] text-text-tertiary">
             {app.default_branch}
           </span>
-          <span className="text-[11px] text-text-tertiary/50">·</span>
-          <span className="truncate text-[11px] text-text-tertiary">
+          <span className="text-[12px] text-text-tertiary/50">·</span>
+          <span className="truncate text-[12px] text-text-tertiary">
             {SOURCE_LABELS[app.source]}
           </span>
         </HStack>
@@ -68,13 +68,13 @@ export function AppCard(props: AppCardProps) {
             target="_blank"
             rel="noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-text-tertiary !no-underline transition-colors hover:text-text"
+            className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-text-tertiary no-underline transition-colors hover:text-text"
           >
             Visit
             <ArrowUpRight className="size-3" />
           </a>
         ) : (
-          <span className="shrink-0 whitespace-nowrap text-[11px] text-text-tertiary/70">
+          <span className="shrink-0 whitespace-nowrap text-[12px] text-text-tertiary/70">
             {formatRelativeTime(app.created_at)}
           </span>
         )}

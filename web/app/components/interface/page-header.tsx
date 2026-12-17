@@ -17,10 +17,12 @@ export function PageHeader(props: PageHeaderProps) {
       alignItems="start"
       className={cn('gap-4', className)}
     >
-      <VStack space={2} className="min-w-0">
-        <h3 className="text-balance font-semibold text-text">{title}</h3>
+      <VStack space={1} className="min-w-0">
+        <h1 className="text-balance text-[20px] font-medium leading-7 tracking-[-0.015em] text-text">
+          {title}
+        </h1>
         {description ? (
-          <p className="max-w-prose text-pretty text-sm text-text-secondary">
+          <p className="max-w-prose text-pretty text-[14px] text-text-tertiary">
             {description}
           </p>
         ) : null}

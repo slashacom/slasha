@@ -10,8 +10,8 @@ export function FormSection(props: FormSectionProps) {
   return (
     <section className="space-y-5">
       <div>
-        <h3 className="text-xs font-medium text-text-tertiary">{title}</h3>
-        <p className="mt-1 text-[11px] text-text-tertiary">{description}</p>
+        <h3 className="text-[13px] text-text-secondary">{title}</h3>
+        <p className="mt-0.5 text-[12px] text-text-tertiary">{description}</p>
       </div>
       {children}
     </section>

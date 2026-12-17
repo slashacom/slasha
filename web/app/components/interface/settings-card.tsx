@@ -25,7 +25,7 @@ export function SettingsCard(props: SettingsCardProps) {
   return (
     <div
       className={cn(
-        'min-w-0 overflow-hidden rounded-xl border border-border bg-surface/50 shadow-sm backdrop-blur-sm',
+        'min-w-0 overflow-hidden rounded-2xl border border-border/60 bg-surface',
         className
       )}
     >
@@ -33,20 +33,18 @@ export function SettingsCard(props: SettingsCardProps) {
         justifyContent="between"
         alignItems="start"
         className={cn(
-          'gap-4 px-6 py-5',
-          body != null && 'border-b border-border bg-surface/50'
+          'gap-4 px-5 py-4',
+          body != null && 'border-b border-border/60'
         )}
       >
-        <HStack space={3} alignItems="start" className="min-w-0">
-          <div className="shrink-0 rounded-lg bg-white/5 p-2 text-text-secondary">
-            <Icon className="size-5" />
-          </div>
+        <HStack space={2} alignItems="start" className="min-w-0 gap-2.5">
+          <Icon className="mt-[3px] size-4 shrink-0 text-text-tertiary" />
           <div className="min-w-0">
-            <h3 className="text-balance text-[15px] font-semibold text-text">
+            <h3 className="text-balance text-[14px] font-medium text-text">
               {title}
             </h3>
             {description ? (
-              <p className="mt-0.5 max-w-prose text-pretty text-[13px] text-text-tertiary">
+              <p className="mt-0.5 max-w-prose text-pretty text-[13px] leading-5 text-text-tertiary">
                 {description}
               </p>
             ) : null}

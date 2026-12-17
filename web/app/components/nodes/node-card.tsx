@@ -26,7 +26,7 @@ export function NodeCard(props: NodeCardProps) {
 
         navigate(`/nodes/${node.id}`);
       }}
-      className="group cursor-pointer rounded-lg border border-border bg-surface/60 p-4 transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-none"
+      className="group cursor-pointer rounded-2xl border border-border/60 bg-surface p-4 transition-colors hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-none"
     >
       <HStack justifyContent="between" alignItems="start" className="gap-2">
         <VStack space={0.5} className="min-w-0">
@@ -45,7 +45,7 @@ export function NodeCard(props: NodeCardProps) {
 
       <HStack
         justifyContent="between"
-        className="mt-4 gap-2 border-t border-border/60 pt-3"
+        className="mt-4 gap-2 border-t border-border/50 pt-3"
       >
         <HStack space={1.5} className="min-w-0">
           {isLocal ? (
@@ -53,11 +53,11 @@ export function NodeCard(props: NodeCardProps) {
           ) : (
             <Network className="size-3 shrink-0 text-text-tertiary" />
           )}
-          <span className="truncate text-[11px] capitalize text-text-tertiary">
+          <span className="truncate text-[12px] capitalize text-text-tertiary">
             {node.os || 'Unknown OS'}
           </span>
         </HStack>
-        <span className="shrink-0 whitespace-nowrap text-[11px] text-text-tertiary/70">
+        <span className="shrink-0 whitespace-nowrap text-[12px] text-text-tertiary/70">
           Added {formatRelativeTime(node.created_at)}
         </span>
       </HStack>
