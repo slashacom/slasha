@@ -2,6 +2,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { MailIcon, KeyRoundIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { Page } from '~/components/global/page';
+import { FormCard } from '~/components/interface/form-card';
 import { FormActions } from '~/components/interface/form-actions';
 import { Input } from '~/components/interface/input';
 import { PasswordInput } from '~/components/interface/password-input';
@@ -70,15 +71,10 @@ export default function AccountSettings() {
         Your profile and sign-in credentials.
       </p>
 
-      <form onSubmit={handleSubmit} className="max-w-xl space-y-6">
-        <VStack space={4}>
+      <form onSubmit={handleSubmit} className="max-w-xl space-y-4">
+        <FormCard>
           <VStack space={2}>
-            <Label
-              htmlFor="email"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              Email address
-            </Label>
+            <Label htmlFor="email">Email address</Label>
             <div className="relative">
               <MailIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
               <Input
@@ -96,12 +92,7 @@ export default function AccountSettings() {
           </VStack>
 
           <VStack space={2}>
-            <Label
-              htmlFor="newPassword"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              New Password
-            </Label>
+            <Label htmlFor="newPassword">New Password</Label>
             <div className="relative">
               <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
@@ -120,12 +111,7 @@ export default function AccountSettings() {
           </VStack>
 
           <VStack space={2}>
-            <Label
-              htmlFor="confirmNewPassword"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              Confirm New Password
-            </Label>
+            <Label htmlFor="confirmNewPassword">Confirm New Password</Label>
             <div className="relative">
               <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
@@ -141,12 +127,7 @@ export default function AccountSettings() {
           <hr className="border-border my-2" />
 
           <VStack space={2}>
-            <Label
-              htmlFor="currentPassword"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              Current Password
-            </Label>
+            <Label htmlFor="currentPassword">Current Password</Label>
             <div className="relative">
               <KeyRoundIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
               <PasswordInput
@@ -159,12 +140,12 @@ export default function AccountSettings() {
               />
             </div>
           </VStack>
+        </FormCard>
 
-          <FormActions
-            submitLabel="Save changes"
-            isPending={updateProfile.isPending}
-          />
-        </VStack>
+        <FormActions
+          submitLabel="Save changes"
+          isPending={updateProfile.isPending}
+        />
       </form>
     </Page>
   );

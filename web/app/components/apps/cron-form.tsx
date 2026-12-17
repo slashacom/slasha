@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { FormCard } from '~/components/interface/form-card';
 import { FormActions } from '~/components/interface/form-actions';
 import { FormField } from '~/components/interface/form-field';
 import { Input } from '~/components/interface/input';
@@ -111,106 +112,108 @@ export function CronForm(props: CronFormProps) {
   };
 
   return (
-    <div className="max-w-xl space-y-5">
-      <FormField label="Name">
-        <Input
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          placeholder="Nightly cleanup"
-        />
-      </FormField>
-
-      <FormField label="Schedule" help="how often the command runs">
-        <Select
-          value={isCustomSchedule ? 'custom' : schedule}
-          onChange={(event) => handleScheduleSelect(event.target.value)}
-        >
-          {SCHEDULE_PRESETS.map((preset) => (
-            <option key={preset.value} value={preset.value}>
-              {preset.label} ({preset.value})
-            </option>
-          ))}
-          <option value="custom">Custom expression…</option>
-        </Select>
-        {isCustomSchedule ? (
+    <div className="max-w-xl space-y-4">
+      <FormCard>
+        <FormField label="Name">
           <Input
-            value={schedule}
-            onChange={(event) => setSchedule(event.target.value)}
-            placeholder="0 3 * * *"
-            className="mt-2 font-mono"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Nightly cleanup"
           />
-        ) : null}
-        <CronSchedulePreview
-          schedule={debouncedSchedule}
-          loading={preview.isFetching}
-          error={preview.isError ? (preview.error as Error).message : null}
-          nextRuns={preview.data?.next_runs ?? []}
-        />
-      </FormField>
+        </FormField>
 
-      <FormField label="Runtime" help="where the command runs">
-        <Select
-          value={runtime}
-          onChange={(event) => setRuntime(event.target.value as CronRuntime)}
-        >
-          <option value="app">App image</option>
-          <option value="utility">Utility (curl)</option>
-        </Select>
-      </FormField>
-
-      <FormField label="Command">
-        <Textarea
-          value={command}
-          onChange={(event) => setCommand(event.target.value)}
-          placeholder={
-            runtime === 'utility'
-              ? `curl -sS -X POST -d '{"text":"hello"}' "$SLACK_WEBHOOK_URL"`
-              : 'npm run cleanup'
-          }
-          className="font-mono"
-        />
-        <p className="mt-2 text-xs text-text-tertiary">
-          {runtime === 'utility'
-            ? 'Runs in a lightweight container with curl available. Your app’s environment variables are injected, so it suits webhooks and HTTP calls.'
-            : 'Runs in your app’s container, with the same image, environment variables, and files. Available commands depend on what your image includes.'}
-        </p>
-      </FormField>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <FormField label="Timezone" help="schedule is evaluated in this zone">
+        <FormField label="Schedule" help="how often the command runs">
           <Select
-            value={timezone}
-            onChange={(event) => setTimezone(event.target.value)}
+            value={isCustomSchedule ? 'custom' : schedule}
+            onChange={(event) => handleScheduleSelect(event.target.value)}
           >
-            {TIMEZONES.map((zone) => (
-              <option key={zone} value={zone}>
-                {zone}
+            {SCHEDULE_PRESETS.map((preset) => (
+              <option key={preset.value} value={preset.value}>
+                {preset.label} ({preset.value})
               </option>
             ))}
+            <option value="custom">Custom expression…</option>
           </Select>
-        </FormField>
-        <FormField
-          label="Timeout (seconds)"
-          help={`a run is killed after ${formatSeconds(Number(timeoutSecs))}`}
-        >
-          <Input
-            type="number"
-            min={1}
-            value={timeoutSecs}
-            onChange={(event) => setTimeoutSecs(event.target.value)}
+          {isCustomSchedule ? (
+            <Input
+              value={schedule}
+              onChange={(event) => setSchedule(event.target.value)}
+              placeholder="0 3 * * *"
+              className="mt-2 font-mono"
+            />
+          ) : null}
+          <CronSchedulePreview
+            schedule={debouncedSchedule}
+            loading={preview.isFetching}
+            error={preview.isError ? (preview.error as Error).message : null}
+            nextRuns={preview.data?.next_runs ?? []}
           />
         </FormField>
-      </div>
 
-      <div className="flex items-center justify-between border-t border-border pt-4">
-        <div>
-          <p className="text-sm font-medium text-text">Enabled</p>
-          <p className="text-xs text-text-tertiary">
-            Disabled jobs are saved but never run on their schedule.
+        <FormField label="Runtime" help="where the command runs">
+          <Select
+            value={runtime}
+            onChange={(event) => setRuntime(event.target.value as CronRuntime)}
+          >
+            <option value="app">App image</option>
+            <option value="utility">Utility (curl)</option>
+          </Select>
+        </FormField>
+
+        <FormField label="Command">
+          <Textarea
+            value={command}
+            onChange={(event) => setCommand(event.target.value)}
+            placeholder={
+              runtime === 'utility'
+                ? `curl -sS -X POST -d '{"text":"hello"}' "$SLACK_WEBHOOK_URL"`
+                : 'npm run cleanup'
+            }
+            className="font-mono"
+          />
+          <p className="mt-2 text-xs text-text-tertiary">
+            {runtime === 'utility'
+              ? 'Runs in a lightweight container with curl available. Your app’s environment variables are injected, so it suits webhooks and HTTP calls.'
+              : 'Runs in your app’s container, with the same image, environment variables, and files. Available commands depend on what your image includes.'}
           </p>
+        </FormField>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <FormField label="Timezone" help="schedule is evaluated in this zone">
+            <Select
+              value={timezone}
+              onChange={(event) => setTimezone(event.target.value)}
+            >
+              {TIMEZONES.map((zone) => (
+                <option key={zone} value={zone}>
+                  {zone}
+                </option>
+              ))}
+            </Select>
+          </FormField>
+          <FormField
+            label="Timeout (seconds)"
+            help={`a run is killed after ${formatSeconds(Number(timeoutSecs))}`}
+          >
+            <Input
+              type="number"
+              min={1}
+              value={timeoutSecs}
+              onChange={(event) => setTimeoutSecs(event.target.value)}
+            />
+          </FormField>
         </div>
-        <Switch checked={enabled} onCheckedChange={setEnabled} />
-      </div>
+
+        <div className="flex items-center justify-between border-t border-border/60 pt-4">
+          <div>
+            <p className="text-[13px] font-medium text-text">Enabled</p>
+            <p className="text-[12px] text-text-tertiary">
+              Disabled jobs are saved but never run on their schedule.
+            </p>
+          </div>
+          <Switch checked={enabled} onCheckedChange={setEnabled} />
+        </div>
+      </FormCard>
 
       <FormActions
         submitLabel={cron ? 'Save changes' : 'Create job'}

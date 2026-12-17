@@ -6,6 +6,7 @@ import { GitBranch, Link as LinkIcon } from 'lucide-react';
 import { Page } from '~/components/global/page';
 import { Github } from '~/components/icons/github';
 import { Button } from '~/components/interface/button';
+import { FormCard } from '~/components/interface/form-card';
 import { FormActions } from '~/components/interface/form-actions';
 import { Input } from '~/components/interface/input';
 import { Label } from '~/components/interface/label';
@@ -22,6 +23,7 @@ import {
   useGetGithubBranchesQuery,
 } from '~/queries/connections';
 import { queryClient } from '~/utils/query-client';
+import { cn } from '~/utils/classname';
 import { useDebounce } from '~/hooks/use-debounce';
 import type { AppSource } from '~/models/app';
 import { PageHeader } from '~/components/interface/page-header';
@@ -36,6 +38,16 @@ export async function clientLoader() {
     queryClient.query({ ...getNodesOptions(), staleTime: 'static' }),
   ]);
 }
+
+const SOURCE_OPTIONS: Array<{
+  id: 'local' | 'github' | 'git';
+  label: string;
+  icon?: React.ComponentType<{ className?: string }>;
+}> = [
+  { id: 'local', label: 'Slasha Git' },
+  { id: 'github', label: 'GitHub', icon: Github },
+  { id: 'git', label: 'Git URL', icon: GitBranch },
+];
 
 export default function NewApp() {
   const navigate = useNavigate();
@@ -166,257 +178,259 @@ export default function NewApp() {
       />
 
       <div className="mt-6">
-        <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-6">
-          <div className="space-y-1.5">
-            <Label
-              htmlFor="name"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              Application name
-            </Label>
-            <Input
-              id="name"
-              name="name"
-              type="text"
-              required
-              placeholder="my-awesome-app"
-              autoFocus
-              className="h-10"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-            <div className="h-5">
-              {createApp.isPending ? null : name.trim() === '' ? (
-                <p className="text-xs text-text-tertiary">
-                  Used to generate the slug and git repository name.
-                </p>
-              ) : slugChecking || debouncedName !== name ? (
-                <p className="text-xs text-text-tertiary animate-pulse">
-                  Checking availability...
-                </p>
-              ) : slugCheck ? (
-                <p className="text-xs text-text-tertiary">
-                  URL:{' '}
-                  <span className="font-mono text-text-secondary">
-                    {slugCheck.slug}
-                  </span>
-                  {!slugCheck.available && (
-                    <span className="ml-2 text-amber-500/90">
-                      (Name taken, using suggested unique name)
+        <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-7">
+          <FormCard title="App">
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="name"
+                className="text-[13px] font-medium text-text-secondary"
+              >
+                Application name
+              </Label>
+              <Input
+                id="name"
+                name="name"
+                type="text"
+                required
+                placeholder="my-awesome-app"
+                autoFocus
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+              <div className="min-h-5">
+                {createApp.isPending ? null : name.trim() === '' ? (
+                  <p className="text-xs text-text-tertiary">
+                    Used to generate the slug and git repository name.
+                  </p>
+                ) : slugChecking || debouncedName !== name ? (
+                  <p className="text-xs text-text-tertiary animate-pulse">
+                    Checking availability...
+                  </p>
+                ) : slugCheck ? (
+                  <p className="text-xs text-text-tertiary">
+                    URL:{' '}
+                    <span className="font-mono text-text-secondary">
+                      {slugCheck.slug}
                     </span>
-                  )}
-                </p>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label
-              htmlFor="node_id"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              Target Node
-            </Label>
-            <Select
-              id="node_id"
-              value={nodeId}
-              onChange={(e) => setNodeId(e.target.value)}
-              className="h-10 w-full"
-            >
-              {readyNodes.map((n) => (
-                <option key={n.id} value={n.id}>
-                  {n.name} {n.id === 'local' ? '(Local)' : `(${n.host})`}
-                </option>
-              ))}
-            </Select>
-            <p className="text-xs text-text-tertiary">
-              Select the server node where the application will be deployed.
-            </p>
-          </div>
-
-          <div className="space-y-4 pt-2">
-            <Label className="text-[13px] font-medium text-text-secondary">
-              Deployment Source
-            </Label>
-            <div className="grid grid-cols-3 gap-2">
-              <Button
-                color={source === 'local' ? 'primary' : 'neutral'}
-                label="Slasha Git"
-                type="button"
-                onClick={() => setSource('local')}
-              />
-              <Button
-                color={source === 'github' ? 'primary' : 'neutral'}
-                label="GitHub"
-                type="button"
-                icon={<Github className="size-4" />}
-                onClick={() => setSource('github')}
-                isDisabled={!githubStatus?.enabled}
-              />
-              <Button
-                color={source === 'git' ? 'primary' : 'neutral'}
-                label="Git URL"
-                type="button"
-                icon={<GitBranch className="size-4" />}
-                onClick={() => setSource('git')}
-              />
-            </div>
-          </div>
-
-          {source === 'github' && (
-            <div className="space-y-4 rounded-lg border border-border bg-surface p-4">
-              {reposLoading ? (
-                <p className="text-sm text-text-tertiary">
-                  Loading repositories...
-                </p>
-              ) : installations.length === 0 ? (
-                <div className="text-center">
-                  <p className="mb-4 text-balance text-sm text-text-secondary">
-                    You haven't connected any GitHub accounts yet.
-                  </p>
-                  <Button
-                    type="button"
-                    color="neutral"
-                    label="Connect GitHub Account"
-                    onClick={handleConnectGithub}
-                    isLoading={installGithub.isPending}
-                  />
-                </div>
-              ) : repositories.length === 0 ? (
-                <div className="text-center py-4">
-                  <p className="mb-4 text-balance text-sm text-text-secondary">
-                    No repositories found in your connected installations.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleConnectGithub}
-                    className="text-sm font-medium text-text-secondary hover:text-text hover:underline"
-                    disabled={installGithub.isPending}
-                  >
-                    Connect another account
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <Label className="text-[12px] font-medium text-text-tertiary">
-                        Repository
-                      </Label>
-                      <button
-                        type="button"
-                        onClick={handleConnectGithub}
-                        className="text-[12px] font-medium text-text-secondary hover:text-text hover:underline"
-                        disabled={installGithub.isPending}
-                      >
-                        Connect another account
-                      </button>
-                    </div>
-                    <RepositorySelect
-                      repositories={repositories}
-                      value={selectedRepository}
-                      onChange={setSelectedRepository}
-                    />
-                    {selectedRepository && (
-                      <div className="pt-2 space-y-1.5">
-                        <Label className="block text-[12px] font-medium text-text-tertiary">
-                          Branch
-                        </Label>
-                        <div className="relative">
-                          {githubBranches || githubBranchesLoading ? (
-                            <BranchSelect
-                              branches={githubBranches?.branches || []}
-                              value={githubBranch}
-                              onChange={setGithubBranch}
-                              isLoading={githubBranchesLoading}
-                            />
-                          ) : (
-                            <>
-                              <GitBranch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
-                              <Input
-                                value={githubBranch}
-                                onChange={(event) =>
-                                  setGithubBranch(event.target.value)
-                                }
-                                placeholder="Remote default branch"
-                                className="h-10 pl-9 font-mono text-[13px]"
-                              />
-                            </>
-                          )}
-                        </div>
-                      </div>
+                    {!slugCheck.available && (
+                      <span className="ml-2 text-amber-500/90">
+                        (Name taken, using suggested unique name)
+                      </span>
                     )}
-                  </div>
-                </>
-              )}
+                  </p>
+                ) : null}
+              </div>
             </div>
-          )}
 
-          {source === 'local' && (
-            <div className="rounded-lg border border-border bg-surface p-4">
-              <p className="text-sm text-text-secondary leading-relaxed">
-                Slasha will host a Git repository for this app. Push to it over
-                HTTPS or SSH with Git to trigger deployments.
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="node_id"
+                className="text-[13px] font-medium text-text-secondary"
+              >
+                Target Node
+              </Label>
+              <Select
+                id="node_id"
+                value={nodeId}
+                onChange={(e) => setNodeId(e.target.value)}
+                className="w-full"
+              >
+                {readyNodes.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.name} {n.id === 'local' ? '(Local)' : `(${n.host})`}
+                  </option>
+                ))}
+              </Select>
+              <p className="text-xs text-text-tertiary">
+                Select the server node where the application will be deployed.
               </p>
             </div>
-          )}
+          </FormCard>
 
-          {source === 'git' && (
-            <div className="space-y-4 rounded-lg border border-border bg-surface p-4">
-              <div className="space-y-1.5">
-                <Label
-                  htmlFor="git-url"
-                  className="text-[12px] font-medium text-text-tertiary"
-                >
-                  Repository URL
-                </Label>
-                <div className="relative">
-                  <LinkIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
-                  <Input
-                    id="git-url"
-                    type="url"
-                    required
-                    value={gitUrl}
-                    onChange={(event) => setGitUrl(event.target.value)}
-                    placeholder="https://example.com/team/repository.git"
-                    className="h-10 pl-9 font-mono text-[13px]"
-                  />
-                </div>
-                <p className="text-xs text-text-tertiary">
-                  Public HTTP(S) repositories only.
+          <FormCard
+            title="Source"
+            description="Where Slasha pulls the code to build and deploy."
+          >
+            <div className="grid grid-cols-3 rounded-lg bg-surface-strong p-0.5">
+              {SOURCE_OPTIONS.map((option) => {
+                const Icon = option.icon;
+                const isDisabled =
+                  option.id === 'github' && !githubStatus?.enabled;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    disabled={isDisabled}
+                    onClick={() => setSource(option.id)}
+                    className={cn(
+                      'flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-40',
+                      source === option.id
+                        ? 'bg-surface text-text shadow-[0_1px_2px_rgb(0_0_0/25%),0_0_0_1px_var(--color-border)]'
+                        : 'text-text-tertiary hover:text-text-secondary'
+                    )}
+                  >
+                    {Icon ? <Icon className="size-3.5" /> : null}
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {source === 'github' && (
+              <div className="space-y-4">
+                {reposLoading ? (
+                  <p className="text-sm text-text-tertiary">
+                    Loading repositories...
+                  </p>
+                ) : installations.length === 0 ? (
+                  <div className="text-center">
+                    <p className="mb-4 text-balance text-sm text-text-secondary">
+                      You haven't connected any GitHub accounts yet.
+                    </p>
+                    <Button
+                      type="button"
+                      color="neutral"
+                      label="Connect GitHub Account"
+                      onClick={handleConnectGithub}
+                      isLoading={installGithub.isPending}
+                    />
+                  </div>
+                ) : repositories.length === 0 ? (
+                  <div className="text-center py-4">
+                    <p className="mb-4 text-balance text-sm text-text-secondary">
+                      No repositories found in your connected installations.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleConnectGithub}
+                      className="text-sm font-medium text-text-secondary hover:text-text hover:underline"
+                      disabled={installGithub.isPending}
+                    >
+                      Connect another account
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-[13px] font-medium text-text-secondary">
+                          Repository
+                        </Label>
+                        <button
+                          type="button"
+                          onClick={handleConnectGithub}
+                          className="text-[12px] font-medium text-text-secondary hover:text-text hover:underline"
+                          disabled={installGithub.isPending}
+                        >
+                          Connect another account
+                        </button>
+                      </div>
+                      <RepositorySelect
+                        repositories={repositories}
+                        value={selectedRepository}
+                        onChange={setSelectedRepository}
+                      />
+                      {selectedRepository && (
+                        <div className="pt-2 space-y-1.5">
+                          <Label className="block text-[12px] font-medium text-text-tertiary">
+                            Branch
+                          </Label>
+                          <div className="relative">
+                            {githubBranches || githubBranchesLoading ? (
+                              <BranchSelect
+                                branches={githubBranches?.branches || []}
+                                value={githubBranch}
+                                onChange={setGithubBranch}
+                                isLoading={githubBranchesLoading}
+                              />
+                            ) : (
+                              <>
+                                <GitBranch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+                                <Input
+                                  value={githubBranch}
+                                  onChange={(event) =>
+                                    setGithubBranch(event.target.value)
+                                  }
+                                  placeholder="Remote default branch"
+                                  className="pl-9 font-mono text-[13px]"
+                                />
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+
+            {source === 'local' && (
+              <div>
+                <p className="text-[13px] leading-relaxed text-text-tertiary">
+                  Slasha will host a Git repository for this app. Push to it
+                  over HTTPS or SSH with Git to trigger deployments.
                 </p>
               </div>
-              <div className="space-y-1.5">
-                <Label
-                  htmlFor="git-branch"
-                  className="text-[12px] font-medium text-text-tertiary"
-                >
-                  Branch
-                </Label>
-                <div className="relative">
-                  {remoteBranches || branchesLoading ? (
-                    <BranchSelect
-                      branches={remoteBranches?.branches || []}
-                      value={gitBranch}
-                      onChange={setGitBranch}
-                      isLoading={branchesLoading}
+            )}
+
+            {source === 'git' && (
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <Label
+                    htmlFor="git-url"
+                    className="text-[13px] font-medium text-text-secondary"
+                  >
+                    Repository URL
+                  </Label>
+                  <div className="relative">
+                    <LinkIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+                    <Input
+                      id="git-url"
+                      type="url"
+                      required
+                      value={gitUrl}
+                      onChange={(event) => setGitUrl(event.target.value)}
+                      placeholder="https://example.com/team/repository.git"
+                      className="pl-9 font-mono text-[13px]"
                     />
-                  ) : (
-                    <>
-                      <GitBranch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
-                      <Input
-                        id="git-branch"
+                  </div>
+                  <p className="text-xs text-text-tertiary">
+                    Public HTTP(S) repositories only.
+                  </p>
+                </div>
+                <div className="space-y-1.5">
+                  <Label
+                    htmlFor="git-branch"
+                    className="text-[13px] font-medium text-text-secondary"
+                  >
+                    Branch
+                  </Label>
+                  <div className="relative">
+                    {remoteBranches || branchesLoading ? (
+                      <BranchSelect
+                        branches={remoteBranches?.branches || []}
                         value={gitBranch}
-                        onChange={(event) => setGitBranch(event.target.value)}
-                        placeholder="Remote default branch"
-                        className="h-10 pl-9 font-mono text-[13px]"
+                        onChange={setGitBranch}
+                        isLoading={branchesLoading}
                       />
-                    </>
-                  )}
+                    ) : (
+                      <>
+                        <GitBranch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-tertiary" />
+                        <Input
+                          id="git-branch"
+                          value={gitBranch}
+                          onChange={(event) => setGitBranch(event.target.value)}
+                          placeholder="Remote default branch"
+                          className="pl-9 font-mono text-[13px]"
+                        />
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </FormCard>
 
           <FormActions
             submitLabel="Create app"
@@ -428,7 +442,7 @@ export default function NewApp() {
               (source === 'github' && !selectedRepository) ||
               (source === 'git' && !gitUrl.trim())
             }
-            className="pt-4"
+            className="pt-0"
           />
         </form>
       </div>

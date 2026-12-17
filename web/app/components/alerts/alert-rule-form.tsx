@@ -80,7 +80,7 @@ export function AlertRuleForm(props: AlertRuleFormProps) {
   };
 
   return (
-    <div className="max-w-xl space-y-8">
+    <div className="max-w-xl space-y-7">
       <FormSection
         title="Trigger"
         description="Choose what Slasha should monitor and when it should alert."
@@ -409,10 +409,8 @@ export function AlertRuleForm(props: AlertRuleFormProps) {
 
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-semibold tracking-tight text-text">
-              Enabled
-            </p>
-            <p className="text-[11px] text-text-tertiary">
+            <p className="text-[13px] font-medium text-text">Enabled</p>
+            <p className="text-[12px] text-text-tertiary">
               Disabled rules remain saved but are not evaluated.
             </p>
           </div>
@@ -425,7 +423,7 @@ export function AlertRuleForm(props: AlertRuleFormProps) {
         </div>
       </FormSection>
 
-      <div className="flex items-center gap-2 border-t border-border pt-6">
+      <div className="flex items-center gap-2">
         <FormActions
           submitLabel={rule ? 'Save changes' : 'Create rule'}
           onSubmit={handleSave}

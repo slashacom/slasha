@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { FormCard } from '~/components/interface/form-card';
 import { FormActions } from '~/components/interface/form-actions';
 import { Input } from '~/components/interface/input';
 import { Label } from '~/components/interface/label';
@@ -110,115 +111,113 @@ export function NodeForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-6">
-      <div className="space-y-1.5">
-        <Label
-          htmlFor="name"
-          className="text-[13px] font-medium text-text-secondary"
-        >
-          Node Name
-        </Label>
-        <Input
-          id="name"
-          type="text"
-          required
-          placeholder="worker-node-1"
-          autoFocus
-          className="h-10"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <p className="text-xs text-text-tertiary">
-          A friendly nickname for this server.
-        </p>
-      </div>
+    <form onSubmit={handleSubmit} className="w-full max-w-xl space-y-4">
+      <FormCard>
+        <div className="space-y-1.5">
+          <Label
+            htmlFor="name"
+            className="text-[13px] font-medium text-text-secondary"
+          >
+            Node Name
+          </Label>
+          <Input
+            id="name"
+            type="text"
+            required
+            placeholder="worker-node-1"
+            autoFocus
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <p className="text-xs text-text-tertiary">
+            A friendly nickname for this server.
+          </p>
+        </div>
 
-      {!isLocalNode && (
-        <>
-          <div className="grid grid-cols-3 gap-4">
-            <div className="col-span-2 space-y-1.5">
-              <Label
-                htmlFor="host"
-                className="text-[13px] font-medium text-text-secondary"
-              >
-                Host Address / IP
-              </Label>
-              <Input
-                id="host"
-                type="text"
-                required
-                placeholder="192.168.1.100"
-                className="h-10"
-                value={host}
-                onChange={(e) => setHost(e.target.value)}
-              />
+        {!isLocalNode && (
+          <>
+            <div className="grid grid-cols-3 gap-4">
+              <div className="col-span-2 space-y-1.5">
+                <Label
+                  htmlFor="host"
+                  className="text-[13px] font-medium text-text-secondary"
+                >
+                  Host Address / IP
+                </Label>
+                <Input
+                  id="host"
+                  type="text"
+                  required
+                  placeholder="192.168.1.100"
+                  value={host}
+                  onChange={(e) => setHost(e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label
+                  htmlFor="port"
+                  className="text-[13px] font-medium text-text-secondary"
+                >
+                  SSH Port
+                </Label>
+                <Input
+                  id="port"
+                  type="number"
+                  placeholder="22"
+                  value={port}
+                  onChange={(e) => setPort(e.target.value)}
+                />
+              </div>
             </div>
+
             <div className="space-y-1.5">
               <Label
-                htmlFor="port"
+                htmlFor="user"
                 className="text-[13px] font-medium text-text-secondary"
               >
-                SSH Port
+                SSH User
               </Label>
               <Input
-                id="port"
-                type="number"
-                placeholder="22"
-                className="h-10"
-                value={port}
-                onChange={(e) => setPort(e.target.value)}
+                id="user"
+                type="text"
+                required
+                placeholder="root"
+                value={user}
+                onChange={(e) => setUser(e.target.value)}
               />
+              <p className="text-xs text-text-tertiary">
+                The user account with passwordless sudo access.
+              </p>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <Label
-              htmlFor="user"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              SSH User
-            </Label>
-            <Input
-              id="user"
-              type="text"
-              required
-              placeholder="root"
-              className="h-10"
-              value={user}
-              onChange={(e) => setUser(e.target.value)}
-            />
-            <p className="text-xs text-text-tertiary">
-              The user account with passwordless sudo access.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label
-              htmlFor="ssh_private_key"
-              className="text-[13px] font-medium text-text-secondary"
-            >
-              SSH Private Key
-            </Label>
-            <Textarea
-              id="ssh_private_key"
-              required={!initialData}
-              placeholder={
-                initialData
-                  ? 'Leave empty to keep existing SSH key...'
-                  : '-----BEGIN OPENSSH PRIVATE KEY-----\n...'
-              }
-              className="min-h-[150px] font-mono text-xs"
-              value={sshPrivateKey}
-              onChange={(e) => setSshPrivateKey(e.target.value)}
-            />
-            <p className="text-xs text-text-tertiary">
-              {initialData
-                ? 'Provide a new private key to replace the existing one, or leave blank to keep the current one.'
-                : 'The private key used to authenticate. Slasha keeps this securely saved.'}
-            </p>
-          </div>
-        </>
-      )}
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="ssh_private_key"
+                className="text-[13px] font-medium text-text-secondary"
+              >
+                SSH Private Key
+              </Label>
+              <Textarea
+                id="ssh_private_key"
+                required={!initialData}
+                placeholder={
+                  initialData
+                    ? 'Leave empty to keep existing SSH key...'
+                    : '-----BEGIN OPENSSH PRIVATE KEY-----\n...'
+                }
+                className="min-h-[150px] font-mono text-xs"
+                value={sshPrivateKey}
+                onChange={(e) => setSshPrivateKey(e.target.value)}
+              />
+              <p className="text-xs text-text-tertiary">
+                {initialData
+                  ? 'Provide a new private key to replace the existing one, or leave blank to keep the current one.'
+                  : 'The private key used to authenticate. Slasha keeps this securely saved.'}
+              </p>
+            </div>
+          </>
+        )}
+      </FormCard>
 
       <FormActions
         submitLabel={submitLabel}
