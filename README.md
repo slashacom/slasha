@@ -1,10 +1,8 @@
 <br />
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
-    <img alt="Slasha" src=".github/logo-light.svg" width="200" />
-  </picture>
+  <img alt="Slasha" src=".github/logo-light.svg#gh-light-mode-only" width="200" />
+  <img alt="Slasha" src=".github/logo-dark.svg#gh-dark-mode-only" width="200" />
 </p>
 
 <p align="center">
