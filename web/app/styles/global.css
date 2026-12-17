@@ -66,6 +66,17 @@ pre {
 }
 
 @layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='menuitem'],
+  [role='option'],
+  [role='tab'],
+  label[for],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
   a:not(nav a) {
     @apply text-text decoration-border-strong underline-offset-[3px] hover:decoration-text-tertiary;
   }
