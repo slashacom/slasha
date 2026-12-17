@@ -11,7 +11,7 @@ export function FieldLabel(props: FieldLabelProps) {
 
   return (
     <label
-      className={cn('mb-1.5 block text-gray-500 text-sm', className)}
+      className={cn('mb-1.5 block text-text-secondary text-sm', className)}
       htmlFor={htmlFor}
     >
       {label}

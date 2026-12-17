@@ -8,7 +8,7 @@ type FieldHelpTextProps = {
 export function FieldHelpText(props: FieldHelpTextProps) {
   const { text, className = '' } = props;
   return (
-    <p className={cn('text-xs mt-1 leading-5 text-gray-400', className)}>
+    <p className={cn('text-xs mt-1 leading-5 text-text-tertiary', className)}>
       {text}
     </p>
   );

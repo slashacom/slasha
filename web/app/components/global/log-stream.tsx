@@ -58,7 +58,7 @@ type BasePrefix = Exclude<
 >;
 
 const PREFIX_BADGE_STYLES: Record<BasePrefix, string> = {
-  system: 'bg-zinc-700/40 text-zinc-400',
+  system: 'bg-white/[0.06] text-text-tertiary',
   web: 'bg-emerald-500/10 text-emerald-400',
   worker: 'bg-purple-500/10 text-purple-400',
   service: 'bg-indigo-500/10 text-indigo-400',

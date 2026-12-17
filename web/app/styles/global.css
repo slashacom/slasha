@@ -1,22 +1,54 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-bg: #1a1a1a;
-  --color-surface: #232323;
-  --color-text: hsl(0 0% 100% / 85%);
-  --color-text-secondary: hsl(0 0% 100% / 55%);
-  --color-text-tertiary: hsl(0 0% 100% / 40%);
-  --color-primary: #ffffff;
-  --color-border: hsl(0 0% 100% / 8%);
-  --color-code-bg: #111111;
-  --color-code-text: #e5e5e5;
+  --color-bg: #181717;
+  --color-sidebar: #1f1d1d;
+  --color-surface: #211f1f;
+  --color-surface-raised: #282626;
+  --color-surface-strong: #323030;
+  --color-hover: #2b2929;
+  --color-text: #edece5;
+  --color-text-secondary: #c3c1b8;
+  --color-text-tertiary: #9a988f;
+  --color-primary: #f1f0e9;
+  --color-border: #31332d;
+  --color-border-strong: #4a4c44;
+  --color-brand: #fd7a2f;
+  --color-accent: #f0a651;
+  --color-highlight: rgb(255 164 15 / 18%);
+  --color-highlight-text: #ffe6a8;
+  --color-success: #62cd90;
+  --color-danger: #ff9785;
+  --color-warning: #f1c65b;
+  --color-info: #70b3ff;
+  --color-code-bg: #11130f;
+  --color-code-text: #e7e6de;
+  --color-emerald-400: #62cd90;
+  --color-emerald-500: #4cb87b;
+  --color-red-400: #ff9785;
+  --color-red-500: #e5484d;
+  --color-amber-400: #f1c65b;
+  --color-amber-500: #dbab30;
+  --color-sky-400: #70b3ff;
+  --color-sky-500: #3795e6;
   --font-body:
     'Geist', 'Geist Variable', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', sans-serif;
   --font-sans:
     'Geist', 'Geist Variable', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', sans-serif;
+  --font-serif:
+    'Iowan Old Style BT', 'Iowan Old Style', 'Source Serif 4', Georgia, serif;
   --font-mono: 'Geist Mono', 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+::selection {
+  background: #695127;
+  color: #fff1c5;
 }
 
 html,
@@ -34,11 +66,15 @@ pre {
 }
 
 a:not(nav a) {
-  @apply text-text decoration-[hsl(0_0%_100%/15%)] underline-offset-2 hover:decoration-[hsl(0_0%_100%/35%)];
+  @apply text-text decoration-border-strong underline-offset-[3px] hover:decoration-text-tertiary;
+}
+
+mark {
+  @apply rounded-[3px] bg-highlight px-[3px] py-[1px] text-highlight-text;
 }
 
 #nprogress .bar {
-  background: hsl(0 0% 100% / 60%);
+  background: var(--color-accent);
   height: 2px;
 }
 
@@ -96,7 +132,7 @@ a:not(nav a) {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(0 0% 100% / 15%);
+  background: var(--color-border-strong);
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -110,7 +146,7 @@ a:not(nav a) {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: hsl(0 0% 100% / 20%);
+  background: var(--color-border-strong);
 }
 
 .env-dotenv-editor p {

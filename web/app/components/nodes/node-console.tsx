@@ -199,28 +199,28 @@ export function NodeConsole({ node }: NodeConsoleProps) {
         scrollback: 10000,
         convertEol: true,
         theme: {
-          background: '#0d0d0d',
-          foreground: '#e5e5e5',
-          cursor: '#ffffff',
-          cursorAccent: '#111111',
-          selectionBackground: 'rgba(255, 255, 255, 0.15)',
-          selectionForeground: '#ffffff',
-          black: '#1a1a1a',
-          red: '#f87171',
-          green: '#4ade80',
-          yellow: '#facc15',
-          blue: '#60a5fa',
-          magenta: '#c084fc',
-          cyan: '#38bdf8',
-          white: '#f3f4f6',
-          brightBlack: '#6b7280',
-          brightRed: '#ef4444',
-          brightGreen: '#22c55e',
-          brightYellow: '#eab308',
-          brightBlue: '#3b82f6',
-          brightMagenta: '#a855f7',
-          brightCyan: '#06b6d4',
-          brightWhite: '#ffffff',
+          background: '#11130f',
+          foreground: '#e7e6de',
+          cursor: '#eac16b',
+          cursorAccent: '#11130f',
+          selectionBackground: 'rgba(105, 81, 39, 0.8)',
+          selectionForeground: '#fff1c5',
+          black: '#94998c',
+          red: '#ff9785',
+          green: '#62cd90',
+          yellow: '#f1c65b',
+          blue: '#70b3ff',
+          magenta: '#d39bff',
+          cyan: '#48d4bf',
+          white: '#d0d3c6',
+          brightBlack: '#aaa99f',
+          brightRed: '#ffb3a5',
+          brightGreen: '#82d36f',
+          brightYellow: '#edbb60',
+          brightBlue: '#8ec7ff',
+          brightMagenta: '#f18dcd',
+          brightCyan: '#50bea2',
+          brightWhite: '#f1f3e9',
         },
       });
 
@@ -410,7 +410,7 @@ export function NodeConsole({ node }: NodeConsoleProps) {
         </TabActions>
       )}
 
-      <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-[#0d0d0d] shadow-2xl">
+      <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-code-bg shadow-2xl">
         <HStack
           justifyContent="between"
           alignItems="center"

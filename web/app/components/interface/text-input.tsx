@@ -49,7 +49,7 @@ export function TextInput(props: TextInputProps) {
       {showIcon && (
         <div className="absolute top-1/2 right-3 -translate-y-1/2">
           {isLoading && (
-            <Loader2 className="size-4 animate-spin text-gray-400" />
+            <Loader2 className="size-4 animate-spin text-text-tertiary" />
           )}
           {isValid && <Check className="size-4 text-green-500" />}
           {isInvalid && <X className="size-4 text-red-500" />}

@@ -22,7 +22,7 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap',
+    href: 'https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap',
   },
   {
     rel: 'stylesheet',
@@ -52,13 +52,14 @@ export function Layout(props: LayoutProps) {
           <Toaster
             position="bottom-center"
             richColors
-            className="flex w-full items-center justify-center rounded-lg bg-zinc-800 px-5 py-2 text-zinc-200"
+            className="flex w-full items-center justify-center rounded-lg bg-surface-raised px-5 py-2 text-text"
             offset={{
               top: 15,
             }}
             visibleToasts={3}
             toastOptions={{
-              className: '!w-fit !bg-zinc-800 !text-zinc-300 !border-zinc-900',
+              className:
+                '!w-fit !rounded-[10px] !border-border !bg-surface-raised !text-text-secondary !shadow-[0_10px_30px_-14px_rgb(0_0_0/50%)]',
               style: {
                 width: 'fit-content',
                 maxWidth: 'fit-content',
