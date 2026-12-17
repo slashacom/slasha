@@ -2,7 +2,7 @@ import { Suspense, useState } from 'react';
 import { Outlet, redirect, useLocation, useParams } from 'react-router';
 import { PageSkeleton } from '~/components/global/page-skeleton';
 import { CommandMenu } from '~/components/global/command-menu';
-import { Sidebar } from '~/components/global/sidebar';
+import { SIDEBAR_WIDTH, Sidebar } from '~/components/global/sidebar';
 import { TopBar } from '~/components/global/top-bar';
 import { getAuthMeOptions } from '~/queries/auth';
 import { queryClient } from '~/utils/query-client';
@@ -42,7 +42,10 @@ export default function UserLayout() {
     <div className="flex h-screen bg-bg">
       <Sidebar onSearch={() => setIsCommandMenuOpen(true)} />
 
-      <div className="ml-[240px] flex flex-1 flex-col overflow-hidden">
+      <div
+        style={{ marginLeft: SIDEBAR_WIDTH }}
+        className="flex flex-1 flex-col overflow-hidden"
+      >
         <TopBar />
         <main
           className={

@@ -1,13 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import {
-  ArrowUpRight,
-  Check,
-  ChevronRight,
-  Copy,
-  GitBranch,
-} from 'lucide-react';
+import { ArrowUpRightOutline18 } from '~/components/icons/nucleo/ArrowUpRightOutline18';
+import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
+import { ChevronRightOutline18 } from '~/components/icons/nucleo/ChevronRightOutline18';
+import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
 import { AppRuntimeBadge } from '~/components/apps/app-runtime-badge';
 import { NodeStatusBadge } from '~/components/interface/status-badge';
 import { HStack } from '~/components/interface/stacks';
@@ -22,7 +20,7 @@ type Crumb = {
 };
 
 const chipClasses =
-  'inline-flex items-center gap-1 rounded border border-border bg-surface px-1.5 py-0.5 text-[11px] font-medium text-text-secondary';
+  'inline-flex h-6 items-center gap-1 rounded-md bg-white/[0.06] px-1.5 text-[12px] text-text-secondary';
 
 function useCrumbs(appName?: string, nodeName?: string): Crumb[] {
   const location = useLocation();
@@ -146,7 +144,7 @@ function CloneUrl(props: CloneUrlProps) {
   };
 
   return (
-    <div className="flex items-center rounded border border-border bg-surface">
+    <div className="flex h-7 items-center rounded-lg border border-border bg-surface p-0.5">
       {(['https', 'ssh'] as const).map((item) => (
         <button
           key={item}
@@ -154,28 +152,27 @@ function CloneUrl(props: CloneUrlProps) {
             setProtocol(item);
           }}
           className={cn(
-            'h-6 px-2 text-[11px] font-medium uppercase transition-colors',
-            item === 'ssh' && 'border-l border-border',
+            'h-full cursor-pointer rounded-md px-2 text-[11px] font-medium uppercase transition-colors',
             protocol === item
-              ? 'bg-white/[0.06] text-text'
+              ? 'bg-hover text-text'
               : 'text-text-tertiary hover:text-text'
           )}
         >
           {item}
         </button>
       ))}
-      <code className="max-w-[280px] truncate border-l border-border px-2 font-mono text-[11px] text-text-secondary">
+      <code className="max-w-[280px] truncate px-2 font-mono text-[12px] text-text-secondary">
         {url}
       </code>
       <button
         onClick={handleCopy}
         aria-label="Copy clone URL"
-        className="flex h-6 w-7 items-center justify-center border-l border-border text-text-tertiary transition-colors hover:text-text"
+        className="flex h-full w-7 cursor-pointer items-center justify-center rounded-md text-text-tertiary transition-colors hover:bg-hover hover:text-text"
       >
         {copied ? (
-          <Check className="size-3 text-emerald-400" />
+          <CheckOutline18 className="size-3.5 text-success" />
         ) : (
-          <Copy className="size-3" />
+          <CopyOutline18 className="size-3.5" />
         )}
       </button>
     </div>
@@ -203,7 +200,7 @@ export function TopBar() {
   const isAppItself = crumbs.length <= 2;
 
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between gap-4 border-b border-border px-8">
+    <header className="flex h-12 shrink-0 items-center justify-between gap-4 border-b border-border px-6">
       <HStack space={2} className="min-w-0">
         <nav
           aria-label="Breadcrumb"
@@ -214,17 +211,17 @@ export function TopBar() {
             return (
               <HStack key={crumb.label + index} space={1} className="min-w-0">
                 {index > 0 ? (
-                  <ChevronRight className="size-3 shrink-0 text-text-tertiary/60" />
+                  <ChevronRightOutline18 className="size-3 shrink-0 text-text-tertiary/70" />
                 ) : null}
                 {crumb.to && !isLast ? (
                   <Link
                     to={crumb.to}
-                    className="truncate text-[13px] text-text-tertiary !no-underline transition-colors hover:!text-text"
+                    className="truncate text-[14px] text-text-tertiary no-underline transition-colors hover:text-text"
                   >
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="truncate text-[13px] font-medium text-text">
+                  <span className="truncate text-[14px] text-text">
                     {crumb.label}
                   </span>
                 )}
@@ -236,7 +233,7 @@ export function TopBar() {
         {app && isAppItself ? (
           <HStack space={2} className="shrink-0 pl-1">
             <span className={chipClasses}>
-              <GitBranch className="size-3" />
+              <CodeBranchOutline18 className="size-3 text-text-tertiary" />
               {app.default_branch}
             </span>
             <AppRuntimeBadge
@@ -249,11 +246,11 @@ export function TopBar() {
                 rel="noreferrer"
                 className={cn(
                   chipClasses,
-                  '!no-underline transition-colors hover:bg-white/5 hover:text-text'
+                  'no-underline transition-colors hover:bg-white/[0.1] hover:text-text'
                 )}
               >
                 Visit
-                <ArrowUpRight className="size-3" />
+                <ArrowUpRightOutline18 className="size-3" />
               </a>
             ) : null}
           </HStack>

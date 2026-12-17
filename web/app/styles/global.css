@@ -65,12 +65,14 @@ pre {
   @apply font-mono;
 }
 
-a:not(nav a) {
-  @apply text-text decoration-border-strong underline-offset-[3px] hover:decoration-text-tertiary;
-}
+@layer base {
+  a:not(nav a) {
+    @apply text-text decoration-border-strong underline-offset-[3px] hover:decoration-text-tertiary;
+  }
 
-mark {
-  @apply rounded-[3px] bg-highlight px-[3px] py-[1px] text-highlight-text;
+  mark {
+    @apply rounded-[3px] bg-highlight px-[3px] py-[1px] text-highlight-text;
+  }
 }
 
 #nprogress .bar {

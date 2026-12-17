@@ -23,46 +23,46 @@ const STATUS_STYLES: Record<
   running: {
     label: 'Live',
     icon: CheckCircle2,
-    className: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400',
+    className: 'bg-emerald-400/10 text-emerald-400',
   },
   deploying: {
     label: 'Deploying',
     icon: Loader2,
-    className: 'border-sky-500/20 bg-sky-500/10 text-sky-400',
+    className: 'bg-sky-400/10 text-sky-400',
     spin: true,
   },
   failed: {
     label: 'Failed',
     icon: XCircle,
-    className: 'border-red-500/20 bg-red-500/10 text-red-400',
+    className: 'bg-red-400/10 text-red-400',
   },
   idle: {
     label: 'Idle',
     icon: CircleDashed,
-    className: 'border-border bg-white/5 text-text-tertiary',
+    className: 'bg-white/[0.06] text-text-tertiary',
   },
   migrating: {
     label: 'Migrating',
     icon: Database,
-    className: 'border-purple-500/20 bg-purple-500/10 text-purple-400',
+    className: 'bg-purple-400/10 text-purple-400',
     spin: false,
   },
   scaling: {
     label: 'Scaling',
     icon: Activity,
-    className: 'border-indigo-500/20 bg-indigo-500/10 text-indigo-400',
+    className: 'bg-indigo-400/10 text-indigo-400',
     spin: false,
   },
   syncing: {
     label: 'Syncing',
     icon: RefreshCw,
-    className: 'border-amber-500/20 bg-amber-500/10 text-amber-400',
+    className: 'bg-amber-400/10 text-amber-400',
     spin: true,
   },
   purging: {
     label: 'Purging',
     icon: Trash2,
-    className: 'border-rose-500/20 bg-rose-500/10 text-rose-400',
+    className: 'bg-rose-400/10 text-rose-400',
     spin: false,
   },
 };
@@ -75,7 +75,7 @@ export function AppRuntimeBadge(props: AppRuntimeBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-1.5 py-px text-[12px] font-medium',
         style.className
       )}
     >
