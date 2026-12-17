@@ -6,13 +6,13 @@ import { cn } from '~/utils/classname';
 export type ButtonColor = 'neutral' | 'primary' | 'success' | 'error';
 
 export const primaryButtonClasses =
-  'border border-[#004ea8] bg-[linear-gradient(#0874e6,#005fce)] !text-white !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/35%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#1a80ec,#0868d6)] active:bg-[linear-gradient(#006bdb,#0058bd)]';
+  'border border-[#004ea8] bg-[linear-gradient(#0874e6,#005fce)] !text-white !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/35%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#1a80ec,#0868d6)] active:bg-[linear-gradient(#006bdb,#0058bd)] disabled:!border-border disabled:!bg-none disabled:!bg-surface-raised disabled:!text-text-tertiary disabled:!shadow-none disabled:opacity-100';
 
 export const neutralButtonClasses =
-  'border border-border bg-[linear-gradient(#323030,#211f1f)] !text-text !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/5%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#393737,#262424)] active:bg-[linear-gradient(#2b2929,#211f1f)]';
+  'border border-border bg-[linear-gradient(#323030,#211f1f)] !text-text !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/5%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#393737,#262424)] active:bg-[linear-gradient(#2b2929,#211f1f)] disabled:!border-border disabled:!bg-none disabled:!bg-surface-raised disabled:!text-text-tertiary disabled:!shadow-none disabled:opacity-100';
 
 export const dangerButtonClasses =
-  'border border-[#8f3f35] bg-[linear-gradient(#d8625a,#bd4c44)] !text-white !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/25%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#df6c64,#c4544c)] active:bg-[linear-gradient(#c4544c,#ad433c)]';
+  'border border-[#8f3f35] bg-[linear-gradient(#d8625a,#bd4c44)] !text-white !no-underline shadow-[inset_0_1px_0_rgb(255_255_255/25%),0_1px_2px_rgb(0_0_0/25%)] hover:bg-[linear-gradient(#df6c64,#c4544c)] active:bg-[linear-gradient(#c4544c,#ad433c)] disabled:!border-border disabled:!bg-none disabled:!bg-surface-raised disabled:!text-text-tertiary disabled:!shadow-none disabled:opacity-100';
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   to?: string;

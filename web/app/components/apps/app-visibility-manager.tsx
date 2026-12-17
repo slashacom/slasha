@@ -84,8 +84,8 @@ export function AppVisibilityManager(props: AppVisibilityManagerProps) {
               className={cn(
                 'w-full flex items-start gap-3.5 rounded-lg border px-4 py-3.5 text-left transition-all',
                 isSelected
-                  ? 'border-border bg-white/[0.06] text-text shadow-sm'
-                  : 'border-border/60 bg-surface/20 text-text-secondary hover:bg-surface/50 hover:border-border'
+                  ? 'border-[#0874e6]/60 bg-[#0874e6]/[0.06] text-text'
+                  : 'border-border bg-bg/40 text-text hover:border-border-strong hover:bg-hover'
               )}
             >
               <div
@@ -93,18 +93,13 @@ export function AppVisibilityManager(props: AppVisibilityManagerProps) {
                   'mt-0.5 shrink-0 rounded-md p-1.5 transition-colors',
                   isSelected
                     ? 'bg-white/10 text-text'
-                    : 'bg-white/5 text-text-tertiary'
+                    : 'bg-white/[0.06] text-text-secondary'
                 )}
               >
                 <Icon className="size-4" />
               </div>
               <div className="min-w-0">
-                <p
-                  className={cn(
-                    'text-[13px] font-medium',
-                    isSelected ? 'text-text' : 'text-text-secondary'
-                  )}
-                >
+                <p className={cn('text-[13px] font-medium', 'text-text')}>
                   {opt.label}
                 </p>
                 <p className="mt-0.5 text-[12px] text-text-tertiary">
@@ -116,12 +111,12 @@ export function AppVisibilityManager(props: AppVisibilityManagerProps) {
                   className={cn(
                     'size-4 rounded-full border-2 transition-colors flex items-center justify-center',
                     isSelected
-                      ? 'border-text bg-text'
-                      : 'border-border bg-transparent'
+                      ? 'border-[#0874e6] bg-[#0874e6]'
+                      : 'border-border-strong bg-transparent'
                   )}
                 >
                   {isSelected && (
-                    <div className="size-1.5 rounded-full bg-bg" />
+                    <div className="size-1.5 rounded-full bg-white" />
                   )}
                 </div>
               </div>
