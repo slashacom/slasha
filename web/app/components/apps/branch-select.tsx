@@ -98,8 +98,7 @@ export function BranchSelect({
                       }}
                       className={cn(
                         'flex w-full items-center justify-between rounded px-3 py-2 text-left text-sm transition-colors hover:bg-bg',
-                        isSelected &&
-                          'bg-bg text-text font-medium'
+                        isSelected && 'bg-bg text-text font-medium'
                       )}
                     >
                       <div className="flex items-center gap-2 truncate">

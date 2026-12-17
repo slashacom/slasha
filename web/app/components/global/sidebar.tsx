@@ -87,9 +87,7 @@ function SidebarApps() {
   return (
     <div className="mt-6">
       <div className="flex h-7 items-center justify-between pr-1 pl-2.5">
-        <span className="text-[12px] font-medium text-text-tertiary">
-          Apps
-        </span>
+        <span className="text-[12px] font-medium text-text-tertiary">Apps</span>
         <Link
           to="/apps/new"
           aria-label="New app"

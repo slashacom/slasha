@@ -81,9 +81,7 @@ function MetaItem(props: MetaItemProps) {
   const { label, children } = props;
   return (
     <VStack space={1}>
-      <span className="text-[12px] text-text-tertiary">
-        {label}
-      </span>
+      <span className="text-[12px] text-text-tertiary">{label}</span>
       <div className="text-[13px] text-text">{children}</div>
     </VStack>
   );

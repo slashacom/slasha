@@ -26,9 +26,7 @@ function Snippet(props: SnippetProps) {
 
   return (
     <VStack space={1.5} className="min-w-0">
-      <span className="text-[12px] text-text-tertiary">
-        {label}
-      </span>
+      <span className="text-[12px] text-text-tertiary">{label}</span>
       <HStack className="min-w-0 rounded-lg border border-border bg-black/40 pr-1.5">
         <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap px-3 py-2 font-mono text-[12px] text-text custom-scrollbar">
           {value}
