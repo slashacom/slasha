@@ -15,6 +15,7 @@ type DangerZoneProps = {
   actionLabel?: string;
   onAction?: () => void;
   items?: DangerZoneItem[];
+  showHeading?: boolean;
 };
 
 export function DangerZone(props: DangerZoneProps) {
@@ -25,6 +26,7 @@ export function DangerZone(props: DangerZoneProps) {
     actionLabel,
     onAction,
     items,
+    showHeading = true,
   } = props;
 
   const resolvedItems: DangerZoneItem[] =
@@ -43,20 +45,24 @@ export function DangerZone(props: DangerZoneProps) {
 
   return (
     <div>
-      <h3 className="text-[14px] font-semibold text-text">Danger Zone</h3>
-      <p className="mt-1 text-[13px] text-text-tertiary">{description}</p>
+      {showHeading ? (
+        <div className="mb-2.5 px-0.5">
+          <h3 className="text-[13px] text-text-secondary">Danger zone</h3>
+          <p className="mt-0.5 text-[12px] text-text-tertiary">{description}</p>
+        </div>
+      ) : null}
 
-      <div className="mt-6 divide-y divide-red-500/10 rounded-lg border border-red-500/20 bg-red-500/5">
+      <div className="divide-y divide-border/60 rounded-2xl border border-[#a95647]/40 bg-surface">
         {resolvedItems.map((item) => (
           <div
             key={item.title}
-            className="flex items-center justify-between gap-6 p-6"
+            className="flex items-center justify-between gap-6 px-5 py-4"
           >
             <div>
-              <h4 className="text-[13px] font-medium text-red-500">
+              <h4 className="text-[14px] font-medium text-text">
                 {item.title}
               </h4>
-              <p className="mt-1 max-w-prose text-pretty text-[12px] text-red-500/70">
+              <p className="mt-0.5 max-w-prose text-pretty text-[13px] text-text-tertiary">
                 {item.description}
               </p>
             </div>
