@@ -23,19 +23,19 @@ const VISIBILITY_OPTIONS: {
   {
     value: 'public',
     label: 'Public',
-    description: 'Anyone on the internet can access this app.',
+    description: 'Anyone with the URL.',
     icon: Globe,
   },
   {
     value: 'password',
     label: 'Password Protected',
-    description: 'Visitors must enter a password to access this app.',
+    description: 'Visitors enter a password.',
     icon: Lock,
   },
   {
     value: 'private',
     label: 'Private',
-    description: 'Only members of this application can access it.',
+    description: 'App members only.',
     icon: Eye,
   },
 ];
@@ -142,7 +142,7 @@ export function AppVisibilityManager(props: AppVisibilityManagerProps) {
           />
           {app.visibility === 'password' && (
             <p className="text-[11px] text-text-tertiary">
-              A password is currently active. Enter a new password to update it.
+              Password set. Enter a new one to change it.
             </p>
           )}
         </div>
@@ -158,12 +158,5 @@ export function AppVisibilityManager(props: AppVisibilityManagerProps) {
     </div>
   );
 
-  return (
-    <SettingsCard
-      icon={Lock}
-      title="App Visibility"
-      description="Control access permissions for this application."
-      body={body}
-    />
-  );
+  return <SettingsCard icon={Lock} title="Visibility" body={body} />;
 }

@@ -76,35 +76,32 @@ const PERMISSION_CONFIG: {
   {
     key: 'can_pull',
     label: 'Pull Repository',
-    description: 'Read and clone code via Git HTTP/SSH and browse files.',
+    description: 'Clone and browse code.',
   },
   {
     key: 'can_push',
     label: 'Push Repository',
-    description: 'Push commits to the repository via Git HTTP or SSH.',
+    description: 'Push commits.',
   },
   {
     key: 'can_deploy',
     label: 'Deploy Application',
-    description:
-      'Trigger builds, deploy commits, roll back, and cancel builds.',
+    description: 'Deploy, roll back and cancel builds.',
   },
   {
     key: 'can_manage_services',
     label: 'Manage Services',
-    description:
-      'Provision, configure, start, stop, and restart databases and services.',
+    description: 'Create and control databases and services.',
   },
   {
     key: 'can_manage_settings',
     label: 'App Settings',
-    description:
-      'Manage environment variables, custom domains, crons, and backups.',
+    description: 'Env vars, domains, crons and backups.',
   },
   {
     key: 'can_manage_members',
     label: 'Manage Members',
-    description: 'Add, modify, and remove team members and their permissions.',
+    description: 'Add and remove members.',
   },
 ];
 
@@ -429,15 +426,12 @@ export function AppMembersManager(props: AppMembersManagerProps) {
   return (
     <>
       <SettingsCard
-        icon={Users}
-        title="Team Members"
-        description="Manage team members and grant granular access permissions for repository operations, deployments, and app settings."
         actions={
           <Button
             color="neutral"
             size="sm"
             icon={<Plus className="size-3.5" />}
-            label="Add Member"
+            label="Add member"
             onClick={handleOpenAdd}
           />
         }

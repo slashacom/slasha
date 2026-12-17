@@ -50,8 +50,8 @@ export function AppRootDirManager(props: AppRootDirManagerProps) {
   return (
     <SettingsCard
       icon={Folder}
-      title="Root Directory"
-      description="The directory within your repository where the application code resides."
+      title="Root directory"
+      description="Where the app lives in the repo."
     >
       <HStack space={3}>
         <Select

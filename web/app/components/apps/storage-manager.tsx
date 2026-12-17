@@ -28,7 +28,7 @@ export function StorageManager(props: StorageManagerProps) {
           icon={HardDrive}
           size="sm"
           title="No persistent storage."
-          subtitle="Mount a volume to keep files on disk across deployments and restarts."
+          subtitle="Mount one to keep files across deploys."
         />
       ) : (
         <div className="divide-y divide-border/60 rounded-2xl border border-border/60 bg-surface">
@@ -58,13 +58,12 @@ export function StorageManager(props: StorageManagerProps) {
       )}
 
       <p className="mt-4 text-[11px] leading-5 text-text-tertiary">
-        The managed <span className="font-mono text-text-secondary">/data</span>{' '}
-        volume is mounted into every process. Reference it in your env config
-        with{' '}
+        Use{' '}
         <span className="font-mono text-text-secondary">
           {'${{ SLASHA.data_dir }}'}
-        </span>
-        . Write databases and uploads there to keep them across deploys.
+        </span>{' '}
+        (<span className="font-mono text-text-secondary">/data</span>) for
+        databases and uploads.
       </p>
     </div>
   );
@@ -72,8 +71,8 @@ export function StorageManager(props: StorageManagerProps) {
   return (
     <SettingsCard
       icon={HardDrive}
-      title="Storage"
-      description="Persistent volumes that survive redeploys. Everything else on the container filesystem is reset on each deploy."
+      title="Volumes"
+      description="Files outside volumes reset on every deploy."
       body={body}
     />
   );

@@ -125,35 +125,35 @@ export default function AppSettingsPage() {
             label: 'General',
             to: sectionTo('general'),
             icon: GearOutline18,
-            description: 'Name, source, node and how this app deploys.',
+            description: 'Name, source, node and deploys.',
           },
           {
             id: 'health',
             label: 'Health check',
             to: sectionTo('health'),
             icon: HeartPulseOutline18,
-            description: 'How Slasha decides a new deployment is ready.',
+            description: 'Traffic switches once this passes.',
           },
           {
             id: 'environment',
             label: 'Environment',
             to: sectionTo('environment'),
             icon: BracketsCurlyOutline18,
-            description: 'Variables available to every process of this app.',
+            description: 'Applied on the next deploy.',
           },
           {
             id: 'domains',
             label: 'Domains',
             to: sectionTo('domains'),
             icon: GlobeOutline18,
-            description: 'Custom domains routed to this app over HTTPS.',
+            description: 'HTTPS is set up automatically.',
           },
           {
             id: 'storage',
             label: 'Storage',
             to: sectionTo('storage'),
             icon: HardDriveOutline18,
-            description: 'Persistent volumes and their backups.',
+            description: 'Volumes and database backups.',
           },
         ]
       : []),
@@ -164,7 +164,7 @@ export default function AppSettingsPage() {
             label: 'Members',
             to: sectionTo('members'),
             icon: UsersOutline18,
-            description: 'Who can view, deploy and manage this app.',
+            description: 'Who can access this app.',
           },
         ]
       : []),
@@ -279,16 +279,14 @@ export default function AppSettingsPage() {
             items={[
               {
                 title: 'Transfer ownership',
-                description:
-                  'Transfer this application to another user on the platform.',
+                description: 'Give this app to another user.',
                 label: 'Transfer ownership',
                 color: 'neutral',
                 onAction: () => setShowTransferConfirm(true),
               },
               {
-                title: 'Delete this application',
-                description:
-                  'Once you delete an application, there is no going back. Please be certain.',
+                title: 'Delete app',
+                description: 'Permanent. Cannot be undone.',
                 label: 'Delete app',
                 color: 'error',
                 onAction: () => setShowDeleteConfirm(true),

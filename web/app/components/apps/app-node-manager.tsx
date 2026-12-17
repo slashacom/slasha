@@ -48,8 +48,8 @@ export function AppNodeManager(props: AppNodeManagerProps) {
   return (
     <SettingsCard
       icon={Server}
-      title="App Server Node"
-      description="Move your application to another server node. The application will be redeployed on the target node."
+      title="Node"
+      description="Moving redeploys the app."
     >
       <HStack space={3}>
         <Select

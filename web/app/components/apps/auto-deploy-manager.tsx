@@ -31,15 +31,14 @@ export function AutoDeployManager(props: AutoDeployManagerProps) {
   return (
     <SettingsCard
       icon={GitBranch}
-      title="Git Auto-Deploy"
+      title="Auto-deploy"
       description={
         <>
-          Automatically trigger a new deployment whenever a commit is pushed to
-          the default branch (
+          Deploy on every push to{' '}
           <span className="font-mono text-text-secondary">
             {app.default_branch}
           </span>
-          ).
+          .
         </>
       }
       actions={

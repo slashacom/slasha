@@ -44,8 +44,8 @@ export function AppNameManager(props: AppNameManagerProps) {
   return (
     <SettingsCard
       icon={Settings2}
-      title="Display Name"
-      description="Change the display name of your application. The app slug and URL will remain unchanged."
+      title="Name"
+      description="Slug and URL stay the same."
     >
       <HStack space={3}>
         <Input

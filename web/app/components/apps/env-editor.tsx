@@ -17,7 +17,7 @@ import {
 import { SettingsCard } from '~/components/interface/settings-card';
 
 export type EnvEditorProps = {
-  title?: string;
+  title?: string | null;
   description?: string;
   initialVars: Record<string, string>;
   isLoading: boolean;
@@ -33,8 +33,8 @@ export type EnvEditorProps = {
 
 export function EnvEditor(props: EnvEditorProps) {
   const {
-    title = 'Environment Variables',
-    description = 'Define environment variables. These will be injected at runtime.',
+    title = 'Environment variables',
+    description = 'Injected at runtime.',
     initialVars,
     isLoading,
     isSaving,
@@ -147,7 +147,7 @@ export function EnvEditor(props: EnvEditorProps) {
             )}
             {!readOnly && (
               <Button
-                label="Save Changes"
+                label="Save changes"
                 icon={<Save className="size-4" />}
                 onClick={handleSave}
                 isLoading={isSaving}
@@ -167,8 +167,8 @@ export function EnvEditor(props: EnvEditorProps) {
   return (
     <SettingsCard
       icon={KeyRound}
-      title={title}
-      description={description}
+      title={title ?? undefined}
+      description={title ? description : undefined}
       body={body}
     />
   );

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { HeartPulse } from 'lucide-react';
 import { toast } from 'sonner';
 import { getAppEnvVarsOptions, useUpdateAppEnvVars } from '~/queries/apps';
 import { Button } from '~/components/interface/button';
@@ -77,11 +76,7 @@ export function HealthCheckManager(props: HealthCheckManagerProps) {
   };
 
   return (
-    <SettingsCard
-      icon={HeartPulse}
-      title="Health Check"
-      description="Before traffic switches to a new deployment, Slasha probes the web process over HTTP until it responds. A release that never becomes ready is rolled back while the previous deployment keeps serving."
-    >
+    <SettingsCard>
       <HStack space={3} alignItems="end" wrap>
         <VStack space={1.5}>
           <Label
@@ -123,10 +118,8 @@ export function HealthCheckManager(props: HealthCheckManagerProps) {
       </HStack>
 
       <p className="mt-3 max-w-prose text-[12px] text-text-tertiary">
-        With no path set, any response below 500 on{' '}
-        <span className="font-mono text-text-secondary">/</span> counts as ready
-        within 60 seconds. A configured path must respond with 2xx or 3xx.
-        Changes apply from the next deployment.
+        Empty path accepts any non-5xx response on{' '}
+        <span className="font-mono text-text-secondary">/</span>.
       </p>
     </SettingsCard>
   );

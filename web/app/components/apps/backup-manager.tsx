@@ -129,8 +129,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
             />
             {onPersistentVolume ? (
               <p className="mt-1.5 text-[11px] leading-5 text-text-tertiary">
-                On a persistent volume, so restarts are fast and the local copy
-                is kept.
+                On a persistent volume.
               </p>
             ) : (
               <HStack
@@ -140,10 +139,8 @@ function BackupManagerComponent(props: BackupManagerProps) {
               >
                 <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
                 <p className="text-[11px] leading-5 text-amber-500/90">
-                  This path isn't on a persistent volume, so it'll be restored
-                  from object storage on every restart. Put it under{' '}
-                  <span className="font-mono">/data</span> for fast, safe
-                  restarts.
+                  Not on a volume, so it's restored on every restart. Use{' '}
+                  <span className="font-mono">/data</span>.
                 </p>
               </HStack>
             )}
@@ -203,17 +200,12 @@ function BackupManagerComponent(props: BackupManagerProps) {
           </div>
 
           <p className="text-[11px] leading-5 text-text-tertiary">
-            slasha puts the database in WAL mode automatically. Backups require
-            the web process at a single instance, because Litestream must be the
-            only writer. For best concurrency, set{' '}
-            <span className="font-mono">busy_timeout</span> and{' '}
-            <span className="font-mono">synchronous=NORMAL</span> in your app.
+            Requires a single web instance.
           </p>
         </div>
       ) : savedEnabled ? (
         <div className="px-6 py-4 text-[13px] text-text-tertiary">
-          Backups will be turned off when you save. The replica in object
-          storage is kept.
+          Backups turn off on save. The S3 copy is kept.
         </div>
       ) : null}
 
@@ -247,7 +239,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
       <SettingsCard
         icon={DatabaseBackup}
         title="Litestream backups"
-        description="Replicate a SQLite DB to object storage for offsite, point-in-time recovery."
+        description="Stream SQLite to S3 for point-in-time restore."
         actions={<Switch checked={enabled} onCheckedChange={setEnabled} />}
         body={body}
       />
@@ -255,7 +247,7 @@ function BackupManagerComponent(props: BackupManagerProps) {
         open={showRestoreConfirm}
         onOpenChange={setShowRestoreConfirm}
         title="Restore database from backup"
-        description="On the next deploy, the live database will be discarded and replaced with the latest copy from object storage. This cannot be undone. Continue?"
+        description="The next deploy replaces the live database with the latest backup. This can't be undone."
         confirmLabel="Queue restore"
         isDestructive={false}
         onConfirm={handleRestore}

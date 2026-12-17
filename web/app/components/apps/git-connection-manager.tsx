@@ -148,8 +148,7 @@ export function GitConnectionManager(props: Props) {
   return (
     <SettingsCard
       icon={GitBranch}
-      title="Git Repository"
-      description="Source repository mirrored by this application."
+      title="Repository"
       actions={
         <Button
           variant="ghost"

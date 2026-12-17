@@ -350,12 +350,7 @@ export function GithubConnectionManager(props: Props) {
 
   return (
     <>
-      <SettingsCard
-        icon={Github}
-        title="GitHub Connection"
-        description="Manage the GitHub repository connected to this application."
-        body={body}
-      />
+      <SettingsCard icon={Github} title="Repository" body={body} />
 
       <ConfirmationDialog
         open={isDisconnectDialogOpen}

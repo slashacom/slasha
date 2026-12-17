@@ -103,7 +103,7 @@ export function DomainManager(props: DomainManagerProps) {
           </div>
           <Button
             type="submit"
-            label="Add Domain"
+            label="Add domain"
             icon={<Plus className="size-3.5" />}
             isLoading={addDomain.isPending}
           />
@@ -111,17 +111,14 @@ export function DomainManager(props: DomainManagerProps) {
         <p className="mt-2 text-[11px] text-text-tertiary">
           {serverIps.length ? (
             <>
-              Point your domain’s A record to{' '}
+              Point an A record to{' '}
               <span className="font-mono text-text-secondary">
                 {serverIps.join(', ')}
               </span>
-              . HTTPS is provisioned automatically.
+              .
             </>
           ) : (
-            <>
-              Ensure your domain’s A or CNAME record points to this server’s IP
-              address. HTTPS is provisioned automatically.
-            </>
+            <>Point an A record to this server’s IP.</>
           )}
         </p>
       </form>
@@ -131,7 +128,7 @@ export function DomainManager(props: DomainManagerProps) {
           icon={Globe}
           size="sm"
           title="No custom domains yet."
-          subtitle="Add a domain above and it will be served over HTTPS automatically."
+          subtitle="Add one above. HTTPS is automatic."
         />
       ) : (
         <div className="divide-y divide-border rounded-lg border border-border bg-surface/20">
@@ -190,9 +187,6 @@ export function DomainManager(props: DomainManagerProps) {
 
   return (
     <SettingsCard
-      icon={Globe}
-      title="Domains"
-      description="Manage custom domains for your application."
       actions={
         domains.length > 0 ? (
           <Button

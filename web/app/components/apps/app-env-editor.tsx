@@ -91,6 +91,7 @@ export function AppEnvEditor(props: AppEnvEditorProps) {
 
   return (
     <EnvEditor
+      title={null}
       initialVars={envData?.env_vars ?? {}}
       isLoading={envLoading}
       isSaving={updateEnvVars.isPending}
