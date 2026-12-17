@@ -74,7 +74,7 @@ export function EmptyPage(props: EmptyPageProps) {
             className={cn(
               'text-balance text-text',
               fill || size === 'lg'
-                ? 'font-serif text-[30px] leading-9 tracking-[-0.01em]'
+                ? 'text-[20px] font-medium leading-7 tracking-[-0.015em]'
                 : 'text-[15px] font-medium'
             )}
           >
