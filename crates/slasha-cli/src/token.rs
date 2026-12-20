@@ -14,9 +14,14 @@ const TOKEN_ENV: &str = "SLASHA_TOKEN";
 /// A normalized canonical URL string.
 pub fn canonicalize_server_url(server_url: &str) -> String {
     let trimmed = server_url.trim().trim_end_matches('/');
-    if has_http_scheme(trimmed) {
-        return trimmed.to_string();
+    if let Some((scheme, rest)) = split_http_scheme(trimmed) {
+        return format!("{scheme}://{rest}");
     }
+
+    let trimmed = match trimmed.parse::<std::net::Ipv6Addr>() {
+        Ok(ip) => format!("[{ip}]"),
+        Err(_) => trimmed.to_string(),
+    };
 
     let scheme = if is_loopback_server(&format!("http://{trimmed}")) {
         "http"
@@ -26,9 +31,15 @@ pub fn canonicalize_server_url(server_url: &str) -> String {
     format!("{scheme}://{trimmed}")
 }
 
-fn has_http_scheme(url: &str) -> bool {
-    let lower = url.to_ascii_lowercase();
-    lower.starts_with("http://") || lower.starts_with("https://")
+fn split_http_scheme(url: &str) -> Option<(&'static str, &str)> {
+    let (scheme, rest) = url.split_once("://")?;
+    if scheme.eq_ignore_ascii_case("https") {
+        return Some(("https", rest));
+    }
+    if scheme.eq_ignore_ascii_case("http") {
+        return Some(("http", rest));
+    }
+    None
 }
 
 pub fn is_loopback_server(server_url: &str) -> bool {
@@ -49,12 +60,16 @@ pub fn is_loopback_server(server_url: &str) -> bool {
 
 pub fn insecure_server_warning(server_url: &str) -> Option<String> {
     let canonical = canonicalize_server_url(server_url);
-    if !canonical.to_ascii_lowercase().starts_with("http://") || is_loopback_server(&canonical) {
+    if !canonical.starts_with("http://") || is_loopback_server(&canonical) {
         return None;
     }
 
+    let origin = url::Url::parse(&canonical)
+        .map(|url| url.origin().ascii_serialization())
+        .unwrap_or_else(|_| "this server".to_string());
+
     Some(format!(
-        "{canonical} uses plain HTTP: your credentials and API token are sent unencrypted. Use https:// unless this network is trusted."
+        "{origin} uses plain HTTP: your credentials and API token are sent unencrypted. Use https:// unless this network is trusted."
     ))
 }
 
@@ -70,39 +85,6 @@ pub fn insecure_server_warning(server_url: &str) -> Option<String> {
 pub fn keyring_user_key(server_url: &str) -> String {
     let normalized = canonicalize_server_url(server_url);
     format!("auth_token@{}", normalized)
-}
-
-fn legacy_keyring_user_key(server_url: &str) -> Option<String> {
-    let trimmed = server_url.trim().trim_end_matches('/');
-    if trimmed.is_empty() || has_http_scheme(trimmed) {
-        return None;
-    }
-
-    let legacy = format!("auth_token@http://{trimmed}");
-    if legacy == keyring_user_key(server_url) {
-        return None;
-    }
-    Some(legacy)
-}
-
-fn migrate_legacy_token(server_url: &str, entry: &keyring::Entry) -> Result<Option<String>> {
-    let Some(legacy_key) = legacy_keyring_user_key(server_url) else {
-        return Ok(None);
-    };
-
-    let legacy = keyring::Entry::new(SERVICE, &legacy_key)?;
-    let token = match legacy.get_password() {
-        Ok(token) => token,
-        Err(keyring::Error::NoEntry) => return Ok(None),
-        Err(e) => return Err(anyhow::anyhow!("Failed to read keyring: {e}")),
-    };
-
-    entry
-        .set_password(&token)
-        .context("Failed to write to keyring")?;
-    let _ = legacy.delete_credential();
-
-    Ok(Some(token))
 }
 
 /// Retrieves the stored authentication token from `SLASHA_TOKEN` env var or OS keyring.
@@ -127,7 +109,7 @@ pub fn get_auth_token(server_url: &str) -> Result<Option<String>> {
 
     match entry.get_password() {
         Ok(token) => Ok(Some(token)),
-        Err(keyring::Error::NoEntry) => migrate_legacy_token(server_url, &entry),
+        Err(keyring::Error::NoEntry) => Ok(None),
         Err(e) => Err(anyhow::anyhow!("Failed to read keyring: {e}")),
     }
 }
@@ -154,10 +136,6 @@ pub fn set_auth_token(server_url: &str, token: &str) -> Result<()> {
 ///
 /// * `server_url` - Target server base URL slice.
 pub fn clear_auth_token(server_url: &str) -> Result<()> {
-    if let Some(legacy_key) = legacy_keyring_user_key(server_url) {
-        let _ = keyring::Entry::new(SERVICE, &legacy_key)?.delete_credential();
-    }
-
     let user_key = keyring_user_key(server_url);
     let entry = keyring::Entry::new(SERVICE, &user_key)?;
 
@@ -210,7 +188,7 @@ mod tests {
         );
         assert_eq!(
             canonicalize_server_url("HTTPS://slasha.example.com"),
-            "HTTPS://slasha.example.com"
+            "https://slasha.example.com"
         );
     }
 
@@ -226,13 +204,21 @@ mod tests {
     }
 
     #[test]
-    fn computes_legacy_keyring_keys() {
+    fn warning_shows_only_the_origin() {
+        let warning =
+            insecure_server_warning("http://user:secret@slasha.example.com:8080/x?token=abc")
+                .unwrap();
+        assert!(warning.starts_with("http://slasha.example.com:8080 uses plain HTTP"));
+        assert!(!warning.contains("secret"));
+        assert!(!warning.contains("token=abc"));
+    }
+
+    #[test]
+    fn brackets_bare_ipv6_hosts() {
+        assert_eq!(canonicalize_server_url("::1"), "http://[::1]");
         assert_eq!(
-            legacy_keyring_user_key("slasha.example.com/").as_deref(),
-            Some("auth_token@http://slasha.example.com")
+            canonicalize_server_url("2001:db8::1"),
+            "https://[2001:db8::1]"
         );
-        assert_eq!(legacy_keyring_user_key("localhost:3000"), None);
-        assert_eq!(legacy_keyring_user_key("https://slasha.example.com"), None);
-        assert_eq!(legacy_keyring_user_key("http://slasha.example.com"), None);
     }
 }
