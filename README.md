@@ -221,6 +221,9 @@ Configuration is read from `.env` (see `.env.example`):
 | `SLASHA_JWT_SECRET`       | Secret used to sign auth tokens              | a long random value |
 | `SLASHA_KEY`              | Secret used to encrypt credentials stored in the database    | a long random value |
 
+With `SLASHA_ENV=production` the server refuses to start unless `SLASHA_JWT_SECRET` is at least 32
+characters and `SLASHA_KEY` is set. The setup script generates both.
+
 
 ## Contributing
 

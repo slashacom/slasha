@@ -4,6 +4,7 @@ use serde::Serialize;
 
 use crate::{
     connection::DbPool,
+    crypto,
     error::{DbError, DbResult},
     models::{
         alerts::{
@@ -62,7 +63,7 @@ impl AlertChannelRepo {
         let pool = pool.clone();
         tokio::task::spawn_blocking(move || {
             let mut conn = pool.get()?;
-            let config_json = json_string(&channel.config)?;
+            let config_json = crypto::encrypt(&json_string(&channel.config)?)?;
             let id = uuid::Uuid::new_v4().to_string();
 
             diesel::insert_into(alert_channels::table)
@@ -92,7 +93,7 @@ impl AlertChannelRepo {
         tokio::task::spawn_blocking(move || {
             let mut conn = pool.get()?;
             let updated_at = Utc::now().naive_utc();
-            let config_json = json_string(&changeset.config)?;
+            let config_json = crypto::encrypt(&json_string(&changeset.config)?)?;
 
             diesel::update(alert_channels::table.filter(alert_channels::id.eq(&id)))
                 .set((
