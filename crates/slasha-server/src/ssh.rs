@@ -5,6 +5,38 @@ use slasha_db::repos::ssh_key::SshKeyRepo;
 
 use crate::state::Storage;
 
+const KEY_TYPES: &[&str] = &[
+    "ssh-ed25519",
+    "ssh-rsa",
+    "ecdsa-sha2-nistp256",
+    "ecdsa-sha2-nistp384",
+    "ecdsa-sha2-nistp521",
+    "sk-ssh-ed25519@openssh.com",
+    "sk-ecdsa-sha2-nistp256@openssh.com",
+];
+
+pub fn normalize_public_key(value: &str) -> Option<String> {
+    let key = value.trim();
+    if key.contains(['\r', '\n', '\0']) {
+        return None;
+    }
+
+    let mut parts = key.split_whitespace();
+    let key_type = parts.next()?;
+    let data = parts.next()?;
+    if !KEY_TYPES.contains(&key_type) {
+        return None;
+    }
+    if !data
+        .bytes()
+        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'+' | b'/' | b'='))
+    {
+        return None;
+    }
+
+    Some(key.to_string())
+}
+
 pub async fn regenerate_authorized_keys(storage: &Storage) -> anyhow::Result<()> {
     let keys = SshKeyRepo::list_all(&storage.db_pool).await?;
 
@@ -16,9 +48,13 @@ pub async fn regenerate_authorized_keys(storage: &Storage) -> anyhow::Result<()>
     let mut content = String::new();
 
     for key in keys {
+        let Some(public_key) = normalize_public_key(&key.public_key) else {
+            tracing::warn!(key_id = %key.id, "skipping invalid ssh key in authorized_keys");
+            continue;
+        };
         let line = format!(
-            "command=\"{} git-ssh {}\",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty {}\n",
-            current_exe, key.user_id, key.public_key
+            "restrict,command=\"{} git-ssh {}\" {}\n",
+            current_exe, key.user_id, public_key
         );
         content.push_str(&line);
     }

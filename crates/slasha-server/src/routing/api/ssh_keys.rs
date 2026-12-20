@@ -15,7 +15,7 @@ use crate::{
     HttpError, HttpResult,
     extractors::{ValidatedJson, auth::AuthUser},
     routing::api::validation::not_empty,
-    ssh::regenerate_authorized_keys,
+    ssh::{normalize_public_key, regenerate_authorized_keys},
     state::{AppState, Storage},
 };
 
@@ -60,10 +60,14 @@ async fn create_ssh_key(
         )));
     }
 
+    let Some(public_key) = normalize_public_key(&payload.public_key) else {
+        return Err(HttpError::bad_request("Invalid SSH public key"));
+    };
+
     let new_key = NewSshKey {
         user_id: user.id.clone(),
         name: payload.name,
-        public_key: payload.public_key,
+        public_key,
     };
 
     let new_key = SshKeyRepo::create(&storage.db_pool, new_key).await?;
