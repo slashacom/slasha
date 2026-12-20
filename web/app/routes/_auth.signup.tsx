@@ -1,5 +1,6 @@
 import { EnvelopeOutline18 } from '~/components/icons/nucleo/EnvelopeOutline18';
 import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
+import { useQuery } from '@tanstack/react-query';
 import { redirect, useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 import { Button } from '~/components/interface/button';
@@ -31,6 +32,8 @@ export default function Signup() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const signup = useSignup();
+  const { data: status } = useQuery(getAuthStatusOptions());
+  const setupTokenRequired = status?.setup_token_required ?? false;
 
   const returnTo = searchParams.get('return_to');
 
@@ -40,11 +43,13 @@ export default function Signup() {
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
     const confirmPassword = formData.get('confirmPassword') as string;
+    const setupToken = (formData.get('setupToken') as string | null) ?? '';
 
     const promise = signup.mutateAsync({
       email,
       password,
       confirm_password: confirmPassword,
+      setup_token: setupToken.trim(),
     });
 
     toast.promise(promise, {
@@ -83,6 +88,30 @@ export default function Signup() {
 
       <form onSubmit={handleSubmit}>
         <VStack space={4}>
+          {setupTokenRequired && (
+            <VStack space={2}>
+              <Label
+                htmlFor="setupToken"
+                className="text-[13px] font-medium text-text-secondary"
+              >
+                Setup token
+              </Label>
+              <Input
+                id="setupToken"
+                name="setupToken"
+                type="text"
+                required
+                className="h-11 border-border bg-surface font-mono text-text placeholder:text-text-tertiary transition-all focus-visible:border-text-secondary focus-visible:ring-0"
+                placeholder="One-time setup token"
+                autoComplete="off"
+                spellCheck={false}
+              />
+              <p className="text-[12px] text-text-tertiary">
+                Found in the setup-token file in the server's data directory.
+              </p>
+            </VStack>
+          )}
+
           <VStack space={2}>
             <Label
               htmlFor="email"

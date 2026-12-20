@@ -22,16 +22,21 @@ pub mod state;
 pub mod tunnel;
 pub mod utils;
 
-use std::net::SocketAddr;
+use std::{io::Write, net::SocketAddr, os::unix::fs::OpenOptionsExt, path::Path};
 
 use dotenv::dotenv;
 pub use routing::api::{HttpError, HttpResult};
-use slasha_db::repos::{github_app_config::GithubAppConfigRepo, service_backup::ServiceBackupRepo};
+use slasha_db::{
+    DbPool,
+    repos::{
+        github_app_config::GithubAppConfigRepo, service_backup::ServiceBackupRepo, user::UserRepo,
+    },
+};
 pub use state::AppState;
 use tokio::net::TcpListener;
 use tracing::{info, warn};
 
-use crate::state::{Clients, Config, Env, Runtime, Storage};
+use crate::state::{Clients, Config, Env, Runtime, SetupToken, Storage};
 
 pub const VERSION: &str = match option_env!("SLASHA_VERSION") {
     Some(version) => version,
@@ -73,6 +78,35 @@ fn setup_dirs() -> (
         utils::ensure_dir(data_dir.join("nodes")),
         services_backup_dir,
     )
+}
+
+async fn init_setup_token(pool: &DbPool, data_dir: &Path) -> anyhow::Result<Option<SetupToken>> {
+    let path = data_dir.join("setup-token");
+    let _ = std::fs::remove_file(&path);
+
+    if UserRepo::admin_count(pool).await? > 0 {
+        return Ok(None);
+    }
+
+    let token = std::env::var("SLASHA_SETUP_TOKEN")
+        .ok()
+        .map(|t| t.trim().to_string())
+        .filter(|t| !t.is_empty())
+        .unwrap_or_else(|| uuid::Uuid::new_v4().simple().to_string());
+
+    std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)?
+        .write_all(token.as_bytes())?;
+
+    info!(
+        "no admin account exists yet; the setup token required to create one is in {}",
+        path.display()
+    );
+
+    Ok(Some(SetupToken { token, path }))
 }
 
 async fn run_server(address: SocketAddr, state: AppState) -> anyhow::Result<()> {
@@ -139,6 +173,11 @@ pub async fn serve() -> anyhow::Result<()> {
 
     let storage = Storage::new(&db_path, &duckdb_path, repos_dir, services_backup_dir)?;
 
+    let data_dir = db_path
+        .parent()
+        .ok_or_else(|| anyhow::anyhow!("Invalid DB path"))?;
+    let setup_token = init_setup_token(&storage.db_pool, data_dir).await?;
+
     let github_config = GithubAppConfigRepo::get(&storage.db_pool).await?;
     let github_client = github_config
         .as_ref()
@@ -188,6 +227,7 @@ pub async fn serve() -> anyhow::Result<()> {
         storage.duckdb_pool.clone(),
         proxy_sync_trigger,
         alert_check_trigger,
+        setup_token,
     )
     .await?;
 

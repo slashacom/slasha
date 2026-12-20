@@ -74,6 +74,11 @@ curl -fsSL https://slasha.com/setup.sh | bash
 It prepares your server and asks for the domain where you want to reach the Slasha dashboard. From
 there you can open the dashboard in your browser to set up projects, or do everything from the CLI.
 
+Creating the first admin account requires a one-time setup token. Until an admin exists, the server
+writes it to `setup-token` in its data directory (`/var/lib/slasha/.slasha/setup-token` with the
+setup script, `/home/slasha/.slasha/setup-token` in Docker). Set `SLASHA_SETUP_TOKEN` to choose it
+yourself.
+
 Install CLI, on your local machine using:
 
 ```bash
@@ -220,6 +225,7 @@ Configuration is read from `.env` (see `.env.example`):
 | `SLASHA_PORT`             | Port the server listens on                   | `3000`              |
 | `SLASHA_JWT_SECRET`       | Secret used to sign auth tokens              | a long random value |
 | `SLASHA_KEY`              | Secret used to encrypt credentials stored in the database    | a long random value |
+| `SLASHA_SETUP_TOKEN`      | Optional token for creating the first admin   | a long random value |
 
 With `SLASHA_ENV=production` the server refuses to start unless `SLASHA_JWT_SECRET` is at least 32
 characters and `SLASHA_KEY` is set. The setup script generates both.

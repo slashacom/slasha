@@ -17,6 +17,8 @@ use crate::{
 #[derive(Deserialize, Serialize)]
 struct StatusResponse {
     has_admin: bool,
+    #[serde(default)]
+    setup_token_required: bool,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -52,6 +54,13 @@ async fn handle_login(server_url_flag: Option<&str>) -> Result<()> {
             "-->".cyan()
         ));
 
+        let setup_token = if status.setup_token_required {
+            Text::new("Setup token:")
+                .with_help_message("Found in the setup-token file in the server's data directory")
+                .prompt()?
+        } else {
+            String::new()
+        };
         let email = Text::new("Admin email:").prompt()?;
         let password = Password::new("Password:")
             .with_display_mode(PasswordDisplayMode::Masked)
@@ -68,6 +77,7 @@ async fn handle_login(server_url_flag: Option<&str>) -> Result<()> {
                     "email": email,
                     "password": password,
                     "confirm_password": password,
+                    "setup_token": setup_token.trim(),
                 }),
             )
             .await?;

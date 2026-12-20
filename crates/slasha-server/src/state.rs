@@ -101,6 +101,12 @@ pub struct AccessTicket {
     pub expires_at: std::time::Instant,
 }
 
+#[derive(Clone)]
+pub struct SetupToken {
+    pub token: String,
+    pub path: PathBuf,
+}
+
 /// In-memory runtime state.
 #[derive(Clone)]
 pub struct Runtime {
@@ -109,6 +115,7 @@ pub struct Runtime {
     pub alert_check_trigger: Arc<Notify>,
     pub operations: OperationRegistry,
     pub app_access_tickets: Arc<RwLock<std::collections::HashMap<String, AccessTicket>>>,
+    pub setup_token: Option<SetupToken>,
 }
 
 impl Runtime {
@@ -126,6 +133,7 @@ impl Runtime {
         duckdb_pool: DuckdbPool,
         proxy_sync_trigger: Arc<Notify>,
         alert_check_trigger: Arc<Notify>,
+        setup_token: Option<SetupToken>,
     ) -> anyhow::Result<Self> {
         Ok(Self {
             log_bus: LogBus::new(duckdb_pool),
@@ -133,6 +141,7 @@ impl Runtime {
             alert_check_trigger,
             operations: OperationRegistry::new(),
             app_access_tickets: Arc::new(RwLock::new(std::collections::HashMap::new())),
+            setup_token,
         })
     }
 

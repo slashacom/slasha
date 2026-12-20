@@ -21,7 +21,7 @@ use crate::{
     extractors::{ValidatedJson, auth::AuthUser},
     middleware::rate_limit::{RateLimit, RateLimiter, rate_limit_middleware},
     routing::api::{deserialize::trim_string, validation::not_empty},
-    state::{AppState, Config, Storage},
+    state::{AppState, Config, Runtime, Storage},
 };
 
 const EXP_TIME: usize = 30 * 24 * 60 * 60;
@@ -64,6 +64,7 @@ async fn status(State(storage): State<Storage>) -> HttpResult<impl IntoResponse>
 
     Ok(Json(serde_json::json!({
         "has_admin": admin_count > 0,
+        "setup_token_required": admin_count == 0,
     })))
 }
 
@@ -76,17 +77,31 @@ pub struct SignupReq {
     pub password: String,
     #[garde(skip)]
     pub confirm_password: String,
+    #[serde(default)]
+    #[garde(skip)]
+    pub setup_token: String,
 }
 
 async fn signup(
     State(storage): State<Storage>,
     State(config): State<Config>,
+    State(runtime): State<Runtime>,
     ValidatedJson(payload): ValidatedJson<SignupReq>,
 ) -> HttpResult<impl IntoResponse> {
     let admin_count = UserRepo::admin_count(&storage.db_pool).await?;
 
     if admin_count > 0 {
         return Err(HttpError::bad_request("An admin already exists"));
+    }
+
+    let Some(setup_token) = runtime.setup_token.as_ref() else {
+        return Err(HttpError::bad_request(
+            "No setup token is available. Restart the server to generate one.",
+        ));
+    };
+
+    if payload.setup_token.trim() != setup_token.token {
+        return Err(HttpError::forbidden("Invalid setup token"));
     }
 
     if payload.password != payload.confirm_password {
@@ -100,7 +115,11 @@ async fn signup(
         role: UserRole::Admin,
     };
 
-    let created_user = UserRepo::create(&storage.db_pool, new_user).await?;
+    let Some(created_user) = UserRepo::create_first_admin(&storage.db_pool, new_user).await? else {
+        return Err(HttpError::bad_request("An admin already exists"));
+    };
+
+    let _ = std::fs::remove_file(&setup_token.path);
 
     let exp = Utc::now().timestamp() as usize + EXP_TIME;
     let token_payload = TokenPayload {

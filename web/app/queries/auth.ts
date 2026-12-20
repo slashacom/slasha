@@ -6,6 +6,7 @@ import type { User } from '~/models/user';
 
 export type AuthStatusResponse = {
   has_admin: boolean;
+  setup_token_required?: boolean;
 };
 
 export type AuthMeResponse = {
