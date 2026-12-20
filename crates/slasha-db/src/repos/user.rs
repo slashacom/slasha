@@ -84,6 +84,37 @@ impl UserRepo {
         .await?
     }
 
+    pub async fn create_first_admin(pool: &DbPool, user: NewUser) -> DbResult<Option<User>> {
+        let pool = pool.clone();
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            conn.immediate_transaction::<_, DbError, _>(|conn| {
+                let admin_count = users::table
+                    .filter(users::role.eq(UserRole::Admin))
+                    .count()
+                    .get_result::<i64>(conn)?;
+
+                if admin_count > 0 {
+                    return Ok(None);
+                }
+
+                let id = uuid::Uuid::new_v4().to_string();
+                let inserted_user: User = diesel::insert_into(users::table)
+                    .values((
+                        users::id.eq(&id),
+                        users::email.eq(&user.email),
+                        users::password_hash.eq(&user.password_hash),
+                        users::role.eq(UserRole::Admin),
+                    ))
+                    .returning(User::as_returning())
+                    .get_result(conn)?;
+
+                Ok(Some(inserted_user))
+            })
+        })
+        .await?
+    }
+
     pub async fn update(pool: &DbPool, id: &str, changeset: UserChangeset) -> DbResult<User> {
         let pool = pool.clone();
         let id = id.to_string();
