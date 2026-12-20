@@ -101,71 +101,60 @@ impl CaddyClient {
                     "prefer": ["zstd", "gzip"]
                 });
 
-                let handle_chain = if is_public {
-                    vec![
-                        encode,
-                        json!({
-                            "handler": "headers",
-                            "response": { "set": security_headers }
-                        }),
-                        reverse_proxy,
-                    ]
+                let mut handle_chain = vec![encode];
+                handle_chain.extend(security_headers.iter().cloned());
+
+                if is_public {
+                    handle_chain.push(reverse_proxy);
                 } else {
-                    vec![
-                        encode,
-                        json!({
-                            "handler": "headers",
-                            "response": { "set": security_headers }
-                        }),
-                        json!({
-                            "handler": "subroute",
-                            "routes": [
-                                {
-                                    "match": [{ "path": ["/_slasha/*"] }],
-                                    "handle": [
-                                        {
-                                            "handler": "reverse_proxy",
-                                            "upstreams": [{ "dial": slasha_upstream }]
-                                        }
-                                    ]
-                                },
-                                {
-                                    "handle": [
-                                        json!({
-                                            "handler": "reverse_proxy",
-                                            "upstreams": [{ "dial": slasha_upstream }],
-                                            "rewrite": {
-                                                "method": "GET",
-                                                "uri": "/_slasha/app-access/check"
-                                            },
-                                            "headers": {
-                                                "request": {
-                                                    "set": {
-                                                        "X-Forwarded-Method": ["{http.request.method}"],
-                                                        "X-Forwarded-Uri": ["{http.request.uri}"]
+                    handle_chain.push(json!({
+                        "handler": "subroute",
+                        "routes": [
+                            {
+                                "match": [{ "path": ["/_slasha/*"] }],
+                                "handle": [
+                                    {
+                                        "handler": "reverse_proxy",
+                                        "upstreams": [{ "dial": slasha_upstream }]
+                                    }
+                                ]
+                            },
+                            {
+                                "handle": [
+                                    json!({
+                                        "handler": "reverse_proxy",
+                                        "upstreams": [{ "dial": slasha_upstream }],
+                                        "rewrite": {
+                                            "method": "GET",
+                                            "uri": "/_slasha/app-access/check"
+                                        },
+                                        "headers": {
+                                            "request": {
+                                                "set": {
+                                                    "X-Forwarded-Method": ["{http.request.method}"],
+                                                    "X-Forwarded-Uri": ["{http.request.uri}"]
+                                                }
+                                            }
+                                        },
+                                        "handle_response": [
+                                            {
+                                                "match": { "status_code": [2] },
+                                                "routes": [
+                                                    {
+                                                        "handle": [
+                                                            { "handler": "vars" }
+                                                        ]
                                                     }
-                                                }
-                                            },
-                                            "handle_response": [
-                                                {
-                                                    "match": { "status_code": [2] },
-                                                    "routes": [
-                                                        {
-                                                            "handle": [
-                                                                { "handler": "vars" }
-                                                            ]
-                                                        }
-                                                    ]
-                                                }
-                                            ]
-                                        }),
-                                        reverse_proxy
-                                    ]
-                                }
-                            ]
-                        }),
-                    ]
-                };
+                                                ]
+                                            }
+                                        ]
+                                    }),
+                                    reverse_proxy
+                                ]
+                            }
+                        ]
+                    }));
+                }
 
                 json!({
                     "match": [{ "host": [entry.domain] }],
@@ -244,28 +233,38 @@ impl CaddyClient {
         self.apply_config(&config, docker).await
     }
 
-    fn security_headers(env: Env) -> Value {
-        let mut headers = serde_json::Map::new();
-        headers.insert("X-Content-Type-Options".into(), json!(["nosniff"]));
-        headers.insert("X-Frame-Options".into(), json!(["DENY"]));
-        headers.insert(
-            "Referrer-Policy".into(),
-            json!(["strict-origin-when-cross-origin"]),
-        );
-        headers.insert("Permissions-Policy".into(), json!(["interest-cohort=()"]));
+    fn security_headers(env: Env) -> Vec<Value> {
+        let mut headers = vec![
+            ("X-Content-Type-Options", "nosniff"),
+            ("X-Frame-Options", "DENY"),
+            ("Referrer-Policy", "strict-origin-when-cross-origin"),
+            ("Permissions-Policy", "interest-cohort=()"),
+        ];
 
         // hsts forces browsers to only use https.
         //
         // note: if sent during local dev, a broken self-signed cert
         // will permanently lock you out of localhost, that is why we only send it in production.
         if env.is_production() {
-            headers.insert(
-                "Strict-Transport-Security".into(),
-                json!(["max-age=31536000; includeSubDomains"]),
-            );
+            headers.push((
+                "Strict-Transport-Security",
+                "max-age=31536000; includeSubDomains",
+            ));
         }
 
-        Value::Object(headers)
+        headers
+            .into_iter()
+            .map(|(name, value)| {
+                json!({
+                    "handler": "headers",
+                    "response": {
+                        "set": { name: [value] },
+                        "require": { "headers": { name: null } },
+                        "deferred": true
+                    }
+                })
+            })
+            .collect()
     }
 
     async fn apply_config(&self, config: &Value, docker: &Docker) -> ProxyResult<()> {
@@ -273,5 +272,85 @@ impl CaddyClient {
             .map_err(|e| ProxyError::Caddy(format!("failed to serialize caddy config: {e}")))?;
 
         exec_in_proxy(docker, &["sh", "-c", RELOAD_SCRIPT], Some(body)).await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn route(visibility: AppVisibility) -> RouteEntry {
+        RouteEntry {
+            domain: "app.example.com".into(),
+            upstreams: vec![Upstream {
+                host: "app".into(),
+                port: 8080,
+            }],
+            tls_root_ca: None,
+            tls_server_name: None,
+            visibility,
+        }
+    }
+
+    fn header_handlers(config: &Value) -> Vec<Value> {
+        let route = config["apps"]["http"]["servers"]["srv0"]["routes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["match"][0]["host"][0] == "app.example.com")
+            .unwrap();
+        route["handle"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|h| h["handler"] == "headers")
+            .cloned()
+            .collect()
+    }
+
+    #[test]
+    fn security_headers_only_fill_missing_headers() {
+        for visibility in [AppVisibility::Public, AppVisibility::Private] {
+            let config = CaddyClient::build_routes_config(
+                &[route(visibility)],
+                &[],
+                Env::Production,
+                "slasha:3000",
+            );
+            let handlers = header_handlers(&config);
+            assert_eq!(handlers.len(), 5);
+
+            for handler in &handlers {
+                let response = &handler["response"];
+                assert_eq!(response["deferred"], true);
+                let set = response["set"].as_object().unwrap();
+                assert_eq!(set.len(), 1);
+                let name = set.keys().next().unwrap();
+                assert!(response["require"]["headers"][name].is_null());
+                assert!(
+                    response["require"]["headers"]
+                        .as_object()
+                        .unwrap()
+                        .contains_key(name)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn hsts_is_production_only() {
+        let config = CaddyClient::build_routes_config(
+            &[route(AppVisibility::Public)],
+            &[],
+            Env::Development,
+            "slasha:3000",
+        );
+        let handlers = header_handlers(&config);
+        assert_eq!(handlers.len(), 4);
+        assert!(
+            handlers
+                .iter()
+                .all(|h| h["response"]["set"]["Strict-Transport-Security"].is_null())
+        );
     }
 }
