@@ -101,14 +101,19 @@ verify_checksum() {
             err "failed to download $base/SHA256SUMS; refusing to install an unverified binary (set SLASHA_SKIP_CHECKSUM=1 to override)."
     fi
 
-    expected="$(awk -v asset="$asset" '$2 == asset || $2 == "*" asset {print $1; exit}' "$tmpdir/SHA256SUMS")"
-    [[ "$expected" =~ ^[0-9a-fA-F]{64}$ ]] || err "no valid checksum entry for $asset in SHA256SUMS."
+    expected="$(awk -v asset="$asset" '
+        $2 == asset || $2 == "*" asset { count++; if (NF == 2) { hash = $1 } else { bad = 1 } }
+        END { if (count == 1 && !bad) print hash }
+    ' "$tmpdir/SHA256SUMS")"
+    expected="$(printf '%s' "$expected" | tr 'A-F' 'a-f')"
+    [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || err "no single valid checksum entry for $asset in SHA256SUMS."
 
     actual="$(sha256_of "$tmpdir/$asset")"
-    [[ -n "$actual" ]] || \
-        err "no SHA-256 tool found (need sha256sum, shasum or openssl); refusing to install an unverified binary (set SLASHA_SKIP_CHECKSUM=1 to override)."
+    actual="$(printf '%s' "$actual" | tr 'A-F' 'a-f')"
+    [[ "$actual" =~ ^[0-9a-f]{64}$ ]] || \
+        err "could not compute a SHA-256 checksum (need sha256sum, shasum or openssl); refusing to install an unverified binary (set SLASHA_SKIP_CHECKSUM=1 to override)."
 
-    [[ "$(echo "$actual" | tr 'A-F' 'a-f')" == "$(echo "$expected" | tr 'A-F' 'a-f')" ]] || \
+    [[ "$actual" == "$expected" ]] || \
         err "checksum mismatch for $asset (expected $expected, got $actual)."
 }
 
