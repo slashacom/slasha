@@ -42,14 +42,10 @@ export default function AppAccessPage(props: Props) {
       const result = await verifyAccess.mutateAsync({
         appSlug: slug,
         password: pwd,
+        returnTo,
       });
 
-      // The access cookie must be set at the target application's origin (not the dashboard domain)
-      // so that the cookie is host-scoped correctly when redirected back to the app.
-      const appOrigin = new URL(returnTo, window.location.origin).origin;
-
-      const callbackUrl = `${appOrigin}/_slasha/app-access/callback?ticket=${encodeURIComponent(result.ticket)}&return_to=${encodeURIComponent(returnTo)}`;
-      window.location.href = callbackUrl;
+      window.location.href = result.redirect_url;
     } catch (e: any) {
       setChecking(false);
       const msg = e?.message || '';

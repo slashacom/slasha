@@ -320,7 +320,7 @@ pub async fn sync_routes(
                 let visibility = app_visibility_map
                     .get(&app_id)
                     .copied()
-                    .unwrap_or(slasha_db::app::AppVisibility::Public);
+                    .unwrap_or(slasha_db::app::AppVisibility::Private);
 
                 for domain in all_domains {
                     local_routes.push(RouteEntry {
@@ -347,7 +347,7 @@ pub async fn sync_routes(
                 let visibility = app_visibility_map
                     .get(&app_id)
                     .copied()
-                    .unwrap_or(slasha_db::app::AppVisibility::Public);
+                    .unwrap_or(slasha_db::app::AppVisibility::Private);
 
                 for domain in all_domains {
                     node_routes.push(RouteEntry {

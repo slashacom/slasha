@@ -1,4 +1,4 @@
-use diesel::prelude::*;
+use diesel::{prelude::*, sql_types::Text};
 
 use crate::{
     connection::DbPool,
@@ -19,6 +19,8 @@ use crate::{
         user::{User, UserRole},
     },
 };
+
+define_sql_function!(fn lower(x: Text) -> Text);
 
 pub struct AppRepo;
 
@@ -99,14 +101,14 @@ impl AppRepo {
         platform_domain: &str,
     ) -> DbResult<Option<App>> {
         let pool = pool.clone();
-        let host = host.to_string();
-        let platform_domain = platform_domain.to_string();
+        let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+        let platform_domain = platform_domain.to_ascii_lowercase();
         tokio::task::spawn_blocking(move || {
             let mut conn = pool.get()?;
 
             // first check if host is a custom domain in app_domains
             if let Some(domain_row) = app_domains::table
-                .filter(app_domains::domain.eq(&host))
+                .filter(lower(app_domains::domain).eq(&host))
                 .first::<AppDomain>(&mut conn)
                 .optional()?
             {

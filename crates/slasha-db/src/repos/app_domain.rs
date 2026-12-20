@@ -37,8 +37,9 @@ impl AppDomainRepo {
         .await?
     }
 
-    pub async fn add(pool: &DbPool, domain: NewAppDomain) -> DbResult<AppDomain> {
+    pub async fn add(pool: &DbPool, mut domain: NewAppDomain) -> DbResult<AppDomain> {
         let pool = pool.clone();
+        domain.domain = domain.domain.to_ascii_lowercase();
         tokio::task::spawn_blocking(move || {
             let mut conn = pool.get()?;
             let exists: bool = diesel::select(diesel::dsl::exists(
