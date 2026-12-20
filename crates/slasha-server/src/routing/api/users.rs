@@ -17,6 +17,7 @@ use crate::{
     auth::hash_password,
     extractors::ValidatedJson,
     middleware::admin::admin_middleware,
+    ssh::regenerate_authorized_keys,
     state::{AppState, Storage},
 };
 
@@ -149,6 +150,8 @@ async fn delete_user(
     }
 
     UserRepo::delete(&storage.db_pool, &id).await?;
+
+    regenerate_authorized_keys(&storage).await?;
 
     Ok(Json(serde_json::json!({
         "deleted": true,

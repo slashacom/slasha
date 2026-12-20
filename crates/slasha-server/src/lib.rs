@@ -241,6 +241,12 @@ pub async fn serve() -> anyhow::Result<()> {
 
     ServiceBackupRepo::mark_zombie_backups_failed(&state.storage.db_pool).await?;
 
+    if state.config.env.is_production()
+        && let Err(e) = ssh::regenerate_authorized_keys(&state.storage).await
+    {
+        warn!("Failed to regenerate authorized_keys: {e:#}");
+    }
+
     docker::service::scheduler::spawn_service_backup_scheduler(state.clone());
 
     docker::sync::startup_container_sync(&state).await?;
