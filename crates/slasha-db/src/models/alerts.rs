@@ -268,7 +268,8 @@ impl Queryable<(Text, Text, Text, Text, Bool, Timestamp, Timestamp), Sqlite> for
 
     fn build(row: Self::Row) -> deserialize::Result<Self> {
         let (id, name, kind, config_json, enabled, created_at, updated_at) = row;
-        let config: AlertChannelConfig = serde_json::from_str(&config_json)?;
+        let config: AlertChannelConfig =
+            serde_json::from_str(&crate::crypto::decrypt(&config_json)?)?;
 
         if config.kind() != kind {
             return Err(format!(

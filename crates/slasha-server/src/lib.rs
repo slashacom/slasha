@@ -106,10 +106,22 @@ pub async fn serve() -> anyhow::Result<()> {
         .and_then(|p| p.parse().ok())
         .unwrap_or(3000);
 
+    if jwt_secret.len() < 32 {
+        if slasha_env.is_production() {
+            anyhow::bail!("SLASHA_JWT_SECRET must be at least 32 characters in production");
+        }
+        warn!(
+            "SLASHA_JWT_SECRET is shorter than 32 characters. Use a long random value in production."
+        );
+    }
+
     let config = Config::new(slasha_env, jwt_secret, platform_domain, port);
 
     let slasha_key = std::env::var("SLASHA_KEY").ok();
     if slasha_key.is_none() {
+        if slasha_env.is_production() {
+            anyhow::bail!("SLASHA_KEY must be set in production");
+        }
         warn!(
             "SLASHA_KEY is not set. Sensitive credentials will be stored unencrypted in the database. This is dangerous! Set SLASHA_KEY and restart the server."
         );
