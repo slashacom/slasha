@@ -252,6 +252,9 @@ async fn update_node(
         status: None,
     };
 
+    let previous_host = node.host.clone();
+    let previous_port = node.port;
+
     if connection_changed {
         node.host = payload.host.clone().or(node.host);
         node.user = payload.user.clone().or(node.user);
@@ -266,7 +269,12 @@ async fn update_node(
     }
 
     let node = NodeRepo::update(&state.storage.db_pool, &id, changeset).await?;
-    state.node_registry.remove(&node);
+    state.node_registry.evict(&node);
+    if node.host != previous_host || node.port != previous_port {
+        state
+            .node_registry
+            .remove_host_key(previous_host.as_deref(), previous_port);
+    }
 
     Ok(Json(serde_json::json!({ "node": node })))
 }

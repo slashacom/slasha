@@ -502,35 +502,39 @@ fi
         (status, os)
     }
 
-    /// Deletes SSH key and known host entries from disk for a node.
+    /// Deletes the SSH key file from disk for a node.
     ///
     /// # Arguments
     ///
     /// * `node` - Target node model ([`Node`]).
     fn remove_node_files(&self, node: &Node) {
         let _ = std::fs::remove_file(self.keys_dir.join(&node.id));
+    }
 
-        if let Some(host) = &node.host {
-            let known_hosts = self.known_hosts_path();
-            if known_hosts.exists() {
-                let _ = std::process::Command::new("ssh-keygen")
-                    .args(["-f", known_hosts.to_str().unwrap_or_default(), "-R", host])
-                    .output();
+    pub fn remove_host_key(&self, host: Option<&str>, port: Option<i32>) {
+        let Some(host) = host else {
+            return;
+        };
 
-                if let Some(port) = node.port
-                    && port != 22
-                {
-                    let _ = std::process::Command::new("ssh-keygen")
-                        .args([
-                            "-f",
-                            known_hosts.to_str().unwrap_or_default(),
-                            "-R",
-                            &format!("[{}]:{}", host, port),
-                        ])
-                        .output();
-                }
-            }
+        let known_hosts = self.known_hosts_path();
+        if !known_hosts.exists() {
+            return;
         }
+
+        let entry = match port {
+            Some(port) if port != 22 => format!("[{}]:{}", host, port),
+            _ => host.to_string(),
+        };
+
+        let _ = std::process::Command::new("ssh-keygen")
+            .args(["-f", known_hosts.to_str().unwrap_or_default(), "-R", &entry])
+            .output();
+    }
+
+    pub fn evict(&self, node: &Node) {
+        self.docker_clients.remove(&node.id);
+        self.status_cache.remove(&node.id);
+        self.remove_node_files(node);
     }
 
     /// Evicts a node's cached Docker client connection, clears its status cache, and removes SSH key artifacts.
@@ -539,8 +543,7 @@ fi
     ///
     /// * `node` - Target node model ([`Node`]).
     pub fn remove(&self, node: &Node) {
-        self.docker_clients.remove(&node.id);
-        self.status_cache.remove(&node.id);
-        self.remove_node_files(node);
+        self.evict(node);
+        self.remove_host_key(node.host.as_deref(), node.port);
     }
 }
