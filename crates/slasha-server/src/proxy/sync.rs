@@ -13,7 +13,8 @@ use tokio::{
 };
 
 use super::{
-    CaddyClient, PROXY_NETWORK_NAME, ProxyError, RouteEntry, Upstream, error::ProxyResult,
+    CaddyClient, PROXY_NETWORK_NAME, ProxyError, RouteEntry, Upstream, caddy_client::RELOAD_SCRIPT,
+    error::ProxyResult,
 };
 use crate::{
     docker::{
@@ -26,6 +27,30 @@ use crate::{
     node_registry::NodeRegistry,
     state::{Clients, Config},
 };
+
+const REMOTE_PROXY_UPGRADE: &str = r#"set -euo pipefail
+case "$(docker inspect -f '{{.Config.Cmd}}' slasha-proxy 2>/dev/null || true)" in
+  *0.0.0.0:2019*)
+    docker rm -f slasha-proxy >/dev/null
+    docker run -d \
+      --name slasha-proxy \
+      --network slasha-proxy \
+      --restart unless-stopped \
+      -p 80:80 \
+      -p 443:443 \
+      -v slasha-caddy-data:/data \
+      -v slasha-caddy-config:/config \
+      -l slasha.managed=true \
+      -l slasha.role=proxy \
+      caddy:latest \
+      /bin/sh -c "printf '{\n  admin localhost:2019\n}\nlocalhost {\n  tls internal\n  respond \"ok\"\n}\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile --adapter caddyfile" >/dev/null
+    for i in $(seq 1 10); do
+      docker exec slasha-proxy wget -q -O /dev/null http://127.0.0.1:2019/config/ >/dev/null 2>&1 && break
+      sleep 0.5
+    done
+    ;;
+esac
+"#;
 
 async fn apply_remote_routes_via_ssh(
     node_registry: &NodeRegistry,
@@ -45,20 +70,7 @@ async fn apply_remote_routes_via_ssh(
         .map_err(|e| ProxyError::Caddy(format!("failed to serialize caddy config: {e}")))?;
 
     let script = format!(
-        r#"set -euo pipefail
-status=$(curl -sS -o /dev/stderr -w '%{{http_code}}' \
-  -X POST \
-  -H 'Content-Type: application/json' \
-  --data-binary @- \
-  http://127.0.0.1:2019/load <<'SLASHA_CADDY_CONFIG'
-{}
-SLASHA_CADDY_CONFIG
-) || true
-if [ "${{status:-0}}" -lt 200 ] || [ "${{status:-0}}" -ge 300 ]; then
-  exit 1
-fi
-"#,
-        caddy_config
+        "{REMOTE_PROXY_UPGRADE}docker exec -i slasha-proxy sh -c '{RELOAD_SCRIPT}' <<'SLASHA_CADDY_CONFIG'\n{caddy_config}\nSLASHA_CADDY_CONFIG\n"
     );
 
     let output = node_registry
@@ -404,6 +416,10 @@ pub async fn sync_routes(
 
     local_routes.sort_by(|a, b| a.domain.cmp(&b.domain));
 
+    let local_docker = node_registry
+        .get_local_client()
+        .map_err(|e| ProxyError::Caddy(format!("failed to get local docker client: {e}")))?;
+
     let self_signed_domains = vec![];
     clients
         .caddy_client
@@ -412,7 +428,7 @@ pub async fn sync_routes(
             &self_signed_domains,
             config.env,
             &format!("host.docker.internal:{}", config.port),
-            "http://127.0.0.1:2019",
+            &local_docker,
         )
         .await?;
 

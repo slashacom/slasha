@@ -144,13 +144,12 @@ docker run -d \
     --restart unless-stopped \
     -p 80:80 \
     -p 443:443 \
-    -p 127.0.0.1:2019:2019 \
     -v slasha-caddy-data:/data \
     -v slasha-caddy-config:/config \
     -l slasha.managed=true \
     -l slasha.role=proxy \
     caddy:latest \
-    /bin/sh -c "printf '{\n  admin 0.0.0.0:2019\n}\nlocalhost {\n  tls internal\n  respond \"ok\"\n}\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"
+    /bin/sh -c "printf '{\n  admin localhost:2019\n}\nlocalhost {\n  tls internal\n  respond \"ok\"\n}\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"
 
 for i in $(seq 1 20); do
     docker exec slasha-proxy wget -qO- http://127.0.0.1:2019/config/ >/dev/null 2>&1 && break

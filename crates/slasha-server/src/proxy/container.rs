@@ -7,18 +7,22 @@ use bollard::{
         NetworkCreateRequest, NetworkDisconnectRequest, NetworkingConfig, PortBinding,
         RestartPolicy, RestartPolicyNameEnum, VolumeCreateRequest,
     },
-    query_parameters::{CreateContainerOptions, CreateImageOptions, StartContainerOptionsBuilder},
+    query_parameters::{
+        CreateContainerOptions, CreateImageOptions, RemoveContainerOptionsBuilder,
+        StartContainerOptionsBuilder,
+    },
 };
-use futures_util::StreamExt;
+use bytes::Bytes;
+use futures_util::{StreamExt, stream};
 use tokio::time::sleep;
 
 use super::{ProxyError, error::ProxyResult};
-use crate::docker::log_driver::default_log_config;
+use crate::docker::{exec::start_container_exec, log_driver::default_log_config};
 
 pub const PROXY_CONTAINER_NAME: &str = "slasha-proxy";
 pub const PROXY_NETWORK_NAME: &str = "slasha-proxy";
 const IMAGE: &str = "caddy:latest";
-const ADMIN_URL: &str = "http://127.0.0.1:2019/config/";
+const LEGACY_ADMIN_LISTEN: &str = "0.0.0.0:2019";
 
 /// Ensures the Caddy proxy container and its network are created and running.
 ///
@@ -30,13 +34,32 @@ const ADMIN_URL: &str = "http://127.0.0.1:2019/config/";
 ///
 /// A [`ProxyResult`] indicating success or failure.
 pub async fn ensure_caddy_ready(docker: &Docker) -> ProxyResult<()> {
-    let state = docker
+    let mut container = docker
         .inspect_container(PROXY_CONTAINER_NAME, None)
         .await
-        .ok()
-        .and_then(|c| c.state);
+        .ok();
 
-    if let Some(s) = state {
+    let is_legacy = container
+        .as_ref()
+        .and_then(|c| c.config.as_ref())
+        .and_then(|c| c.cmd.as_ref())
+        .is_some_and(|cmd| cmd.iter().any(|arg| arg.contains(LEGACY_ADMIN_LISTEN)));
+
+    if is_legacy {
+        tracing::info!(
+            container = %PROXY_CONTAINER_NAME,
+            "recreating proxy container with loopback admin api"
+        );
+        docker
+            .remove_container(
+                PROXY_CONTAINER_NAME,
+                Some(RemoveContainerOptionsBuilder::new().force(true).build()),
+            )
+            .await?;
+        container = None;
+    }
+
+    if let Some(s) = container.and_then(|c| c.state) {
         // container exists, just start it
         if s.running != Some(true) {
             docker
@@ -48,7 +71,7 @@ pub async fn ensure_caddy_ready(docker: &Docker) -> ProxyResult<()> {
         }
 
         // container running already
-        return wait_for_admin_api().await;
+        return wait_for_admin_api(docker).await;
     }
 
     match docker
@@ -111,13 +134,6 @@ pub async fn ensure_caddy_ready(docker: &Docker) -> ProxyResult<()> {
             host_port: Some("443".into()),
         }]),
     );
-    port_bindings.insert(
-        "2019/tcp".into(),
-        Some(vec![PortBinding {
-            host_ip: Some("127.0.0.1".into()),
-            host_port: Some("2019".into()),
-        }]),
-    );
 
     let mut labels = HashMap::new();
     labels.insert("slasha.managed".into(), "true".into());
@@ -131,7 +147,7 @@ pub async fn ensure_caddy_ready(docker: &Docker) -> ProxyResult<()> {
             cmd: Some(vec![
                 "/bin/sh".into(),
                 "-c".into(),
-                "printf '{\n  admin 0.0.0.0:2019\n}\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile --adapter caddyfile".into(),
+                "printf '{\n  admin localhost:2019\n}\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile --adapter caddyfile".into(),
             ]),
             host_config: Some(HostConfig {
                 port_bindings: Some(port_bindings),
@@ -169,15 +185,55 @@ pub async fn ensure_caddy_ready(docker: &Docker) -> ProxyResult<()> {
         )
         .await?;
 
-    wait_for_admin_api().await
+    wait_for_admin_api(docker).await
 }
 
-async fn wait_for_admin_api() -> ProxyResult<()> {
-    let client = reqwest::Client::new();
+pub async fn exec_in_proxy(
+    docker: &Docker,
+    cmd: &[&str],
+    stdin: Option<Vec<u8>>,
+) -> ProxyResult<()> {
+    let cmd = cmd.iter().map(|s| s.to_string()).collect();
+    let mut exec = start_container_exec(docker, PROXY_CONTAINER_NAME, cmd, vec![], stdin.is_some())
+        .await
+        .map_err(|e| ProxyError::Caddy(format!("proxy exec failed: {e}")))?;
 
+    let stderr = match stdin {
+        Some(body) => {
+            exec.pipe_stream_and_drain_stderr(stream::iter([Ok(Bytes::from(body))]))
+                .await
+        }
+        None => exec.drain_stderr().await,
+    }
+    .map_err(|e| ProxyError::Caddy(format!("proxy exec failed: {e}")))?;
+
+    let exit_code = exec
+        .inspect_exit_code()
+        .await
+        .map_err(|e| ProxyError::Caddy(format!("proxy exec failed: {e}")))?;
+
+    if exit_code != Some(0) {
+        return Err(ProxyError::Caddy(stderr));
+    }
+
+    Ok(())
+}
+
+async fn wait_for_admin_api(docker: &Docker) -> ProxyResult<()> {
     for _ in 0..20 {
-        if let Ok(res) = client.get(ADMIN_URL).send().await
-            && res.status().is_success()
+        if exec_in_proxy(
+            docker,
+            &[
+                "wget",
+                "-q",
+                "-O",
+                "/dev/null",
+                "http://127.0.0.1:2019/config/",
+            ],
+            None,
+        )
+        .await
+        .is_ok()
         {
             return Ok(());
         }
