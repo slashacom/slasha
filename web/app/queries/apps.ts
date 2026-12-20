@@ -379,10 +379,14 @@ export function useUpdateAppVisibility() {
 
 export function useVerifyAppAccess() {
   return useMutation({
-    mutationFn: (data: { appSlug: string; password?: string }) =>
-      httpPost<{ ticket: string; app_id: string }>(
+    mutationFn: (data: {
+      appSlug: string;
+      password?: string;
+      returnTo: string;
+    }) =>
+      httpPost<{ app_id: string; redirect_url: string }>(
         `/_slasha/app-access/${data.appSlug}/verify`,
-        { password: data.password },
+        { password: data.password, return_to: data.returnTo },
         { handleUnauthorized: false }
       ),
   });

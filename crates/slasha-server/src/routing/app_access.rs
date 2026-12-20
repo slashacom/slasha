@@ -139,7 +139,7 @@ async fn access_check_handler(
             .map_err(HttpError::internal)?
     else {
         tracing::warn!(host = %host, "forward_auth request for unrecognised host");
-        return Ok(StatusCode::OK.into_response());
+        return Ok(StatusCode::FORBIDDEN.into_response());
     };
 
     match app.visibility {
@@ -266,6 +266,7 @@ async fn access_callback_handler(
 #[derive(Deserialize)]
 struct VerifyAccessReq {
     password: Option<String>,
+    return_to: Option<String>,
 }
 
 async fn verify_app_access(
@@ -313,12 +314,39 @@ async fn verify_app_access(
         _ => {}
     }
 
+    let platform_domain = &state.config.platform_domain;
+    let scheme = if platform_domain.contains("localhost") {
+        "http"
+    } else {
+        "https"
+    };
+    let default_origin = format!("{}://{}.{}", scheme, app.slug, platform_domain);
+
+    let return_to = match payload.return_to.as_deref() {
+        Some(raw) => {
+            validate_return_to_for_app(&state.storage.db_pool, raw, &app, platform_domain).await
+        }
+        None => None,
+    }
+    .unwrap_or_else(|| format!("{}/", default_origin));
+
+    let origin = reqwest::Url::parse(&return_to)
+        .map(|url| url.origin().ascii_serialization())
+        .unwrap_or(default_origin);
+
     let ticket = state.runtime.create_access_ticket(&app.id).await;
 
     tracing::info!(app_slug = %app.slug, app_id = %app.id, "app access verified, ticket created");
 
+    let redirect_url = format!(
+        "{}/_slasha/app-access/callback?ticket={}&return_to={}",
+        origin,
+        urlencoding::encode(&ticket),
+        urlencoding::encode(&return_to)
+    );
+
     Ok(Json(serde_json::json!({
-        "ticket": ticket,
         "app_id": app.id,
+        "redirect_url": redirect_url,
     })))
 }
