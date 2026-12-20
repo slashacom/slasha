@@ -28,7 +28,7 @@ impl Clients {
     /// A new [`Clients`] instance.
     pub fn new(github: Option<GithubClient>) -> Self {
         Self {
-            caddy_client: CaddyClient::default(),
+            caddy_client: CaddyClient,
             github: Arc::new(RwLock::new(github)),
         }
     }

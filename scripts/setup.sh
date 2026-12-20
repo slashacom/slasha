@@ -83,7 +83,7 @@ fi
 header "checking ports"
 
 ports_in_use=""
-for port in 80 443 2019; do
+for port in 80 443; do
     listener="$($SUDO ss -ltnpH "sport = :$port" 2>/dev/null | head -n 1)"
     if [[ -z "$listener" ]]; then
         continue
@@ -94,13 +94,13 @@ done
 
 if [[ -n "$ports_in_use" ]]; then
     if command -v docker >/dev/null 2>&1 && $SUDO docker inspect slasha-proxy >/dev/null 2>&1; then
-        success "ports 80/443/2019 are held by the existing slasha proxy"
+        success "ports 80/443 are held by the existing slasha proxy"
     else
-        err "slasha needs ports 80, 443 and 2019 free for its reverse proxy:$ports_in_use
+        err "slasha needs ports 80 and 443 free for its reverse proxy:$ports_in_use
   stop the conflicting services (or use a server that is not already running a web server) and re-run."
     fi
 else
-    success "ports 80, 443 and 2019 are free"
+    success "ports 80 and 443 are free"
 fi
 
 # dependency checks

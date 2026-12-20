@@ -1,15 +1,15 @@
-use reqwest::Client;
+use bollard::Docker;
 use serde_json::{Value, json};
 use slasha_db::app::AppVisibility;
 
-use super::{ProxyError, error::ProxyResult};
+use super::{ProxyError, container::exec_in_proxy, error::ProxyResult};
 use crate::state::Env;
+
+pub const RELOAD_SCRIPT: &str = r#"f=$(mktemp) && cat > "$f" && caddy reload --config "$f" --address localhost:2019; s=$?; rm -f "$f"; exit $s"#;
 
 /// Client for interacting with the Caddy admin API.
 #[derive(Default, Clone)]
-pub struct CaddyClient {
-    client: Client,
-}
+pub struct CaddyClient;
 
 /// Represents a backend upstream destination for proxying.
 #[derive(Debug, Clone)]
@@ -215,7 +215,7 @@ impl CaddyClient {
         }
 
         json!({
-            "admin": { "listen": "0.0.0.0:2019" },
+            "admin": { "listen": "localhost:2019" },
             "apps": apps,
         })
     }
@@ -227,7 +227,7 @@ impl CaddyClient {
     /// * `routes` - List of route entries to configure ([`RouteEntry`]).
     /// * `self_signed_domains` - List of domains requiring self-signed TLS.
     /// * `env` - Current application environment ([`Env`]).
-    /// * `base_url` - The base URL of the Caddy admin API.
+    /// * `docker` - Docker client for the node running the proxy container.
     ///
     /// # Returns
     ///
@@ -238,10 +238,10 @@ impl CaddyClient {
         self_signed_domains: &[String],
         env: Env,
         slasha_upstream: &str,
-        base_url: &str,
+        docker: &Docker,
     ) -> ProxyResult<()> {
         let config = Self::build_routes_config(routes, self_signed_domains, env, slasha_upstream);
-        self.apply_config(&config, base_url).await
+        self.apply_config(&config, docker).await
     }
 
     fn security_headers(env: Env) -> Value {
@@ -268,15 +268,10 @@ impl CaddyClient {
         Value::Object(headers)
     }
 
-    async fn apply_config(&self, config: &Value, base_url: &str) -> ProxyResult<()> {
-        let url = format!("{}/load", base_url.trim_end_matches('/'));
-        let res = self.client.post(&url).json(config).send().await?;
+    async fn apply_config(&self, config: &Value, docker: &Docker) -> ProxyResult<()> {
+        let body = serde_json::to_vec(config)
+            .map_err(|e| ProxyError::Caddy(format!("failed to serialize caddy config: {e}")))?;
 
-        if !res.status().is_success() {
-            let body = res.text().await?;
-            return Err(ProxyError::Caddy(body));
-        }
-
-        Ok(())
+        exec_in_proxy(docker, &["sh", "-c", RELOAD_SCRIPT], Some(body)).await
     }
 }
