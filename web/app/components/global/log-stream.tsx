@@ -444,9 +444,7 @@ export function LogStream(props: LogStreamProps) {
       return;
     }
 
-    const token = getAuthToken();
     const queryParams = new URLSearchParams();
-    if (token) queryParams.set('token', token);
     if (resourceKind) queryParams.set('resource_kind', resourceKind);
 
     const es = new EventSource(`${url}/stream?${queryParams.toString()}`);
@@ -516,9 +514,6 @@ export function LogStream(props: LogStreamProps) {
       queryParams.set('prefix', selectedPrefixRef.current);
     }
     if (resourceKind) queryParams.set('resource_kind', resourceKind);
-
-    const token = getAuthToken();
-    if (token) queryParams.set('token', token);
 
     const downloadUrl = `${url}/logs?${queryParams.toString()}`;
 
