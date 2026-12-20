@@ -36,6 +36,7 @@ pub async fn build_docker(
     // root (`docker build -f apps/api/Dockerfile .`) so workspace packages
     // stay in context; only the Dockerfile location follows the root directory.
     let dockerfile_path = resolve_build_dir(tmp.path(), app, deployment)?.join("Dockerfile");
+    ensure_inside_checkout(tmp.path(), &dockerfile_path)?;
 
     build_image_cli(log, &image_tag, &dockerfile_path, tmp.path(), ssh_env, None).await
 }
@@ -121,7 +122,25 @@ fn resolve_build_dir(checkout: &Path, app: &App, deployment: &Deployment) -> Doc
         )));
     }
 
+    ensure_inside_checkout(checkout, &dir)?;
+
     Ok(dir)
+}
+
+fn ensure_inside_checkout(checkout: &Path, path: &Path) -> DockerResult<()> {
+    let relative = path.strip_prefix(checkout).unwrap_or(path).display();
+    let root = checkout.canonicalize()?;
+    let resolved = path.canonicalize().map_err(|err| {
+        DockerError::BuildFailed(format!("Could not resolve '{relative}': {err}"))
+    })?;
+
+    if !resolved.starts_with(&root) {
+        return Err(DockerError::BuildFailed(format!(
+            "'{relative}' resolves outside the repository; symlinks must point inside the repository"
+        )));
+    }
+
+    Ok(())
 }
 
 /// Prepares a temporary directory containing the archived repository files at the target commit SHA.
