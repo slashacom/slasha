@@ -16,7 +16,6 @@ import {
   TooltipTrigger,
 } from '~/components/interface/tooltip';
 import { cn } from '~/utils/classname';
-import { getAuthToken } from '~/utils/jwt';
 import type { NodeWithInfo } from '~/queries/nodes';
 
 export type ClientConsoleMessage =
@@ -84,10 +83,8 @@ export function NodeConsole({ node }: NodeConsoleProps) {
 
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const host = window.location.host;
-    const token = getAuthToken();
 
     const queryParams = new URLSearchParams();
-    if (token) queryParams.set('token', token);
     queryParams.set('cols', String(lastDimensions.current.cols));
     queryParams.set('rows', String(lastDimensions.current.rows));
 
