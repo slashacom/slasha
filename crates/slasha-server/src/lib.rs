@@ -80,7 +80,11 @@ async fn run_server(address: SocketAddr, state: AppState) -> anyhow::Result<()> 
 
     let app = routing::router(state.clone()).with_state(state);
     let listener = TcpListener::bind(address).await?;
-    axum::serve(listener, app).await?;
+    axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .await?;
 
     Ok(())
 }

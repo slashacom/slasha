@@ -66,13 +66,18 @@ impl AppDomainRepo {
         .await?
     }
 
-    pub async fn delete(pool: &DbPool, domain_id: &str) -> DbResult<()> {
+    pub async fn delete(pool: &DbPool, app_id: &str, domain_id: &str) -> DbResult<()> {
         let pool = pool.clone();
+        let app_id = app_id.to_string();
         let domain_id = domain_id.to_string();
         tokio::task::spawn_blocking(move || {
             let mut conn = pool.get()?;
-            diesel::delete(app_domains::table.filter(app_domains::id.eq(&domain_id)))
-                .execute(&mut conn)?;
+            diesel::delete(
+                app_domains::table
+                    .filter(app_domains::id.eq(&domain_id))
+                    .filter(app_domains::app_id.eq(&app_id)),
+            )
+            .execute(&mut conn)?;
             Ok(())
         })
         .await?

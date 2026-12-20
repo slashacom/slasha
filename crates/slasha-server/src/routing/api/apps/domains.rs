@@ -93,10 +93,10 @@ async fn add_domain(
 
 async fn delete_domain(
     State(state): State<AppState>,
-    AppSettingsAccess { .. }: AppSettingsAccess,
+    AppSettingsAccess { app, .. }: AppSettingsAccess,
     Path((_, domain_id)): Path<(String, String)>,
 ) -> HttpResult<impl IntoResponse> {
-    AppDomainRepo::delete(&state.storage.db_pool, &domain_id).await?;
+    AppDomainRepo::delete(&state.storage.db_pool, &app.id, &domain_id).await?;
 
     state.runtime.proxy_sync_trigger.notify_one();
 

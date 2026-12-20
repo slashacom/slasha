@@ -218,6 +218,7 @@ async fn list_processes(
     AppAccess { app, .. }: AppAccess,
     Path((_, deployment_id)): Path<(String, String)>,
 ) -> HttpResult<impl IntoResponse> {
+    DeploymentRepo::find(&state.storage.db_pool, &deployment_id, &app.id).await?;
     let processes = AppDocker::new(state, app)
         .await?
         .list_processes(&deployment_id)
