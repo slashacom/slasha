@@ -1,8 +1,11 @@
+use std::time::Duration;
+
 use axum::{Json, Router, extract::Query, routing::get};
 use serde::{Deserialize, Serialize};
 use tokio::process::Command;
 
-use crate::{AppState, HttpError, HttpResult};
+use super::validate_public_git_url;
+use crate::{AppState, HttpError, HttpResult, extractors::auth::AuthUser};
 
 #[derive(Deserialize)]
 pub struct GitRemoteQuery {
@@ -21,21 +24,31 @@ pub fn router() -> Router<AppState> {
 }
 
 async fn get_remote_branches(
+    _user: AuthUser,
     Query(query): Query<GitRemoteQuery>,
 ) -> HttpResult<Json<GitRemoteResponse>> {
-    let url = &query.url;
-    if url.is_empty() {
+    if query.url.is_empty() {
         return Err(HttpError::bad_request("URL is required"));
     }
+    let url = &validate_public_git_url(&query.url)?;
 
-    let output = Command::new("git")
+    let child = Command::new("git")
+        .args(["-c", "protocol.allow=never"])
+        .args(["-c", "protocol.http.allow=always"])
+        .args(["-c", "protocol.https.allow=always"])
         .arg("ls-remote")
         .arg("--symref")
+        .arg("--")
         .arg(url)
         .arg("HEAD")
         .arg("refs/heads/*")
-        .output()
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .kill_on_drop(true)
+        .output();
+
+    let output = tokio::time::timeout(Duration::from_secs(30), child)
         .await
+        .map_err(|_| HttpError::bad_request("Timed out fetching repository metadata"))?
         .map_err(|e| HttpError::internal(anyhow::anyhow!("Failed to run git ls-remote: {}", e)))?;
 
     if !output.status.success() {

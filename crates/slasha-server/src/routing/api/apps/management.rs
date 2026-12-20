@@ -46,6 +46,7 @@ use crate::{
     },
     operations,
     routing::api::{
+        connections::validate_public_git_url,
         deserialize::{trim_optional_string, trim_string},
         validation::not_empty,
     },
@@ -162,21 +163,6 @@ async fn init_local_repository(repo_path: &str) -> HttpResult<()> {
         return Err(anyhow::anyhow!("git init --bare failed: {}", stderr).into());
     }
     Ok(())
-}
-
-fn validate_public_git_url(value: &str) -> HttpResult<String> {
-    let url = reqwest::Url::parse(value)
-        .map_err(|_| HttpError::bad_request("Git URL must be a valid HTTP(S) URL"))?;
-    if !matches!(url.scheme(), "http" | "https")
-        || url.host_str().is_none()
-        || !url.username().is_empty()
-        || url.password().is_some()
-    {
-        return Err(HttpError::bad_request(
-            "Git URL must be a public HTTP(S) URL without credentials",
-        ));
-    }
-    Ok(url.to_string())
 }
 
 async fn prepare_github_connection(
