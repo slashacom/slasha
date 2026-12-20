@@ -17,6 +17,8 @@ async fn main() {
         colored::control::set_override(false);
     }
 
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+
     let cli = ClapApp::parse();
 
     if let Err(e) = commands::execute(cli).await {

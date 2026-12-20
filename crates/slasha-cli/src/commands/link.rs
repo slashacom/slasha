@@ -6,7 +6,7 @@ use crate::{
     config::{GlobalConfig, ProjectConfig},
     http::ApiClient,
     output::{cli_success, spinner},
-    token::get_auth_token,
+    token::{canonicalize_server_url, get_auth_token},
 };
 
 pub async fn handle_link(app_override: Option<&str>, server_override: Option<&str>) -> Result<()> {
@@ -45,7 +45,7 @@ pub async fn handle_link(app_override: Option<&str>, server_override: Option<&st
     let global_default = GlobalConfig::load().ok().and_then(|g| g.server_url);
     let server_differs_from_global = global_default
         .as_deref()
-        .map(|d| d.trim_end_matches('/') != server_url.trim_end_matches('/'))
+        .map(|d| canonicalize_server_url(d) != canonicalize_server_url(&server_url))
         .unwrap_or(true);
 
     config.app = Some(slug.clone());

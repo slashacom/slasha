@@ -1,8 +1,13 @@
-use std::time::Duration;
+use std::{sync::Once, time::Duration};
 
 use anyhow::{Context, Result, anyhow};
 
-use crate::token::{canonicalize_server_url, get_auth_token};
+use crate::{
+    output::cli_warning,
+    token::{canonicalize_server_url, get_auth_token, insecure_server_warning},
+};
+
+static INSECURE_WARNING: Once = Once::new();
 
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(60);
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
@@ -35,6 +40,10 @@ impl ApiClient {
             .connect_timeout(CONNECT_TIMEOUT)
             .build()
             .context("Failed to build streaming HTTP client")?;
+
+        if let Some(warning) = insecure_server_warning(base_url) {
+            INSECURE_WARNING.call_once(|| cli_warning(warning));
+        }
 
         let base_url = canonicalize_server_url(base_url);
 

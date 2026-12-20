@@ -7,6 +7,7 @@
 # environment overrides:
 #   SLASHA_VERSION      tag to install - default: latest.
 #   SLASHA_INSTALL_DIR  install directory - default: ~/.local/bin.
+#   SLASHA_SKIP_CHECKSUM set to 1 to skip SHA256SUMS verification (not recommended).
 
 set -euo pipefail
 
@@ -77,6 +78,45 @@ tmpdir=""
 cleanup() { [[ -n "$tmpdir" ]] && rm -rf "$tmpdir"; }
 trap cleanup EXIT
 
+sha256_of() {
+    local file="$1"
+    if command -v sha256sum &>/dev/null; then
+        sha256sum "$file" | awk '{print $1}'
+    elif command -v shasum &>/dev/null; then
+        shasum -a 256 "$file" | awk '{print $1}'
+    elif command -v openssl &>/dev/null; then
+        openssl dgst -sha256 -r "$file" | awk '{print $1}'
+    fi
+}
+
+verify_checksum() {
+    local base="$1" asset="$2" expected actual
+
+    info "verifying checksum..."
+    if command -v curl &>/dev/null; then
+        curl -fsSL "$base/SHA256SUMS" -o "$tmpdir/SHA256SUMS" || \
+            err "failed to download $base/SHA256SUMS; refusing to install an unverified binary (set SLASHA_SKIP_CHECKSUM=1 to override)."
+    else
+        wget -q "$base/SHA256SUMS" -O "$tmpdir/SHA256SUMS" || \
+            err "failed to download $base/SHA256SUMS; refusing to install an unverified binary (set SLASHA_SKIP_CHECKSUM=1 to override)."
+    fi
+
+    expected="$(awk -v asset="$asset" '
+        $2 == asset || $2 == "*" asset { count++; if (NF == 2) { hash = $1 } else { bad = 1 } }
+        END { if (count == 1 && !bad) print hash }
+    ' "$tmpdir/SHA256SUMS")"
+    expected="$(printf '%s' "$expected" | tr 'A-F' 'a-f')"
+    [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || err "no single valid checksum entry for $asset in SHA256SUMS."
+
+    actual="$(sha256_of "$tmpdir/$asset")"
+    actual="$(printf '%s' "$actual" | tr 'A-F' 'a-f')"
+    [[ "$actual" =~ ^[0-9a-f]{64}$ ]] || \
+        err "could not compute a SHA-256 checksum (need sha256sum, shasum or openssl); refusing to install an unverified binary (set SLASHA_SKIP_CHECKSUM=1 to override)."
+
+    [[ "$actual" == "$expected" ]] || \
+        err "checksum mismatch for $asset (expected $expected, got $actual)."
+}
+
 download_and_install() {
     local tag="$1" target="$2"
     local asset="slasha-$target.tar.gz"
@@ -91,21 +131,10 @@ download_and_install() {
         wget -q "$base/$asset" -O "$tmpdir/$asset" || err "download failed: $base/$asset"
     fi
 
-    info "verifying checksum..."
-    if curl -fsSL "$base/SHA256SUMS" -o "$tmpdir/SHA256SUMS" 2>/dev/null || \
-       wget -q "$base/SHA256SUMS" -O "$tmpdir/SHA256SUMS" 2>/dev/null; then
-        local expected actual
-        expected="$(grep " $asset\$" "$tmpdir/SHA256SUMS" | awk '{print $1}')"
-        [[ -n "$expected" ]] || err "no checksum entry for $asset in SHA256SUMS."
-        if command -v sha256sum &>/dev/null; then
-            actual="$(sha256sum "$tmpdir/$asset" | awk '{print $1}')"
-        elif command -v shasum &>/dev/null; then
-            actual="$(shasum -a 256 "$tmpdir/$asset" | awk '{print $1}')"
-        fi
-        [[ -z "${actual:-}" ]] || [[ "$actual" == "$expected" ]] || \
-            err "checksum mismatch (expected $expected, got $actual)."
+    if [[ "${SLASHA_SKIP_CHECKSUM:-}" == "1" ]]; then
+        warn "SLASHA_SKIP_CHECKSUM=1 is set — skipping checksum verification."
     else
-        warn "SHA256SUMS not available — skipping checksum verification."
+        verify_checksum "$base" "$asset"
     fi
 
     info "extracting..."

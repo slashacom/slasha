@@ -23,6 +23,10 @@ pub fn cli_error(msg: impl std::fmt::Display) {
     eprintln!("{} {}", "ERROR:".red(), msg);
 }
 
+pub fn cli_warning(msg: impl std::fmt::Display) {
+    eprintln!("{} {}", "WARNING:".yellow(), msg);
+}
+
 /// Prints a plain informational message line to stdout.
 ///
 /// # Arguments

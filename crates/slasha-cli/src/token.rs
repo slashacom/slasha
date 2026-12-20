@@ -14,11 +14,63 @@ const TOKEN_ENV: &str = "SLASHA_TOKEN";
 /// A normalized canonical URL string.
 pub fn canonicalize_server_url(server_url: &str) -> String {
     let trimmed = server_url.trim().trim_end_matches('/');
-    if trimmed.starts_with("http://") || trimmed.starts_with("https://") {
-        trimmed.to_string()
-    } else {
-        format!("http://{}", trimmed)
+    if let Some((scheme, rest)) = split_http_scheme(trimmed) {
+        return format!("{scheme}://{rest}");
     }
+
+    let trimmed = match trimmed.parse::<std::net::Ipv6Addr>() {
+        Ok(ip) => format!("[{ip}]"),
+        Err(_) => trimmed.to_string(),
+    };
+
+    let scheme = if is_loopback_server(&format!("http://{trimmed}")) {
+        "http"
+    } else {
+        "https"
+    };
+    format!("{scheme}://{trimmed}")
+}
+
+fn split_http_scheme(url: &str) -> Option<(&'static str, &str)> {
+    let (scheme, rest) = url.split_once("://")?;
+    if scheme.eq_ignore_ascii_case("https") {
+        return Some(("https", rest));
+    }
+    if scheme.eq_ignore_ascii_case("http") {
+        return Some(("http", rest));
+    }
+    None
+}
+
+pub fn is_loopback_server(server_url: &str) -> bool {
+    let Ok(url) = url::Url::parse(server_url) else {
+        return false;
+    };
+
+    match url.host() {
+        Some(url::Host::Domain(domain)) => {
+            let domain = domain.trim_end_matches('.').to_ascii_lowercase();
+            domain == "localhost" || domain.ends_with(".localhost")
+        }
+        Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
+        Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+        None => false,
+    }
+}
+
+pub fn insecure_server_warning(server_url: &str) -> Option<String> {
+    let canonical = canonicalize_server_url(server_url);
+    if !canonical.starts_with("http://") || is_loopback_server(&canonical) {
+        return None;
+    }
+
+    let origin = url::Url::parse(&canonical)
+        .map(|url| url.origin().ascii_serialization())
+        .unwrap_or_else(|_| "this server".to_string());
+
+    Some(format!(
+        "{origin} uses plain HTTP: your credentials and API token are sent unencrypted. Use https:// unless this network is trusted."
+    ))
 }
 
 /// Formats the OS keyring account key for a given server URL.
