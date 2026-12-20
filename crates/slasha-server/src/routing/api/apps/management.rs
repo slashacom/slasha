@@ -12,7 +12,7 @@ use garde::Validate;
 use serde::Deserialize;
 use slasha_db::{
     DbPool, DbResult,
-    app::{AppMemberPermissions, AppSource, AppVisibility, NewApp},
+    app::{AppMember, AppMemberPermissions, AppSource, AppVisibility, NewApp},
     deployment::{Deployment, DeploymentStatus},
     git_connection::NewGitConnection,
     github_connection::{ConnectionStatus, NewGithubConnection},
@@ -27,7 +27,7 @@ use slasha_db::{
         node::NodeRepo,
         user::UserRepo,
     },
-    user::UserRole,
+    user::{User, UserRole},
 };
 use tokio::process::Command;
 use uuid::Uuid;
@@ -803,6 +803,40 @@ struct UpdateMemberReq {
     permissions: AppMemberPermissions,
 }
 
+fn exceeds_own_permissions(
+    user: &User,
+    membership: Option<&AppMember>,
+    requested: &AppMemberPermissions,
+    current: Option<&AppMember>,
+) -> bool {
+    if user.role == UserRole::Admin {
+        return false;
+    }
+
+    let Some(m) = membership else {
+        return true;
+    };
+
+    if m.is_owner() {
+        return false;
+    }
+
+    let had = |f: fn(&AppMember) -> bool| current.is_some_and(f);
+
+    (requested.can_pull && !m.can_pull() && !had(|c| c.can_pull))
+        || (requested.can_push && !m.can_push() && !had(|c| c.can_push))
+        || (requested.can_deploy && !m.can_deploy() && !had(|c| c.can_deploy))
+        || (requested.can_manage_services
+            && !m.can_manage_services()
+            && !had(|c| c.can_manage_services))
+        || (requested.can_manage_settings
+            && !m.can_manage_settings()
+            && !had(|c| c.can_manage_settings))
+        || (requested.can_manage_members
+            && !m.can_manage_members()
+            && !had(|c| c.can_manage_members))
+}
+
 async fn list_members(
     State(storage): State<Storage>,
     AppAccess { app, .. }: AppAccess,
@@ -816,9 +850,19 @@ async fn list_members(
 
 async fn add_member(
     State(storage): State<Storage>,
-    AppMembersAccess { app, .. }: AppMembersAccess,
+    AppMembersAccess {
+        app,
+        user,
+        membership,
+    }: AppMembersAccess,
     ValidatedJson(payload): ValidatedJson<AddMemberReq>,
 ) -> HttpResult<impl IntoResponse> {
+    if exceeds_own_permissions(&user, membership.as_ref(), &payload.permissions, None) {
+        return Err(HttpError::forbidden(
+            "You cannot grant permissions you do not have",
+        ));
+    }
+
     let target_user = UserRepo::find_by_id(&storage.db_pool, &payload.user_id).await?;
 
     if target_user.role == UserRole::Admin {
@@ -874,6 +918,17 @@ async fn update_member(
     if target.as_ref().is_some_and(|m| m.is_owner) {
         return Err(HttpError::bad_request(
             "Cannot modify permissions for the app owner",
+        ));
+    }
+
+    if exceeds_own_permissions(
+        &user,
+        membership.as_ref(),
+        &payload.permissions,
+        target.as_ref(),
+    ) {
+        return Err(HttpError::forbidden(
+            "You cannot grant permissions you do not have",
         ));
     }
 

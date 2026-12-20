@@ -1,12 +1,12 @@
 use std::{
-    net::IpAddr,
+    net::{IpAddr, SocketAddr},
     sync::Arc,
     time::{Duration, Instant},
 };
 
 use axum::{
-    extract::{Request, State},
-    http::{HeaderMap, StatusCode, header},
+    extract::{ConnectInfo, Request, State},
+    http::{StatusCode, header},
     middleware::Next,
     response::{IntoResponse, Response},
 };
@@ -48,6 +48,12 @@ impl RateLimiter {
         let window = self.inner.limit.window;
         let max = self.inner.limit.max_requests;
 
+        if self.inner.buckets.len() >= 1024 {
+            self.inner
+                .buckets
+                .retain(|_, b| now.duration_since(b.window_start) <= window);
+        }
+
         let mut entry = self.inner.buckets.entry(ip).or_insert(Bucket {
             count: 0,
             window_start: now,
@@ -71,7 +77,7 @@ pub async fn rate_limit_middleware(
     request: Request,
     next: Next,
 ) -> Response {
-    let ip = client_ip(request.headers());
+    let ip = client_ip(&request);
 
     if let Some(ip) = ip
         && !limiter.check(ip)
@@ -87,11 +93,31 @@ pub async fn rate_limit_middleware(
     next.run(request).await
 }
 
-fn client_ip(headers: &HeaderMap) -> Option<IpAddr> {
-    headers
+fn is_trusted_proxy(ip: IpAddr) -> bool {
+    match ip.to_canonical() {
+        IpAddr::V4(v4) => v4.is_loopback() || v4.is_private(),
+        IpAddr::V6(v6) => v6.is_loopback() || v6.is_unique_local(),
+    }
+}
+
+fn client_ip(request: &Request) -> Option<IpAddr> {
+    let peer = request
+        .extensions()
+        .get::<ConnectInfo<SocketAddr>>()?
+        .0
+        .ip();
+
+    if !is_trusted_proxy(peer) {
+        return Some(peer);
+    }
+
+    let forwarded = request
+        .headers()
         .get("x-forwarded-for")
         .and_then(|h| h.to_str().ok())
-        .and_then(|s| s.split(',').next())
+        .and_then(|s| s.rsplit(',').next())
         .map(str::trim)
-        .and_then(|s| s.parse().ok())
+        .and_then(|s| s.parse().ok());
+
+    Some(forwarded.unwrap_or(peer))
 }

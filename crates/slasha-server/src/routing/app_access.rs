@@ -2,6 +2,7 @@ use axum::{
     Json, Router,
     extract::{Path, Query, State},
     http::{HeaderMap, StatusCode, header},
+    middleware,
     response::IntoResponse,
     routing::{get, post},
 };
@@ -18,13 +19,28 @@ use slasha_db::{
 };
 use time::Duration;
 
-use crate::{AppState, HttpError, HttpResult, auth, extractors::auth::OptionalAuthUser};
+use crate::{
+    AppState, HttpError, HttpResult, auth,
+    extractors::auth::OptionalAuthUser,
+    middleware::rate_limit::{RateLimit, RateLimiter, rate_limit_middleware},
+};
 
 pub fn router() -> Router<AppState> {
+    let verify_limiter = RateLimiter::new(RateLimit {
+        max_requests: 30,
+        window: std::time::Duration::from_secs(60),
+    });
+
     Router::new()
         .route("/check", get(access_check_handler))
         .route("/callback", get(access_callback_handler))
-        .route("/{slug}/verify", post(verify_app_access))
+        .route(
+            "/{slug}/verify",
+            post(verify_app_access).layer(middleware::from_fn_with_state(
+                verify_limiter,
+                rate_limit_middleware,
+            )),
+        )
 }
 
 #[derive(Serialize, Deserialize)]

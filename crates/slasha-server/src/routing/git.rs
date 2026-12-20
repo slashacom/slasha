@@ -7,6 +7,7 @@ use axum::{
     body::Body,
     extract::State,
     http::{Request, header},
+    middleware,
     response::{IntoResponse, Response},
     routing::{get, post},
 };
@@ -19,6 +20,7 @@ use crate::{
     AppState, HttpResult,
     docker::{AppDocker, app::deploy::context::resolve_head_commit},
     extractors::git::{GitAuth, GitError},
+    middleware::rate_limit::{RateLimit, RateLimiter, rate_limit_middleware},
 };
 
 struct AutoDeployContext {
@@ -98,10 +100,19 @@ async fn run_auto_deploy(context: AutoDeployContext) {
 }
 
 pub fn router() -> Router<AppState> {
+    let limiter = RateLimiter::new(RateLimit {
+        max_requests: 120,
+        window: std::time::Duration::from_secs(60),
+    });
+
     Router::new()
         .route("/{slug}/info/refs", get(info_refs))
         .route("/{slug}/git-upload-pack", post(upload_pack))
         .route("/{slug}/git-receive-pack", post(receive_pack))
+        .layer(middleware::from_fn_with_state(
+            limiter,
+            rate_limit_middleware,
+        ))
 }
 
 fn packet_line(payload: &str) -> Vec<u8> {
