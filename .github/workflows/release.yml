@@ -79,23 +79,23 @@ jobs:
           cache-to: type=gha,mode=max
 
   build:
-    name: ${{ matrix.target }}
+    name: ${{ matrix.name }}
     if: github.event_name == 'push'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - target: x86_64-unknown-linux-gnu
+          - name: x86_64-unknown-linux-gnu
+            targets: x86_64-unknown-linux-gnu
             runner: ubuntu-22.04
             os: linux
-          - target: aarch64-unknown-linux-gnu
+          - name: aarch64-unknown-linux-gnu
+            targets: aarch64-unknown-linux-gnu
             runner: ubuntu-22.04-arm
             os: linux
-          - target: x86_64-apple-darwin
-            runner: macos-latest
-            os: macos
-          - target: aarch64-apple-darwin
+          - name: apple-darwin
+            targets: x86_64-apple-darwin,aarch64-apple-darwin
             runner: macos-latest
             os: macos
     steps:
@@ -120,30 +120,30 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.targets }}
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          key: ${{ matrix.target }}
+          key: ${{ matrix.name }}
 
       - name: Set crate version
         env:
           SLASHA_VERSION: ${{ github.ref_name }}
         run: bun run scripts/release/replace-version.cjs
 
-      - name: Build binary
-        run: cargo build --release -p slasha-cli --target ${{ matrix.target }}
-
-      - name: Package
+      - name: Build and package
+        env:
+          TARGETS: ${{ matrix.targets }}
         run: |
-          asset="slasha-${{ matrix.target }}.tar.gz"
-          tar -czf "$asset" -C "target/${{ matrix.target }}/release" slasha
-          echo "ASSET=$asset" >> "$GITHUB_ENV"
+          for target in ${TARGETS//,/ }; do
+            cargo build --release -p slasha-cli --target "$target"
+            tar -czf "slasha-$target.tar.gz" -C "target/$target/release" slasha
+          done
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: ${{ matrix.target }}
-          path: ${{ env.ASSET }}
+          name: ${{ matrix.name }}
+          path: slasha-*.tar.gz
           retention-days: 1
 
   release:
