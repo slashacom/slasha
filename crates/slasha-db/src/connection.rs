@@ -38,8 +38,23 @@ pub fn create_pool_with_max_size(db_path: &str, max_size: u32) -> DbResult<DbPoo
         .map_err(DbError::Pool)
 }
 
-pub fn create_duckdb_pool_with_max_size(db_path: &str, max_size: u32) -> DbResult<DuckdbPool> {
-    let manager = duckdb::DuckdbConnectionManager::file(db_path)?;
+pub struct DuckdbLimits {
+    pub memory_mb: u64,
+    pub threads: i64,
+}
+
+pub fn create_duckdb_pool_with_max_size(
+    db_path: &str,
+    max_size: u32,
+    limits: DuckdbLimits,
+) -> DbResult<DuckdbPool> {
+    let temp_dir = std::path::Path::new(db_path).with_extension("tmp");
+    let config = duckdb::Config::default()
+        .max_memory(&format!("{}MB", limits.memory_mb))?
+        .threads(limits.threads)?
+        .with("temp_directory", temp_dir.to_string_lossy())?
+        .with("max_temp_directory_size", "2GB")?;
+    let manager = duckdb::DuckdbConnectionManager::file_with_flags(db_path, config)?;
 
     r2d2::Pool::builder()
         .max_size(max_size)

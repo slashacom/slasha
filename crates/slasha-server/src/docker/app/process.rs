@@ -13,10 +13,9 @@ use crate::{
     docker::{
         DockerError, DockerResult,
         labels::{LABEL_APP_ID, LABEL_DEPLOYMENT_ID, LABEL_INSTANCE_INDEX, LABEL_PROCESS_TYPE},
-        process_container_name,
-        utils::{self, stream_container_logs},
+        process_container_name, utils,
     },
-    logs::LogWriter,
+    logs::{FollowMode, LogWriter},
     state::Runtime,
 };
 
@@ -113,7 +112,7 @@ pub async fn start_process_container(
 
     log.stdout(format!("Container {} started", container_name));
 
-    stream_container_logs(docker_client.clone(), log, container_name);
+    log.follow(docker_client.clone(), container_name, FollowMode::Fresh);
 
     Ok(())
 }
@@ -204,7 +203,8 @@ pub async fn restart_deployment_processes(
                 _ => LogPrefix::System,
             };
 
-            stream_container_logs(docker_client, log.prefix(log_prefix), process.name);
+            log.prefix(log_prefix)
+                .follow(docker_client, process.name, FollowMode::Restarted);
 
             Ok::<(), DockerError>(())
         }

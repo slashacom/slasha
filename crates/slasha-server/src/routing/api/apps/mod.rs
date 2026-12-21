@@ -4,6 +4,7 @@ pub mod deployments;
 mod domains;
 mod env;
 mod files;
+mod logs;
 mod management;
 mod metrics;
 mod services;
@@ -71,6 +72,7 @@ pub fn router() -> Router<AppState> {
         .nest("/{slug}/files", files::router())
         .route("/{slug}/commits", get(list_commits))
         .nest("/{slug}/deployments", deployments::router())
+        .nest("/{slug}/logs", logs::router())
         .nest("/{slug}/crons", crons::router())
         .nest("/{slug}/domains", domains::router())
         .nest("/{slug}/backups", backups::router())

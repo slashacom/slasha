@@ -8,7 +8,8 @@ import {
 } from '~/queries/services';
 import { HStack, VStack } from '~/components/interface/stacks';
 import { StatusBadge } from '~/components/interface/status-badge';
-import { LogStream } from '~/components/global/log-stream';
+import { LogViewer } from '~/components/logs/log-viewer';
+import { appLogEndpoints } from '~/components/logs/use-app-log-sources';
 import { ServiceStatsBar } from '~/components/apps/service-stats-bar';
 import { ServiceStatusNotice } from '~/components/apps/service-status-notice';
 import { ServiceConnectionCard } from '~/components/apps/service-connection-card';
@@ -175,11 +176,10 @@ export default function ServiceDetailPage() {
 
       {currentTab === 'logs' && (
         <div className="flex min-h-0 flex-1 flex-col px-8 py-6">
-          <LogStream
-            url={`/api/apps/${slug}/services/${id}`}
-            title="Logs"
-            resourceKind="service"
-            className="min-h-0 flex-1"
+          <LogViewer
+            endpoints={appLogEndpoints(slug!)}
+            fixedParams={{ resource: id }}
+            sourceNames={{ [id!]: service.name }}
           />
         </div>
       )}

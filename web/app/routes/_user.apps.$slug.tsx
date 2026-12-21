@@ -78,6 +78,7 @@ export default function AppLayout() {
               actions={slot}
               items={[
                 { label: 'Deployments', to: `/apps/${slug}/deployments` },
+                { label: 'Logs', to: `/apps/${slug}/logs` },
                 { label: 'Scaling', to: `/apps/${slug}/scaling` },
                 { label: 'Services', to: `/apps/${slug}/services` },
                 { label: 'Crons', to: `/apps/${slug}/crons` },

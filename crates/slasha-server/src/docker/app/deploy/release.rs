@@ -8,9 +8,9 @@ use crate::{
         DockerError, DockerResult,
         app::deploy::create::{CreateContainerContext, create_process_container},
         naming::process_container_name,
-        utils::{self, stream_container_logs},
+        utils,
     },
-    logs::LogWriter,
+    logs::{FollowMode, LogWriter},
 };
 
 struct ContainerGuard {
@@ -126,15 +126,17 @@ async fn run_to_exit(
 
     utils::start_container(docker_client, container_name).await?;
 
-    let stream_handle = stream_container_logs(
+    let stream_handle = log.follow(
         docker_client.clone(),
-        log.clone(),
         container_name.to_string(),
+        FollowMode::Once,
     );
 
     let exit_code = utils::wait_for_exit(docker_client, container_name).await;
 
-    if let Ok(Err(e)) = stream_handle.await {
+    if let Some(handle) = stream_handle
+        && let Err(e) = handle.await
+    {
         tracing::warn!(container = %container_name, error = ?e, "Release log stream failed");
     }
 

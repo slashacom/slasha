@@ -3,7 +3,6 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { cn } from '~/utils/classname';
 import { getAuthMeOptions } from '~/queries/auth';
 import { getHealthOptions } from '~/queries/health';
-import { getAppsOptions, type AppRuntimeStatus } from '~/queries/apps';
 import { removeAuthToken } from '~/utils/jwt';
 import { SlashaWordmark } from '~/components/icons/slasha-wordmark';
 import { MagnifierOutline18 } from '~/components/icons/nucleo/MagnifierOutline18';
@@ -12,7 +11,6 @@ import { ServerOutline18 } from '~/components/icons/nucleo/ServerOutline18';
 import { BellOutline18 } from '~/components/icons/nucleo/BellOutline18';
 import { UsersOutline18 } from '~/components/icons/nucleo/UsersOutline18';
 import { GearOutline18 } from '~/components/icons/nucleo/GearOutline18';
-import { PlusOutline18 } from '~/components/icons/nucleo/PlusOutline18';
 import { ChevronExpandYOutline18 } from '~/components/icons/nucleo/ChevronExpandYOutline18';
 import { MsgOutline18 } from '~/components/icons/nucleo/MsgOutline18';
 import { ArrowDoorOutOutline18 } from '~/components/icons/nucleo/ArrowDoorOutOutline18';
@@ -28,21 +26,8 @@ import {
 
 export const SIDEBAR_WIDTH = 248;
 
-const MAX_SIDEBAR_APPS = 8;
-
 const navItemClasses =
   'flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-[14px] font-medium !no-underline transition-colors';
-
-const STATUS_DOT: Record<AppRuntimeStatus, string> = {
-  running: 'bg-success',
-  deploying: 'bg-info animate-pulse',
-  failed: 'bg-danger',
-  idle: 'border border-text-tertiary/70 bg-transparent',
-  migrating: 'bg-accent animate-pulse',
-  scaling: 'bg-info animate-pulse',
-  syncing: 'bg-warning animate-pulse',
-  purging: 'bg-danger animate-pulse',
-};
 
 type SidebarItemProps = {
   to: string;
@@ -79,103 +64,30 @@ function SidebarItem(props: SidebarItemProps) {
   );
 }
 
-function SidebarApps() {
-  const location = useLocation();
-  const { data } = useQuery(getAppsOptions());
-  const apps = (data?.apps ?? []).slice(0, MAX_SIDEBAR_APPS);
-
-  return (
-    <div className="mt-6">
-      <div className="flex h-7 items-center justify-between pr-1 pl-2.5">
-        <span className="text-[12px] font-medium text-text-tertiary">Apps</span>
-        <Link
-          to="/apps/new"
-          aria-label="New app"
-          title="New app"
-          className="flex size-6 items-center justify-center rounded-md text-text-tertiary !no-underline transition-colors hover:bg-hover hover:text-text"
-        >
-          <PlusOutline18 className="size-3.5" />
-        </Link>
-      </div>
-
-      {apps.length === 0 ? (
-        <p className="px-2.5 pt-1 text-[13px] text-text-tertiary">
-          No apps yet.
-        </p>
-      ) : (
-        <div className="mt-0.5 flex flex-col gap-px">
-          {apps.map((item) => {
-            const to = `/apps/${item.app.slug}`;
-            const isActive =
-              location.pathname === to ||
-              location.pathname.startsWith(`${to}/`);
-            const isIdle =
-              !item.runtime_status || item.runtime_status === 'idle';
-
-            return (
-              <NavLink
-                key={item.app.id}
-                to={to}
-                className={cn(
-                  'flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-[14px] !no-underline transition-colors',
-                  isActive && 'bg-hover text-text',
-                  !isActive &&
-                    isIdle &&
-                    'text-text-tertiary hover:bg-white/[0.03] hover:text-text-secondary',
-                  !isActive &&
-                    !isIdle &&
-                    'text-text-secondary hover:bg-white/[0.03] hover:text-text'
-                )}
-              >
-                <span className="flex size-4 shrink-0 items-center justify-center">
-                  <span
-                    className={cn(
-                      'size-[7px] rounded-full',
-                      STATUS_DOT[item.runtime_status] ?? STATUS_DOT.idle
-                    )}
-                  />
-                </span>
-                <span className="truncate">{item.app.name}</span>
-              </NavLink>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function SidebarSummary() {
-  const { data: apps } = useQuery(getAppsOptions());
+function SidebarFooter() {
   const { data: health } = useQuery(getHealthOptions());
-  const total = apps?.apps?.length ?? 0;
-  const live = (apps?.apps ?? []).filter(
-    (item) => item.runtime_status === 'running'
-  ).length;
 
   return (
-    <Link
-      to="/apps"
-      className="flex h-10 items-center justify-between rounded-xl bg-surface-raised px-3 text-[13px] text-text-secondary no-underline transition-colors hover:bg-hover"
-    >
-      <span className="flex items-center gap-2">
-        <span
-          className={cn(
-            'size-1.5 rounded-full',
-            live > 0 ? 'bg-success' : 'bg-text-tertiary/50'
-          )}
-        />
-        <span className="tabular-nums">
-          {live}
-          <span className="text-text-tertiary">/{total}</span> live
-        </span>
-      </span>
+    <div className="flex items-center justify-between pr-2.5">
+      <a
+        href="https://github.com/slashacom/slasha/issues/new/choose"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(
+          navItemClasses,
+          'w-auto text-text-secondary hover:bg-white/[0.03] hover:text-text'
+        )}
+      >
+        <MsgOutline18 className="size-4 shrink-0 text-text-tertiary" />
+        Feedback
+        <ArrowUpRightOutline18 className="size-3 text-text-tertiary" />
+      </a>
       {health?.version ? (
         <span className="font-mono text-[11px] text-text-tertiary">
           v{health.version}
         </span>
       ) : null}
-    </Link>
+    </div>
   );
 }
 
@@ -213,18 +125,6 @@ function SidebarUser() {
             <GearOutline18 />
             Account settings
           </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <a
-            href="https://github.com/slashacom/slasha/issues/new/choose"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="!text-text-secondary !no-underline"
-          >
-            <MsgOutline18 />
-            Send feedback
-            <ArrowUpRightOutline18 className="ml-auto !size-3" />
-          </a>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={handleLogout}>
@@ -287,12 +187,10 @@ export function Sidebar(props: SidebarProps) {
           <SidebarItem to="/users" icon={UsersOutline18} label="Users" />
         ) : null}
         <SidebarItem to="/settings" icon={GearOutline18} label="Settings" />
-
-        <SidebarApps />
       </nav>
 
-      <div className="flex flex-col gap-1.5 px-2 pb-2">
-        <SidebarSummary />
+      <div className="flex flex-col gap-1 px-2 pb-2">
+        <SidebarFooter />
         <SidebarUser />
       </div>
     </aside>

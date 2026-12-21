@@ -6,7 +6,7 @@ use eventsource_stream::Eventsource;
 use futures_util::StreamExt;
 use slasha_db::{
     deployment::{Deployment, DeploymentStatus},
-    models::logs::{LogRecord, LogStream},
+    models::logs::{LogLevel, LogRecord, LogStream},
 };
 
 use crate::{
@@ -58,6 +58,7 @@ pub async fn display_logs(
         search: args.search.as_deref(),
         prefix: args.prefix.as_deref(),
         stream: args.stream,
+        level: args.level,
     };
 
     let live = client
@@ -138,6 +139,13 @@ fn history_query(args: &LogArgs) -> String {
     if let Some(st) = args.stream {
         query_params.push(format!("stream={}", encode(&st.to_string())));
     }
+    if let Some(level) = args.level {
+        query_params.push(format!("level={level}"));
+    }
+    if let Some(since) = args.since {
+        let since = chrono::Utc::now().naive_utc() - since;
+        query_params.push(format!("since={}", since.format("%Y-%m-%dT%H:%M:%S")));
+    }
 
     query_params.join("&")
 }
@@ -163,6 +171,14 @@ fn format_log_record(rec: &LogRecord) -> String {
         LogStream::Stderr => "[stderr]".red().to_string(),
     };
 
+    let stream = match rec.level {
+        Some(level @ LogLevel::Warn) => format!("{stream} {}", format!("[{level}]").yellow()),
+        Some(level @ (LogLevel::Error | LogLevel::Fatal)) => {
+            format!("{stream} {}", format!("[{level}]").red().bold())
+        }
+        _ => stream,
+    };
+
     if let Some(ref p) = rec.prefix {
         let prefix = format!("[{}]", p).cyan();
         format!("{} {} {} {}", timestamp, prefix, stream, rec.message)
@@ -182,12 +198,19 @@ struct LogFilterOptions<'a> {
     search: Option<&'a str>,
     prefix: Option<&'a str>,
     stream: Option<LogStream>,
+    level: Option<LogLevel>,
 }
 
 impl LogFilterOptions<'_> {
     /// Evaluates if a log record matches all active filter rules.
     fn matches(&self, log: &LogRecord) -> bool {
         if self.stream.is_some_and(|stream| log.stream != stream) {
+            return false;
+        }
+
+        if let Some(level) = self.level
+            && !log.level.is_some_and(|log_level| log_level >= level)
+        {
             return false;
         }
 

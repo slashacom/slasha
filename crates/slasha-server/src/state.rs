@@ -70,7 +70,8 @@ impl Storage {
             .ok_or_else(|| anyhow::anyhow!("Invalid DuckDB path"))?;
 
         let db_pool = slasha_db::create_pool_with_max_size(db_str, 10)?;
-        let duckdb_pool = slasha_db::create_duckdb_pool_with_max_size(duckdb_str, 10)?;
+        let duckdb_pool =
+            slasha_db::create_duckdb_pool_with_max_size(duckdb_str, 10, duckdb_limits())?;
 
         Ok(Self {
             db_pool,
@@ -91,6 +92,23 @@ impl Storage {
     /// A [`PathBuf`] pointing to the service backup storage path.
     pub fn get_service_backup_dir(&self, service_id: &str) -> PathBuf {
         self.services_backup_dir.join(service_id)
+    }
+}
+
+fn duckdb_limits() -> slasha_db::DuckdbLimits {
+    let memory_mb = std::env::var("SLASHA_DUCKDB_MEMORY_MB")
+        .ok()
+        .and_then(|value| value.trim().parse::<u64>().ok())
+        .unwrap_or_else(|| {
+            let mut system = sysinfo::System::new();
+            system.refresh_memory();
+            let quarter_mb = system.total_memory() / 4 / 1024 / 1024;
+            quarter_mb.clamp(128, 512)
+        });
+
+    slasha_db::DuckdbLimits {
+        memory_mb,
+        threads: 2,
     }
 }
 

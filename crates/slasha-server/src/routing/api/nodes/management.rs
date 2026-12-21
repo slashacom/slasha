@@ -13,7 +13,10 @@ use slasha_db::{
         logs::ResourceKind,
         node::{NewNode, Node, NodeChangeset, NodeStatus},
     },
-    repos::{logs::LogsRepo, node::NodeRepo},
+    repos::{
+        logs::{LogScope, LogsRepo},
+        node::NodeRepo,
+    },
 };
 use uuid::Uuid;
 
@@ -23,7 +26,10 @@ use crate::{
     logs::LogBus,
     middleware::admin::admin_middleware,
     routing::api::{
-        logs::{LogQuery, fetch_resource_logs, stream_resource_logs},
+        logs::{
+            LogContextQuery, LogQuery, fetch_resource_logs, log_context, log_volume,
+            stream_filtered_logs, stream_resource_logs,
+        },
         validation::not_empty,
     },
     state::AppState,
@@ -35,6 +41,9 @@ pub fn router(state: AppState) -> Router<AppState> {
         .route("/{id}", put(update_node))
         .route("/{id}", delete(delete_node))
         .route("/{id}/logs", get(get_node_logs))
+        .route("/{id}/logs/volume", get(get_node_log_volume))
+        .route("/{id}/logs/context", get(get_node_log_context))
+        .route("/{id}/logs/stream", get(stream_filtered_node_logs))
         .route("/{id}/stream", get(stream_node_logs))
         .route_layer(from_fn_with_state(state, admin_middleware));
 
@@ -348,6 +357,37 @@ async fn get_node_logs(
 ) -> HttpResult<impl IntoResponse> {
     NodeRepo::get(&db_pool, &id).await?;
     fetch_resource_logs(&duckdb_pool, &id, query).await
+}
+
+async fn get_node_log_volume(
+    State(db_pool): State<DbPool>,
+    State(duckdb_pool): State<DuckdbPool>,
+    Path(id): Path<String>,
+    Query(query): Query<LogQuery>,
+) -> HttpResult<impl IntoResponse> {
+    NodeRepo::get(&db_pool, &id).await?;
+    log_volume(&duckdb_pool, query.filter(LogScope::Resource(id))?).await
+}
+
+async fn get_node_log_context(
+    State(db_pool): State<DbPool>,
+    State(duckdb_pool): State<DuckdbPool>,
+    Path(id): Path<String>,
+    Query(query): Query<LogContextQuery>,
+) -> HttpResult<impl IntoResponse> {
+    NodeRepo::get(&db_pool, &id).await?;
+    log_context(&duckdb_pool, LogScope::Resource(id), query).await
+}
+
+async fn stream_filtered_node_logs(
+    State(db_pool): State<DbPool>,
+    State(log_bus): State<LogBus>,
+    Path(id): Path<String>,
+    Query(query): Query<LogQuery>,
+) -> HttpResult<impl IntoResponse> {
+    NodeRepo::get(&db_pool, &id).await?;
+    let filter = query.filter(LogScope::Resource(id.clone()))?;
+    Ok(stream_filtered_logs(log_bus.subscribe(&id), filter))
 }
 
 async fn stream_node_logs(

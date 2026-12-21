@@ -177,6 +177,10 @@ pub async fn serve() -> anyhow::Result<()> {
         .parent()
         .ok_or_else(|| anyhow::anyhow!("Invalid DB path"))?;
     let setup_token = init_setup_token(&storage.db_pool, data_dir).await?;
+    logs::retention::spawn_log_retention(
+        storage.duckdb_pool.clone(),
+        logs::retention::LogSettings::from_env(data_dir),
+    );
 
     let github_config = GithubAppConfigRepo::get(&storage.db_pool).await?;
     let github_client = github_config
