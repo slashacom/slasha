@@ -11,7 +11,8 @@ import { EmptyPage } from '~/components/global/empty-page';
 import { HStack } from '~/components/interface/stacks';
 import { Table } from '~/components/interface/table';
 import { CronRunStatusBadge } from '~/components/apps/cron-run-status-badge';
-import { LogStream } from '~/components/global/log-stream';
+import { LogViewer } from '~/components/logs/log-viewer';
+import { appLogEndpoints } from '~/components/logs/use-app-log-sources';
 import type { CronRun } from '~/models/cron';
 import {
   formatDateTime,
@@ -167,10 +168,16 @@ export function CronRunHistory(props: CronRunHistoryProps) {
           ) : null}
 
           {selectedRun ? (
-            <LogStream
-              url={`/api/apps/${appSlug}/crons/${cronId}/runs/${selectedRun.id}`}
-              resourceKind="cron"
-              className="h-[55vh]"
+            <LogViewer
+              endpoints={appLogEndpoints(appSlug)}
+              fixedParams={{ resource: selectedRun.id }}
+              since={selectedRun.created_at}
+              live={selectedRun.status === 'running'}
+              showVolume={false}
+              order="oldest"
+              defaultPageSize={500}
+              emptyMessage="This run did not write any output."
+              className="h-[55vh] flex-none"
             />
           ) : null}
         </DialogContent>

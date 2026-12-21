@@ -4,7 +4,10 @@ use clap::{
     Parser, Subcommand,
     builder::{PossibleValuesParser, TypedValueParser},
 };
-use slasha_db::{models::logs::LogStream, service::ServiceKind};
+use slasha_db::{
+    models::logs::{LogLevel, LogStream},
+    service::ServiceKind,
+};
 use strum::VariantNames;
 
 #[derive(Parser)]
@@ -560,4 +563,47 @@ pub struct LogArgs {
         help = "Filter by output stream"
     )]
     pub stream: Option<LogStream>,
+
+    #[arg(
+        long,
+        value_parser = parse_log_level,
+        help = "Only show lines at this level or above (debug, info, warn, error, fatal)"
+    )]
+    pub level: Option<LogLevel>,
+
+    #[arg(
+        long,
+        value_parser = parse_since,
+        help = "Only show lines from this long ago, e.g. 30m, 2h or 7d"
+    )]
+    pub since: Option<chrono::Duration>,
+}
+
+fn parse_log_level(value: &str) -> Result<LogLevel, String> {
+    let value = value.to_ascii_lowercase();
+    let value = if value == "warning" {
+        "warn"
+    } else {
+        value.as_str()
+    };
+    LogLevel::from_str(value).map_err(|_| "use debug, info, warn, error or fatal".to_string())
+}
+
+fn parse_since(value: &str) -> Result<chrono::Duration, String> {
+    let value = value.trim();
+    let split = value
+        .find(|c: char| !c.is_ascii_digit())
+        .unwrap_or(value.len());
+    let (amount, unit) = value.split_at(split);
+    let amount: i64 = amount
+        .parse()
+        .map_err(|_| "use a number and a unit, e.g. 30m, 2h or 7d".to_string())?;
+
+    match unit {
+        "s" => Ok(chrono::Duration::seconds(amount)),
+        "m" | "" => Ok(chrono::Duration::minutes(amount)),
+        "h" => Ok(chrono::Duration::hours(amount)),
+        "d" => Ok(chrono::Duration::days(amount)),
+        _ => Err("use s, m, h or d as the unit, e.g. 30m".to_string()),
+    }
 }

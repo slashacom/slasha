@@ -26,9 +26,9 @@ use crate::{
         labels::cron_container_labels,
         log_driver::default_log_config,
         naming::{app_network_name, app_volume_name, cron_container_name},
-        utils::{self, stream_container_logs},
+        utils,
     },
-    logs::{LogBus, LogWriter},
+    logs::{FollowMode, LogBus, LogWriter},
     node_registry::NodeRegistry,
     proxy::container::PROXY_NETWORK_NAME,
 };
@@ -314,7 +314,8 @@ async fn run_cron_container(ctx: RunCronContainerContext<'_>) -> DockerResult<Cr
     utils::start_container(ctx.docker, &container_name).await?;
 
     let stream_handle =
-        stream_container_logs(ctx.docker.clone(), ctx.log.clone(), container_name.clone());
+        ctx.log
+            .follow(ctx.docker.clone(), container_name.clone(), FollowMode::Once);
 
     let wait = utils::wait_for_exit(ctx.docker, &container_name);
 
@@ -345,7 +346,9 @@ async fn run_cron_container(ctx: RunCronContainerContext<'_>) -> DockerResult<Cr
         tracing::warn!(container = %container_name, error = ?err, "Failed to remove cron container");
     }
 
-    let _ = stream_handle.await;
+    if let Some(handle) = stream_handle {
+        let _ = handle.await;
+    }
 
     Ok(outcome)
 }

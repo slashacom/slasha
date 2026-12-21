@@ -13,9 +13,9 @@ use slasha_db::{
 use super::{
     app::{process::list_deployment_processes, scale::scale_deployment_process},
     naming::service_container_name,
-    utils::{self, stream_container_logs},
+    utils,
 };
-use crate::state::AppState;
+use crate::{logs::FollowMode, state::AppState};
 
 /// Reconciles container states across all registered nodes at server startup.
 ///
@@ -123,7 +123,7 @@ async fn sync_service(
                         .app_id(&app.id)
                         .prefix(LogPrefix::Service);
 
-                    stream_container_logs(docker_client.clone(), log_writer, name);
+                    log_writer.follow(docker_client.clone(), name, FollowMode::Resume);
                 }
             }
             Err(_) => {
@@ -216,11 +216,11 @@ async fn sync_deployment(
                     let log_prefix = match container.process_type {
                         ProcessType::Web => LogPrefix::Web(container.instance_index),
                         ProcessType::Worker => LogPrefix::Worker(container.instance_index),
-                        ProcessType::Release => LogPrefix::System,
+                        ProcessType::Release => continue,
                     };
 
                     let container_log = log_writer.clone().prefix(log_prefix);
-                    stream_container_logs(docker_client.clone(), container_log, container.name);
+                    container_log.follow(docker_client.clone(), container.name, FollowMode::Resume);
                 }
             }
         }

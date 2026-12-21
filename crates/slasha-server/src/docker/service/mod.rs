@@ -35,8 +35,9 @@ use crate::{
         DockerError, DockerResult,
         naming::{service_container_name, service_volume_name},
         service::provision::instance::wait_for_service_health,
-        utils::{self, stream_container_logs},
+        utils,
     },
+    logs::FollowMode,
     operations, s3,
     state::AppState,
 };
@@ -248,10 +249,10 @@ impl ServiceDocker {
             .writer(ResourceKind::Service, &service.id)
             .app_id(&self.app.id);
 
-        stream_container_logs(
+        log_writer.clone().prefix(LogPrefix::Service).follow(
             self.docker_client.clone(),
-            log_writer.clone().prefix(LogPrefix::Service),
             container_name.clone(),
+            FollowMode::Restarted,
         );
 
         if let Err(e) = wait_for_service_health(

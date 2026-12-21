@@ -25,8 +25,9 @@ use crate::{
             ServiceDocker, env::resolve_service_env, provision::instance::wait_for_service_health,
             spec::ServiceKindDockerExt,
         },
-        utils::{restart_container, stop_container, stream_container_logs},
+        utils::{restart_container, stop_container},
     },
+    logs::FollowMode,
     s3,
     state::AppState,
 };
@@ -176,10 +177,10 @@ pub async fn execute_service_restore(
             .writer(ResourceKind::Service, &service.id)
             .app_id(&service_docker.app.id);
 
-        stream_container_logs(
+        log_writer.clone().prefix(LogPrefix::Service).follow(
             service_docker.docker_client.clone(),
-            log_writer.clone().prefix(LogPrefix::Service),
             container_name.clone(),
+            FollowMode::Restarted,
         );
 
         wait_for_service_health(

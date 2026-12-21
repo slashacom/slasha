@@ -6,7 +6,7 @@ pub mod models;
 pub mod repos;
 
 pub use connection::{
-    DbPool, DuckdbPool, create_duckdb_pool_with_max_size, create_pool_with_max_size,
+    DbPool, DuckdbLimits, DuckdbPool, create_duckdb_pool_with_max_size, create_pool_with_max_size,
 };
 pub use error::{DbError, DbResult};
 pub use models::{

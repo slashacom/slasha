@@ -13,10 +13,10 @@ use crate::{
         DockerError, DockerResult,
         naming::{service_container_name, service_volume_name},
         service::{resolve_service_env, spec::ServiceKindDockerExt},
-        utils::{self, stream_container_logs},
+        utils,
         workflow::runner::WorkflowContext,
     },
-    logs::LogWriter,
+    logs::{FollowMode, LogWriter},
     state::AppState,
 };
 
@@ -134,10 +134,10 @@ impl<'a> ServiceProvisionRunner<'a> {
 
         utils::start_container(self.docker_client, &container_name).await?;
 
-        stream_container_logs(
+        self.log.clone().prefix(LogPrefix::Service).follow(
             self.docker_client.clone(),
-            self.log.clone().prefix(LogPrefix::Service),
             container_name.clone(),
+            FollowMode::Fresh,
         );
 
         instance::wait_for_service_health(

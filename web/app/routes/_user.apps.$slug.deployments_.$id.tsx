@@ -1,15 +1,17 @@
 import { CheckOutline18 } from '~/components/icons/nucleo/CheckOutline18';
 import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
+import { ArrowUpRightOutline18 } from '~/components/icons/nucleo/ArrowUpRightOutline18';
 import { TerminalOutline18 } from '~/components/icons/nucleo/TerminalOutline18';
-import { useState } from 'react';
-import { useParams } from 'react-router';
+import { useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { getDeploymentOptions } from '~/queries/deployments';
 import { getAppOptions } from '~/queries/apps';
 import { HStack, VStack } from '~/components/interface/stacks';
 import { StatusBadge } from '~/components/interface/status-badge';
-import { LogStream } from '~/components/global/log-stream';
+import { LogViewer } from '~/components/logs/log-viewer';
+import { appLogEndpoints } from '~/components/logs/use-app-log-sources';
 import { formatRelativeTime, parseUTC } from '~/utils/date';
 import { queryClient } from '~/utils/query-client';
 
@@ -91,6 +93,8 @@ function MetaItem(props: MetaItemProps) {
 
 export default function DeploymentDetailPage() {
   const { slug, id } = useParams();
+  const endpoints = useMemo(() => appLogEndpoints(slug!), [slug]);
+  const fixedParams = useMemo(() => ({ resource: id, source: 'build' }), [id]);
 
   const { data: deploymentData } = useQuery({
     ...getDeploymentOptions(slug!, id!),
@@ -136,15 +140,31 @@ export default function DeploymentDetailPage() {
           </div>
         </div>
 
-        <VStack space={3} className="flex min-h-0 flex-1 flex-col mt-4">
-          <LogStream
-            url={`/api/apps/${slug}/deployments/${id}`}
-            title="Logs"
-            resourceKind="deployment"
+        <VStack space={3} className="flex min-h-0 flex-1 flex-col">
+          <HStack className="items-center justify-between">
+            <HStack space={2} className="items-center">
+              <TerminalOutline18 className="size-4 text-text-tertiary" />
+              <h3 className="text-sm font-semibold text-text">Build log</h3>
+            </HStack>
+            <Link
+              to={`/apps/${slug}/logs?deployment=${deployment.id}`}
+              className="flex h-7 items-center gap-1.5 rounded-md border border-border px-2.5 text-[12px] text-text-secondary transition-colors hover:bg-white/[0.04] hover:text-text"
+            >
+              View runtime logs
+              <ArrowUpRightOutline18 className="size-3" />
+            </Link>
+          </HStack>
+          <LogViewer
+            endpoints={endpoints}
+            fixedParams={fixedParams}
+            order="oldest"
+            defaultPageSize={500}
+            showVolume={false}
+            since={deployment.created_at}
             live={
               deployment.status !== 'Failed' && deployment.status !== 'Stopped'
             }
-            className="min-h-0 flex-1"
+            emptyMessage="Nothing was logged for this build yet."
           />
         </VStack>
       </div>

@@ -93,6 +93,8 @@ pub async fn handle_trigger(
                 search: None,
                 prefix: None,
                 stream: None,
+                level: None,
+                since: None,
             },
             LogSource::Deployment,
         )
