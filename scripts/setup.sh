@@ -363,23 +363,34 @@ existing_env() {
     { $SUDO grep -E "^$1=" "$CONF_DIR/.env" || true; } | head -n 1 | cut -d= -f2-
 }
 
+generate_secret() {
+    (set +o pipefail; LC_ALL=C tr -dc 'a-f0-9' </dev/urandom | head -c 64)
+}
+
 jwt_secret="$(existing_env SLASHA_JWT_SECRET)"
+[[ -n "$jwt_secret" ]] || jwt_secret="$(existing_env JWT_SECRET)"
 slasha_key="$(existing_env SLASHA_KEY)"
 
-if [[ -n "$jwt_secret" && -n "$slasha_key" ]]; then
-    success "keeping existing jwt secret and encryption key from $CONF_DIR/.env"
+if [[ -n "$jwt_secret" ]]; then
+    success "keeping existing jwt secret from $CONF_DIR/.env"
 elif [[ -n "$UNATTENDED" ]]; then
-    jwt_secret="$(set +o pipefail; LC_ALL=C tr -dc 'a-f0-9' </dev/urandom | head -c 64)"
-    slasha_key="$(set +o pipefail; LC_ALL=C tr -dc 'a-f0-9' </dev/urandom | head -c 64)"
-    success "generated jwt secret and encryption key"
+    jwt_secret="$(generate_secret)"
+    success "generated jwt secret"
 else
-    auto_secret="$(set +o pipefail; LC_ALL=C tr -dc 'a-f0-9' </dev/urandom | head -c 64)"
+    auto_secret="$(generate_secret)"
     echo -e "\n  ${COLOR_DIM}auto-generated jwt secret (SLASHA_JWT_SECRET):${COLOR_OFF}"
     echo -e "  ${COLOR_DIM}$auto_secret${COLOR_OFF}\n"
     ask "press enter to use it, or enter your own jwt secret: " custom_secret
     jwt_secret="${custom_secret:-$auto_secret}"
+fi
 
-    auto_key="$(set +o pipefail; LC_ALL=C tr -dc 'a-f0-9' </dev/urandom | head -c 64)"
+if [[ -n "$slasha_key" ]]; then
+    success "keeping existing encryption key from $CONF_DIR/.env"
+elif [[ -n "$UNATTENDED" ]]; then
+    slasha_key="$(generate_secret)"
+    success "generated encryption key"
+else
+    auto_key="$(generate_secret)"
     echo -e "\n  ${COLOR_DIM}auto-generated encryption key (SLASHA_KEY):${COLOR_OFF}"
     echo -e "  ${COLOR_DIM}$auto_key${COLOR_OFF}\n"
     ask "press enter to use it, or enter your own encryption key: " custom_key
