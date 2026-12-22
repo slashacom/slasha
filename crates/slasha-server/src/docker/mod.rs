@@ -4,6 +4,7 @@ pub mod env_resolver;
 pub mod error;
 pub mod exec;
 pub mod labels;
+pub mod legacy;
 pub mod log_driver;
 pub mod naming;
 pub mod rollback;

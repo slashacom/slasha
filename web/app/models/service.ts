@@ -11,6 +11,7 @@ export type Service = {
   created_at: string;
   updated_at: string;
   image_digest: string | null;
+  volume_name: string | null;
 };
 
 export type ServiceEnvVar = {

@@ -309,6 +309,7 @@ diesel::table! {
         created_at -> Timestamp,
         updated_at -> Timestamp,
         image_digest -> Nullable<Text>,
+        volume_name -> Nullable<Text>,
     }
 }
 

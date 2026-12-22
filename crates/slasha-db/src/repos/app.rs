@@ -30,6 +30,18 @@ pub enum NewAppConnection {
 }
 
 impl AppRepo {
+    pub async fn list_for_node(pool: &DbPool, node_id: &str) -> DbResult<Vec<App>> {
+        let pool = pool.clone();
+        let node_id = node_id.to_string();
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            Ok(apps::table
+                .filter(apps::node_id.eq(&node_id))
+                .load::<App>(&mut conn)?)
+        })
+        .await?
+    }
+
     pub async fn list_for_user(pool: &DbPool, user_id: &str) -> DbResult<Vec<App>> {
         let pool = pool.clone();
         let user_id = user_id.to_string();

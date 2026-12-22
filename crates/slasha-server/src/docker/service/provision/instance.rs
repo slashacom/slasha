@@ -16,6 +16,7 @@ use slasha_db::{app::App, service::Service};
 use crate::{
     docker::{
         DockerError, DockerResult, labels,
+        legacy::legacy_service_container_name,
         log_driver::default_log_config,
         naming::{app_network_name, service_container_name, service_volume_name},
         service::ServiceKindDockerExt,
@@ -44,14 +45,19 @@ pub async fn create_service_container(
 
     let container_name = service_container_name(&service.id);
     let network_name = app_network_name(&app.id);
-    let volume_name = service_volume_name(&service.id);
+    let volume_name = service_volume_name(service);
+
+    let mut aliases = vec![service.name.clone()];
+    if service.volume_name.is_some() {
+        aliases.push(legacy_service_container_name(&service.id));
+    }
 
     let mut endpoints_config = HashMap::new();
     endpoints_config.insert(
         network_name.clone(),
         bollard::models::EndpointSettings {
             network_id: Some(network_name),
-            aliases: Some(vec![service.name.clone()]),
+            aliases: Some(aliases),
             ..Default::default()
         },
     );

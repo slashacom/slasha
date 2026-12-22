@@ -41,7 +41,7 @@ pub async fn purge_app_from_node(
 
     if let Ok(services) = ServiceRepo::list_for_app(&storage.db_pool, &app.id).await {
         for service in services {
-            let volume_name = service_volume_name(&service.id);
+            let volume_name = service_volume_name(&service);
             if let Err(e) = utils::remove_volume(docker_client, &volume_name).await {
                 tracing::warn!(volume = %volume_name, error = ?e, "failed to remove service volume during purge");
             }

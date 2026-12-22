@@ -178,6 +178,23 @@ impl ServiceRepo {
         .await?
     }
 
+    pub async fn update_volume_name(pool: &DbPool, id: &str, volume_name: &str) -> DbResult<()> {
+        let pool = pool.clone();
+        let id = id.to_string();
+        let volume_name = volume_name.to_string();
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            diesel::update(services::table.filter(services::id.eq(&id)))
+                .set((
+                    services::volume_name.eq(Some(volume_name)),
+                    services::updated_at.eq(chrono::Utc::now().naive_utc()),
+                ))
+                .execute(&mut conn)?;
+            Ok(())
+        })
+        .await?
+    }
+
     pub async fn delete(pool: &DbPool, id: &str) -> DbResult<Service> {
         let pool = pool.clone();
         let id = id.to_string();
