@@ -75,7 +75,7 @@ impl<'a> ServiceProvisionRunner<'a> {
             ServiceRepo::update_image_digest(db_pool, &self.service.id, &digest).await?;
         }
 
-        let volume_name = service_volume_name(&self.service.id);
+        let volume_name = service_volume_name(self.service);
         let container_name = service_container_name(&self.service.id);
 
         self.wf

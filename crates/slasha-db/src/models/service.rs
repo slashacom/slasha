@@ -40,6 +40,7 @@ pub struct Service {
     pub created_at: chrono::NaiveDateTime,
     pub updated_at: chrono::NaiveDateTime,
     pub image_digest: Option<String>,
+    pub volume_name: Option<String>,
 }
 
 #[derive(Insertable)]

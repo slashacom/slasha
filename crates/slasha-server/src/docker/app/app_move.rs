@@ -347,7 +347,7 @@ impl<'a> AppMoveRunner<'a> {
         let app_services =
             ServiceRepo::list_for_app(&self.state.storage.db_pool, &self.app.id).await?;
         for service in &app_services {
-            let volume_name = service_volume_name(&service.id);
+            let volume_name = service_volume_name(service);
 
             self.wf
                 .step(

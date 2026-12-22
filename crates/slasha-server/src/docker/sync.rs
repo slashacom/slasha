@@ -5,13 +5,15 @@ use slasha_db::{
     logs::{LogPrefix, ResourceKind},
     models::app_scale::{ProcessStatus, ProcessType},
     repos::{
-        app_scale::AppScaleRepo, deployment::DeploymentRepo, node::NodeRepo, service::ServiceRepo,
+        app::AppRepo, app_scale::AppScaleRepo, deployment::DeploymentRepo, node::NodeRepo,
+        service::ServiceRepo,
     },
     service::{Service, ServiceStatus},
 };
 
 use super::{
     app::{process::list_deployment_processes, scale::scale_deployment_process},
+    legacy,
     naming::service_container_name,
     utils,
 };
@@ -74,7 +76,21 @@ async fn sync_node(
     let node_deployments = DeploymentRepo::list_for_node(db_pool, node_id).await?;
     let node_services = ServiceRepo::list_for_node(db_pool, node_id).await?;
 
+    for app in AppRepo::list_for_node(db_pool, node_id).await? {
+        if let Err(e) = legacy::adopt_app_network(docker_client, &app.id).await {
+            tracing::warn!(app_id = %app.id, error = ?e, "Failed to prepare app network");
+        }
+    }
+
     for (app, service) in node_services {
+        let service = match legacy::adopt_service(db_pool, docker_client, service).await {
+            Ok(service) => service,
+            Err(e) => {
+                tracing::warn!(error = ?e, "Failed to check service for legacy resources");
+                continue;
+            }
+        };
+
         sync_service(state, docker_client, &app, &service).await;
     }
 

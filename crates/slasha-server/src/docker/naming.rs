@@ -1,5 +1,5 @@
 use sha2::{Digest, Sha256};
-use slasha_db::models::app_scale::ProcessType;
+use slasha_db::{models::app_scale::ProcessType, service::Service};
 
 /// Generates the container name for an application process replica.
 ///
@@ -82,13 +82,16 @@ pub fn app_volume_name(app_id: &str, mount_path: &str) -> String {
 ///
 /// # Arguments
 ///
-/// * `service_id` - Service ID string.
+/// * `service` - Target service model ([`Service`]).
 ///
 /// # Returns
 ///
-/// Formatted volume name string.
-pub fn service_volume_name(service_id: &str) -> String {
-    format!("slasha-svc-vol-{}", service_id)
+/// The recorded volume name, or the default one derived from the service ID.
+pub fn service_volume_name(service: &Service) -> String {
+    service
+        .volume_name
+        .clone()
+        .unwrap_or_else(|| format!("slasha-svc-vol-{}", service.id))
 }
 
 /// Generates the bridge network name for an application.

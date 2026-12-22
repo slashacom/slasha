@@ -72,7 +72,7 @@ pub trait ServiceKindDockerExt {
     /// Static file extension string without leading dot.
     fn backup_extension(&self) -> &'static str;
 
-    /// Returns the netcat port forwarding command vector for tunneling.
+    /// Returns the port forwarding command vector for tunneling.
     ///
     /// # Arguments
     ///
@@ -284,7 +284,12 @@ impl ServiceKindDockerExt for ServiceKind {
     }
 
     fn exec_tunnel_cmd(&self, port: u16) -> Vec<String> {
-        vec!["nc".to_string(), "127.0.0.1".to_string(), port.to_string()]
+        let script = format!(
+            "exec 3<>/dev/tcp/127.0.0.1/{port} || exit 1; exec 4<&0; \
+             cat <&4 >&3 & cat <&3 & wait -n; kill $(jobs -p) 2>/dev/null"
+        );
+
+        vec!["bash".to_string(), "-c".to_string(), script]
     }
 
     fn build_connection_url(&self, service_name: &str, env: &HashMap<String, String>) -> String {

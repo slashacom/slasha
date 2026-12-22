@@ -32,7 +32,7 @@ use uuid::Uuid;
 
 use crate::{
     docker::{
-        DockerError, DockerResult,
+        DockerError, DockerResult, legacy,
         naming::{service_container_name, service_volume_name},
         service::provision::instance::wait_for_service_health,
         utils,
@@ -284,6 +284,9 @@ impl ServiceDocker {
 
         let guard = self.get_guard(&service.id, operations::ServiceOperation::Provisioning)?;
 
+        legacy::adopt_app_network(&self.docker_client, &self.app.id).await?;
+        let service = legacy::adopt_service(db_pool, &self.docker_client, service).await?;
+
         ServiceRepo::update_status(db_pool, &service.id, ServiceStatus::Provisioning).await?;
 
         let container_name = service_container_name(&service.id);
@@ -339,7 +342,7 @@ impl ServiceDocker {
         let _guard = self.get_guard(&service.id, operations::ServiceOperation::Deleting)?;
 
         let container_name = service_container_name(&service.id);
-        let volume_name = service_volume_name(&service.id);
+        let volume_name = service_volume_name(&service);
 
         if let Err(e) = utils::remove_container(&self.docker_client, &container_name).await {
             tracing::warn!(container = %container_name, error = ?e, "Failed to remove service container");

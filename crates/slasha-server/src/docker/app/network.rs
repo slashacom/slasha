@@ -1,6 +1,8 @@
 use bollard::{Docker, models::NetworkCreateRequest};
 
-use crate::docker::{DockerError, DockerResult, naming::app_network_name};
+use crate::docker::{
+    DockerError, DockerResult, legacy::legacy_app_network_name, naming::app_network_name,
+};
 
 /// Creates an isolated Docker bridge network for an application.
 ///
@@ -11,6 +13,14 @@ use crate::docker::{DockerError, DockerResult, naming::app_network_name};
 pub async fn create_app_network(docker_client: &Docker, app_id: &str) -> DockerResult<()> {
     let network_name = app_network_name(app_id);
 
+    match docker_client.inspect_network(&network_name, None).await {
+        Ok(_) => return Ok(()),
+        Err(bollard::errors::Error::DockerResponseServerError {
+            status_code: 404, ..
+        }) => {}
+        Err(e) => return Err(DockerError::DockerClient(e)),
+    }
+
     let config = NetworkCreateRequest {
         name: network_name,
         driver: Some("bridge".to_string()),
@@ -20,7 +30,7 @@ pub async fn create_app_network(docker_client: &Docker, app_id: &str) -> DockerR
     match docker_client.create_network(config).await {
         Ok(_)
         | Err(bollard::errors::Error::DockerResponseServerError {
-            status_code: 404, ..
+            status_code: 409, ..
         }) => Ok(()),
 
         Err(e) => Err(DockerError::DockerClient(e)),
@@ -34,14 +44,16 @@ pub async fn create_app_network(docker_client: &Docker, app_id: &str) -> DockerR
 /// * `docker_client` - Docker API client ([`Docker`]).
 /// * `app_id` - Target application ID string.
 pub async fn remove_app_network(docker_client: &Docker, app_id: &str) -> DockerResult<()> {
-    let network_name = app_network_name(app_id);
+    for network_name in [app_network_name(app_id), legacy_app_network_name(app_id)] {
+        match docker_client.remove_network(&network_name).await {
+            Ok(_)
+            | Err(bollard::errors::Error::DockerResponseServerError {
+                status_code: 404, ..
+            }) => {}
 
-    match docker_client.remove_network(&network_name).await {
-        Ok(_)
-        | Err(bollard::errors::Error::DockerResponseServerError {
-            status_code: 404, ..
-        }) => Ok(()),
-
-        Err(e) => Err(DockerError::DockerClient(e)),
+            Err(e) => return Err(DockerError::DockerClient(e)),
+        }
     }
+
+    Ok(())
 }
