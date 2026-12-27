@@ -241,6 +241,7 @@ async fn access_callback_handler(
         .path("/")
         .max_age(Duration::days(30))
         .http_only(true)
+        .secure(state.config.env.is_production())
         .same_site(SameSite::Lax)
         .build();
 

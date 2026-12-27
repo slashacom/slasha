@@ -7,7 +7,7 @@ import { CopyOutline18 } from '~/components/icons/nucleo/CopyOutline18';
 import { HistoryOutline18 } from '~/components/icons/nucleo/HistoryOutline18';
 import { MediaPlayOutline18 } from '~/components/icons/nucleo/MediaPlayOutline18';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getCommitsOptions,
@@ -81,6 +81,13 @@ function GitSetupInstructions(props: {
         <span className="select-none text-text-tertiary">$ </span>git push -u
         slasha <span className="text-text">{defaultBranch}</span>
       </pre>
+      <p className="border-t border-border px-4 py-2.5 text-xs text-text-tertiary">
+        When Git asks you to sign in, use your email and a{' '}
+        <Link to="/settings/git-tokens" className="text-text underline">
+          Git token
+        </Link>
+        .
+      </p>
     </div>
   );
 }

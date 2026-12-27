@@ -242,6 +242,22 @@ please open an issue first to discuss the approach.
 Slasha signs API tokens with `SLASHA_JWT_SECRET` (falling back to legacy `JWT_SECRET`), encrypts sensitive credentials stored in the database with `SLASHA_KEY`, and stores user passwords hashed with Argon2. Keep your
 `.env`, `SLASHA_JWT_SECRET`, and `SLASHA_KEY` out of version control.
 
+Turn on two-factor authentication under Settings, Account. Sign-in then asks for a code from your
+authenticator app in both the dashboard and the CLI. Keep the recovery codes somewhere safe. If you
+lose them, another admin can reset two-factor authentication from the Users page. If you are the only
+admin, reset it on the server:
+
+```bash
+sudo sqlite3 /var/lib/slasha/.slasha/slasha.db "UPDATE users SET two_factor_enabled = 0, totp_secret = NULL, totp_last_step = NULL, recovery_codes = NULL, session_version = session_version + 1 WHERE email = 'you@example.com';"
+```
+
+With two-factor authentication on, Git over HTTPS needs a Git token instead of your password. Create
+one under Settings, Git tokens, and enter it when Git asks for a password. Tokens only work for Git and
+stay valid when you change your password, so revoke any you no longer trust.
+
+Ten failed sign-ins lock an account for five minutes. Changing your password or two-factor settings
+signs out every other session.
+
 The setup script downloads and runs code from the network as root, review it before piping it to `bash` if you prefer. To report a security issue, please email security@slasha.com rather than opening a public issue.
 
 ## License

@@ -311,6 +311,10 @@ export function CommandMenu(props: CommandMenuProps) {
               Add S3 storage
             </CommandItem>
           ) : null}
+          <CommandItem onSelect={() => go('/settings/git-tokens/new')}>
+            <PlusOutline18 />
+            Create Git token
+          </CommandItem>
           <CommandItem onSelect={() => go('/settings/ssh-keys/new')}>
             <KeyOutline18 />
             Add SSH key

@@ -27,6 +27,20 @@ pub struct User {
     pub role: UserRole,
     pub created_at: chrono::NaiveDateTime,
     pub updated_at: chrono::NaiveDateTime,
+    #[serde(default)]
+    pub two_factor_enabled: bool,
+    #[serde(skip, default)]
+    #[ts(skip)]
+    pub totp_secret: Option<String>,
+    #[serde(skip, default)]
+    #[ts(skip)]
+    pub totp_last_step: Option<i64>,
+    #[serde(skip, default)]
+    #[ts(skip)]
+    pub recovery_codes: Option<String>,
+    #[serde(skip, default)]
+    #[ts(skip)]
+    pub session_version: i32,
 }
 
 pub struct NewUser {

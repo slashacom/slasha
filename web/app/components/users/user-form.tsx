@@ -52,12 +52,12 @@ export function UserForm(props: UserFormProps) {
               id="password"
               name="password"
               required={!initialData}
-              pattern=".{8,}"
-              title="8 characters minimum"
+              pattern=".{12,}"
+              title="12 characters minimum"
               placeholder={
                 initialData
                   ? 'Leave blank to keep unchanged'
-                  : 'At least 8 characters'
+                  : 'At least 12 characters'
               }
             />
           </div>

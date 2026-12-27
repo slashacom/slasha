@@ -153,6 +153,14 @@ const PROXY_RANGES: &[(&str, &str)] = &[
     ("2c0f:f248::/32", "Cloudflare"),
 ];
 
+pub fn cloudflare_ranges() -> Vec<&'static str> {
+    PROXY_RANGES
+        .iter()
+        .filter(|(_, name)| *name == "Cloudflare")
+        .map(|(cidr, _)| *cidr)
+        .collect()
+}
+
 fn detect_proxy(resolved: &[IpAddr]) -> Option<&'static str> {
     if resolved.is_empty() {
         return None;

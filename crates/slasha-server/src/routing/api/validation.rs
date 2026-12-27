@@ -6,6 +6,18 @@ pub fn not_empty(value: &str, _context: &()) -> garde::Result {
     Ok(())
 }
 
+pub const MIN_PASSWORD_LENGTH: usize = 12;
+
+pub fn strong_password(value: &str, _context: &()) -> garde::Result {
+    if value.chars().count() < MIN_PASSWORD_LENGTH {
+        return Err(garde::Error::new(format!(
+            "must be at least {MIN_PASSWORD_LENGTH} characters"
+        )));
+    }
+
+    Ok(())
+}
+
 pub fn valid_service_name(value: &str, _context: &()) -> garde::Result {
     let trimmed = value.trim();
     if trimmed.is_empty() {

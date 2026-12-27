@@ -190,6 +190,17 @@ diesel::table! {
 }
 
 diesel::table! {
+    git_tokens (id) {
+        id -> Text,
+        user_id -> Text,
+        name -> Text,
+        token_hash -> Text,
+        last_used_at -> Nullable<Timestamp>,
+        created_at -> Timestamp,
+    }
+}
+
+diesel::table! {
     github_app_config (id) {
         id -> Text,
         app_id -> Text,
@@ -331,6 +342,11 @@ diesel::table! {
         role -> Text,
         created_at -> Timestamp,
         updated_at -> Timestamp,
+        two_factor_enabled -> Bool,
+        totp_secret -> Nullable<Text>,
+        totp_last_step -> Nullable<BigInt>,
+        recovery_codes -> Nullable<Text>,
+        session_version -> Integer,
     }
 }
 
@@ -348,6 +364,7 @@ diesel::joinable!(cron_runs -> cron_jobs (cron_job_id));
 diesel::joinable!(deployments -> apps (app_id));
 diesel::joinable!(deployments -> nodes (node_id));
 diesel::joinable!(git_connections -> apps (app_id));
+diesel::joinable!(git_tokens -> users (user_id));
 diesel::joinable!(github_connections -> apps (app_id));
 diesel::joinable!(github_installations -> users (user_id));
 diesel::joinable!(service_backup_configs -> s3_storages (s3_storage_id));
@@ -373,6 +390,7 @@ diesel::allow_tables_to_appear_in_same_query!(
     cron_runs,
     deployments,
     git_connections,
+    git_tokens,
     github_app_config,
     github_connections,
     github_installations,

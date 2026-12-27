@@ -18,6 +18,30 @@ export type AuthTokenResponse = {
   user: User;
 };
 
+export type LoginResponse =
+  | (AuthTokenResponse & { two_factor_required?: false })
+  | { two_factor_required: true };
+
+export type TwoFactorSetupResponse = {
+  secret: string;
+  url: string;
+  qr_code: string;
+};
+
+export type TwoFactorEnableResponse = AuthTokenResponse & {
+  recovery_codes: string[];
+};
+
+function applySession(data: AuthTokenResponse) {
+  setAuthToken(data.token);
+  queryClient.invalidateQueries({
+    queryKey: getAuthMeOptions().queryKey,
+  });
+  queryClient.setQueryData(getAuthMeOptions().queryKey, {
+    user: data.user,
+  });
+}
+
 export function getAuthStatusOptions() {
   return queryOptions({
     queryKey: ['auth-status'],
@@ -64,15 +88,13 @@ export function useLogin() {
     {
       mutationKey: ['login'],
       mutationFn: (body: Record<string, any>) =>
-        httpPost<AuthTokenResponse>('auth/login', body),
+        httpPost<LoginResponse>('auth/login', body),
       onSuccess: (data) => {
-        setAuthToken(data.token);
-        queryClient.invalidateQueries({
-          queryKey: getAuthMeOptions().queryKey,
-        });
-        queryClient.setQueryData(getAuthMeOptions().queryKey, {
-          user: data.user,
-        });
+        if (data.two_factor_required) {
+          return;
+        }
+
+        applySession(data);
       },
     },
     queryClient
@@ -85,15 +107,42 @@ export function useUpdateProfile() {
       mutationKey: ['update-profile'],
       mutationFn: (body: Record<string, any>) =>
         httpPost<AuthTokenResponse>('auth/update', body),
-      onSuccess: (data) => {
-        setAuthToken(data.token);
-        queryClient.invalidateQueries({
-          queryKey: getAuthMeOptions().queryKey,
-        });
-        queryClient.setQueryData(getAuthMeOptions().queryKey, {
-          user: data.user,
-        });
-      },
+      onSuccess: applySession,
+    },
+    queryClient
+  );
+}
+
+export function useSetupTwoFactor() {
+  return useMutation(
+    {
+      mutationKey: ['setup-two-factor'],
+      mutationFn: (body: { password: string }) =>
+        httpPost<TwoFactorSetupResponse>('auth/2fa/setup', body),
+    },
+    queryClient
+  );
+}
+
+export function useEnableTwoFactor() {
+  return useMutation(
+    {
+      mutationKey: ['enable-two-factor'],
+      mutationFn: (body: { code: string }) =>
+        httpPost<TwoFactorEnableResponse>('auth/2fa/enable', body),
+      onSuccess: applySession,
+    },
+    queryClient
+  );
+}
+
+export function useDisableTwoFactor() {
+  return useMutation(
+    {
+      mutationKey: ['disable-two-factor'],
+      mutationFn: (body: { password: string; code: string }) =>
+        httpPost<AuthTokenResponse>('auth/2fa/disable', body),
+      onSuccess: applySession,
     },
     queryClient
   );

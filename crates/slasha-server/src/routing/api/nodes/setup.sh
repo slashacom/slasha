@@ -137,7 +137,8 @@ docker network create slasha-proxy >/dev/null 2>&1 || true
 docker volume create slasha-caddy-data >/dev/null 2>&1 || true
 docker volume create slasha-caddy-config >/dev/null 2>&1 || true
 
-docker pull caddy:latest
+CADDY_IMAGE="caddy:2.11.9"
+docker pull "$CADDY_IMAGE"
 docker run -d \
     --name slasha-proxy \
     --network slasha-proxy \
@@ -148,7 +149,7 @@ docker run -d \
     -v slasha-caddy-config:/config \
     -l slasha.managed=true \
     -l slasha.role=proxy \
-    caddy:latest \
+    "$CADDY_IMAGE" \
     /bin/sh -c "printf '{\n  admin localhost:2019\n}\nlocalhost {\n  tls internal\n  respond \"ok\"\n}\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"
 
 for i in $(seq 1 20); do

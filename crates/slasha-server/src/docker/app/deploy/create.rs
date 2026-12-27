@@ -19,7 +19,7 @@ use crate::{
         labels::process_container_labels,
         log_driver::default_log_config,
         naming::{app_network_name, app_volume_name, process_container_name, web_proxy_alias},
-        utils,
+        utils::{self, APP_PIDS_LIMIT, NO_NEW_PRIVILEGES},
     },
     proxy::container::PROXY_NETWORK_NAME,
 };
@@ -164,6 +164,8 @@ pub async fn create_process_container(
                         Some(mounts)
                     },
                     log_config: Some(default_log_config()),
+                    security_opt: Some(vec![NO_NEW_PRIVILEGES.to_string()]),
+                    pids_limit: Some(APP_PIDS_LIMIT),
                     ..Default::default()
                 }),
                 networking_config: Some(NetworkingConfig {

@@ -2,6 +2,7 @@ import { EnvelopeOutline18 } from '~/components/icons/nucleo/EnvelopeOutline18';
 import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { TwoFactorSettings } from '~/components/account/two-factor-settings';
 import { FormCard } from '~/components/interface/form-card';
 import { FormActions } from '~/components/interface/form-actions';
 import { Input } from '~/components/interface/input';
@@ -94,15 +95,16 @@ export default function AccountSettings() {
               <PasswordInput
                 id="newPassword"
                 name="newPassword"
-                pattern=".{8,}"
-                title="8 characters minimum"
+                pattern=".{12,}"
+                title="12 characters minimum"
                 className="pl-9"
                 placeholder="New password"
                 autoComplete="new-password"
               />
             </div>
             <p className="text-[12px] text-text-tertiary">
-              Must be at least 8 characters.
+              Must be at least 12 characters. Changing it signs out your other
+              sessions.
             </p>
           </VStack>
 
@@ -143,6 +145,8 @@ export default function AccountSettings() {
           isPending={updateProfile.isPending}
         />
       </form>
+
+      <TwoFactorSettings isEnabled={user.two_factor_enabled} />
     </div>
   );
 }
