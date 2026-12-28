@@ -7,24 +7,27 @@ use axum::{
     response::IntoResponse,
     routing::{get, post},
 };
-use chrono::Utc;
 use garde::Validate;
 use serde::Deserialize;
 use slasha_db::{
+    crypto,
     repos::user::UserRepo,
-    user::{NewUser, UserChangeset, UserRole},
+    user::{NewUser, User, UserChangeset, UserRole},
 };
 
 use crate::{
     HttpError, HttpResult,
-    auth::{TokenPayload, create_jwt, hash_password, verify_password},
+    auth::{authenticate, hash_password, issue_token, verify_password},
     extractors::{ValidatedJson, auth::AuthUser},
+    login_guard::LoginGuard,
     middleware::rate_limit::{RateLimit, RateLimiter, rate_limit_middleware},
-    routing::api::{deserialize::trim_string, validation::not_empty},
+    routing::api::{
+        deserialize::{trim_optional_string, trim_string},
+        validation::{not_empty, strong_password},
+    },
     state::{AppState, Config, Runtime, Storage},
+    two_factor,
 };
-
-const EXP_TIME: usize = 30 * 24 * 60 * 60;
 
 pub fn router() -> Router<AppState> {
     let login_limiter = RateLimiter::new(RateLimit {
@@ -57,6 +60,9 @@ pub fn router() -> Router<AppState> {
         .route("/me", get(me))
         .route("/status", get(status))
         .route("/update", post(update_profile))
+        .route("/2fa/setup", post(setup_two_factor))
+        .route("/2fa/enable", post(enable_two_factor))
+        .route("/2fa/disable", post(disable_two_factor))
 }
 
 async fn status(State(storage): State<Storage>) -> HttpResult<impl IntoResponse> {
@@ -73,7 +79,7 @@ pub struct SignupReq {
     #[serde(deserialize_with = "trim_string")]
     #[garde(email)]
     pub email: String,
-    #[garde(length(min = 8))]
+    #[garde(custom(strong_password))]
     pub password: String,
     #[garde(skip)]
     pub confirm_password: String,
@@ -121,14 +127,7 @@ async fn signup(
 
     let _ = std::fs::remove_file(&setup_token.path);
 
-    let exp = Utc::now().timestamp() as usize + EXP_TIME;
-    let token_payload = TokenPayload {
-        id: created_user.id.clone(),
-        email: created_user.email.clone(),
-        exp,
-    };
-
-    let token = create_jwt(&token_payload, &config.jwt_secret)?;
+    let token = issue_token(&created_user, &config.jwt_secret)?;
 
     Ok(Json(serde_json::json!({
         "token": token,
@@ -143,33 +142,36 @@ pub struct LoginReq {
     pub email: String,
     #[garde(custom(not_empty))]
     pub password: String,
+    #[serde(default, deserialize_with = "trim_optional_string")]
+    #[garde(skip)]
+    pub code: Option<String>,
 }
 
 async fn login(
     State(storage): State<Storage>,
     State(config): State<Config>,
+    State(runtime): State<Runtime>,
     ValidatedJson(payload): ValidatedJson<LoginReq>,
 ) -> HttpResult<impl IntoResponse> {
-    let user = UserRepo::find_by_email(&storage.db_pool, &payload.email).await?;
+    let guard = &runtime.login_guard;
+    let user = authenticate(&storage.db_pool, guard, &payload.email, &payload.password)
+        .await?
+        .ok_or_else(|| HttpError::bad_request("Invalid email or password"))?;
 
-    let user = match user {
-        Some(u) => u,
-        None => return Err(HttpError::bad_request("Invalid email or password")),
-    };
+    if user.two_factor_enabled {
+        let Some(code) = payload.code.as_deref().filter(|c| !c.is_empty()) else {
+            guard.release(&payload.email);
+            return Ok(Json(serde_json::json!({ "two_factor_required": true })));
+        };
 
-    let is_valid = verify_password(&payload.password, &user.password_hash)?;
-    if !is_valid {
-        return Err(HttpError::bad_request("Invalid email or password"));
+        if !two_factor::verify_code(&storage.db_pool, &user, code).await? {
+            return Err(HttpError::bad_request("Invalid two-factor code"));
+        }
     }
 
-    let exp = Utc::now().timestamp() as usize + EXP_TIME;
-    let token_payload = TokenPayload {
-        id: user.id.clone(),
-        email: user.email.clone(),
-        exp,
-    };
+    guard.reset(&payload.email);
 
-    let token = create_jwt(&token_payload, &config.jwt_secret)?;
+    let token = issue_token(&user, &config.jwt_secret)?;
 
     Ok(Json(serde_json::json!({
         "token": token,
@@ -185,24 +187,33 @@ async fn me(AuthUser(user): AuthUser) -> HttpResult<impl IntoResponse> {
 
 #[derive(Deserialize, Validate)]
 pub struct UpdateProfileReq {
-    #[serde(
-        default,
-        deserialize_with = "crate::routing::api::deserialize::trim_optional_string"
-    )]
+    #[serde(default, deserialize_with = "trim_optional_string")]
     #[garde(inner(email))]
     pub email: Option<String>,
     #[garde(skip)]
     pub current_password: Option<String>,
-    #[garde(inner(length(min = 8)))]
+    #[garde(inner(custom(strong_password)))]
     pub new_password: Option<String>,
     #[garde(skip)]
     pub confirm_new_password: Option<String>,
+}
+
+fn confirm_password(guard: &LoginGuard, user: &User, password: &str) -> HttpResult<()> {
+    guard.begin(&user.email)?;
+
+    if !verify_password(password, &user.password_hash)? {
+        return Err(HttpError::bad_request("Invalid current password"));
+    }
+
+    guard.release(&user.email);
+    Ok(())
 }
 
 async fn update_profile(
     AuthUser(user): AuthUser,
     State(storage): State<Storage>,
     State(config): State<Config>,
+    State(runtime): State<Runtime>,
     ValidatedJson(payload): ValidatedJson<UpdateProfileReq>,
 ) -> HttpResult<impl IntoResponse> {
     if payload.email.is_some() || payload.new_password.is_some() {
@@ -210,10 +221,7 @@ async fn update_profile(
             HttpError::bad_request("Current password is required to update settings")
         })?;
 
-        let is_valid = verify_password(current_pwd, &user.password_hash)?;
-        if !is_valid {
-            return Err(HttpError::bad_request("Invalid current password"));
-        }
+        confirm_password(&runtime.login_guard, &user, current_pwd)?;
     }
 
     let mut new_email = None;
@@ -232,11 +240,6 @@ async fn update_profile(
     }
 
     if let Some(ref new_pwd) = payload.new_password {
-        if new_pwd.len() < 8 {
-            return Err(HttpError::bad_request(
-                "New password must be at least 8 characters",
-            ));
-        }
         let confirm_pwd = payload
             .confirm_new_password
             .as_deref()
@@ -259,17 +262,131 @@ async fn update_profile(
     )
     .await?;
 
-    let exp = Utc::now().timestamp() as usize + EXP_TIME;
-    let token_payload = TokenPayload {
-        id: updated_user.id.clone(),
-        email: updated_user.email.clone(),
-        exp,
-    };
-
-    let token = create_jwt(&token_payload, &config.jwt_secret)?;
+    let token = issue_token(&updated_user, &config.jwt_secret)?;
 
     Ok(Json(serde_json::json!({
         "token": token,
+        "user": updated_user,
+    })))
+}
+
+#[derive(Deserialize, Validate)]
+struct SetupTwoFactorReq {
+    #[garde(custom(not_empty))]
+    password: String,
+}
+
+async fn setup_two_factor(
+    AuthUser(user): AuthUser,
+    State(storage): State<Storage>,
+    State(runtime): State<Runtime>,
+    ValidatedJson(payload): ValidatedJson<SetupTwoFactorReq>,
+) -> HttpResult<impl IntoResponse> {
+    confirm_password(&runtime.login_guard, &user, &payload.password)?;
+
+    let secret = two_factor::generate_secret();
+    let enrollment = two_factor::enrollment(&secret, &user.email)?;
+    let encrypted = crypto::encrypt(&secret)?;
+
+    if !UserRepo::set_pending_totp_secret(&storage.db_pool, &user.id, &encrypted).await? {
+        return Err(HttpError::bad_request(
+            "Two-factor authentication is already on",
+        ));
+    }
+
+    Ok(Json(enrollment))
+}
+
+#[derive(Deserialize, Validate)]
+struct EnableTwoFactorReq {
+    #[garde(custom(not_empty))]
+    code: String,
+}
+
+async fn enable_two_factor(
+    AuthUser(user): AuthUser,
+    State(storage): State<Storage>,
+    State(config): State<Config>,
+    ValidatedJson(payload): ValidatedJson<EnableTwoFactorReq>,
+) -> HttpResult<impl IntoResponse> {
+    if user.two_factor_enabled {
+        return Err(HttpError::bad_request(
+            "Two-factor authentication is already on",
+        ));
+    }
+
+    let Some(encrypted) = user.totp_secret.as_deref() else {
+        return Err(HttpError::bad_request(
+            "Start the two-factor setup before entering a code",
+        ));
+    };
+
+    let secret = crypto::decrypt(encrypted)?;
+    let step = two_factor::matched_step(&secret, &payload.code, two_factor::unix_now())?
+        .ok_or_else(|| HttpError::bad_request("Invalid two-factor code"))?;
+
+    let recovery_codes = two_factor::generate_recovery_codes();
+    let hashes: Vec<String> = recovery_codes
+        .iter()
+        .map(|code| two_factor::hash_recovery_code(code))
+        .collect();
+
+    let updated_user =
+        UserRepo::enable_two_factor(&storage.db_pool, &user.id, encrypted, step, &hashes)
+            .await?
+            .ok_or_else(|| {
+                HttpError::bad_request("The two-factor setup has changed. Start it again.")
+            })?;
+
+    tracing::info!(user_id = %user.id, "two-factor authentication turned on");
+
+    Ok(Json(serde_json::json!({
+        "token": issue_token(&updated_user, &config.jwt_secret)?,
+        "user": updated_user,
+        "recovery_codes": recovery_codes,
+    })))
+}
+
+#[derive(Deserialize, Validate)]
+struct DisableTwoFactorReq {
+    #[garde(custom(not_empty))]
+    password: String,
+    #[garde(custom(not_empty))]
+    code: String,
+}
+
+async fn disable_two_factor(
+    AuthUser(user): AuthUser,
+    State(storage): State<Storage>,
+    State(config): State<Config>,
+    State(runtime): State<Runtime>,
+    ValidatedJson(payload): ValidatedJson<DisableTwoFactorReq>,
+) -> HttpResult<impl IntoResponse> {
+    if !user.two_factor_enabled {
+        return Err(HttpError::bad_request(
+            "Two-factor authentication is already off",
+        ));
+    }
+
+    let guard = &runtime.login_guard;
+    guard.begin(&user.email)?;
+
+    if !verify_password(&payload.password, &user.password_hash)? {
+        return Err(HttpError::bad_request("Invalid current password"));
+    }
+
+    if !two_factor::verify_code(&storage.db_pool, &user, &payload.code).await? {
+        return Err(HttpError::bad_request("Invalid two-factor code"));
+    }
+
+    guard.reset(&user.email);
+
+    let updated_user = UserRepo::disable_two_factor(&storage.db_pool, &user.id).await?;
+
+    tracing::info!(user_id = %user.id, "two-factor authentication turned off");
+
+    Ok(Json(serde_json::json!({
+        "token": issue_token(&updated_user, &config.jwt_secret)?,
         "user": updated_user,
     })))
 }

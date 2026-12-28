@@ -3,7 +3,7 @@ use serde_json::{Value, json};
 use slasha_db::app::AppVisibility;
 
 use super::{ProxyError, container::exec_in_proxy, error::ProxyResult};
-use crate::state::Env;
+use crate::{domain_health::cloudflare_ranges, state::Env};
 
 pub const RELOAD_SCRIPT: &str = r#"f=$(mktemp) && cat > "$f" && caddy reload --config "$f" --address localhost:2019; s=$?; rm -f "$f"; exit $s"#;
 
@@ -62,6 +62,16 @@ impl CaddyClient {
                     "upstreams": upstream_objects,
                     "load_balancing": { "retries": 2 }
                 });
+                let mut access_check_headers = json!({
+                    "X-Forwarded-Method": ["{http.request.method}"],
+                    "X-Forwarded-Uri": ["{http.request.uri}"]
+                });
+
+                if env.is_production() {
+                    reverse_proxy["headers"] =
+                        json!({ "request": { "set": { "X-Forwarded-Proto": ["https"] } } });
+                    access_check_headers["X-Forwarded-Proto"] = json!(["https"]);
+                }
 
                 // on node setup we extract the remote ca and save it to the db
                 // here the main server injects that ca so caddy trusts the remote node
@@ -130,10 +140,7 @@ impl CaddyClient {
                                         },
                                         "headers": {
                                             "request": {
-                                                "set": {
-                                                    "X-Forwarded-Method": ["{http.request.method}"],
-                                                    "X-Forwarded-Uri": ["{http.request.uri}"]
-                                                }
+                                                "set": access_check_headers
                                             }
                                         },
                                         "handle_response": [
@@ -163,21 +170,38 @@ impl CaddyClient {
             })
             .collect();
 
-        let mut server = json!({
-            "listen": [":80", ":443"],
-            "routes": caddy_routes
-        });
+        let servers = if env.is_production() {
+            let domains: Vec<&str> = routes.iter().map(|r| r.domain.as_str()).collect();
 
-        if !env.is_production() {
-            server["automatic_https"] = json!({ "disable_redirects": true });
-        }
+            json!({
+                "srv0": {
+                    "listen": [":443"],
+                    "routes": &caddy_routes
+                },
+                "cloudflare_flexible": {
+                    "listen": [":80"],
+                    "routes": [{
+                        "match": [{
+                            "host": domains,
+                            "remote_ip": { "ranges": cloudflare_ranges() },
+                            "header": { "X-Forwarded-Proto": ["https"] }
+                        }],
+                        "handle": [{ "handler": "subroute", "routes": &caddy_routes }]
+                    }]
+                }
+            })
+        } else {
+            json!({
+                "srv0": {
+                    "listen": [":80", ":443"],
+                    "routes": caddy_routes,
+                    "automatic_https": { "disable_redirects": true }
+                }
+            })
+        };
 
         let mut apps = json!({
-            "http": {
-                "servers": {
-                    "srv0": server
-                }
-            }
+            "http": { "servers": servers }
         });
 
         // forces self-signed certs for remote nodes on the platform domain.
@@ -335,6 +359,44 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn production_port_80_only_serves_https_visitors_from_cloudflare() {
+        let build = |env| {
+            CaddyClient::build_routes_config(
+                &[route(AppVisibility::Public)],
+                &[],
+                env,
+                "slasha:3000",
+            )["apps"]["http"]["servers"]
+                .clone()
+        };
+
+        let production = build(Env::Production);
+        assert_eq!(production["srv0"]["listen"], json!([":443"]));
+        assert!(production["srv0"]["automatic_https"].is_null());
+
+        let plain = &production["cloudflare_flexible"];
+        assert_eq!(plain["listen"], json!([":80"]));
+        assert!(plain["automatic_https"].is_null());
+        assert_eq!(plain["routes"].as_array().unwrap().len(), 1);
+
+        let matcher = &plain["routes"][0]["match"][0];
+        assert_eq!(matcher["host"], json!(["app.example.com"]));
+        assert_eq!(matcher["header"]["X-Forwarded-Proto"], json!(["https"]));
+        assert!(
+            matcher["remote_ip"]["ranges"]
+                .as_array()
+                .unwrap()
+                .contains(&json!("104.16.0.0/13"))
+        );
+
+        let servers = build(Env::Development);
+        assert!(servers["cloudflare_flexible"].is_null());
+        let development = &servers["srv0"];
+        assert_eq!(development["listen"], json!([":80", ":443"]));
+        assert_eq!(development["automatic_https"]["disable_redirects"], true);
     }
 
     #[test]

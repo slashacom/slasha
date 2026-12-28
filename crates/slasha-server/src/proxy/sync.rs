@@ -14,7 +14,7 @@ use tokio::{
 
 use super::{
     CaddyClient, PROXY_NETWORK_NAME, ProxyError, RouteEntry, Upstream, caddy_client::RELOAD_SCRIPT,
-    error::ProxyResult,
+    container::CADDY_IMAGE, error::ProxyResult,
 };
 use crate::{
     docker::{
@@ -29,8 +29,14 @@ use crate::{
 };
 
 const REMOTE_PROXY_UPGRADE: &str = r#"set -euo pipefail
-case "$(docker inspect -f '{{.Config.Cmd}}' slasha-proxy 2>/dev/null || true)" in
-  *0.0.0.0:2019*)
+image="__CADDY_IMAGE__"
+current="$(docker inspect -f '{{.Config.Image}} {{.Config.Cmd}}' slasha-proxy 2>/dev/null || true)"
+if [[ -n "$current" ]]; then
+  if ! docker image inspect "$image" >/dev/null 2>&1; then
+    nohup docker pull "$image" >/dev/null 2>&1 </dev/null &
+    image="${current%% *}"
+  fi
+  if [[ "${current%% *}" != "$image" || "$current" == *0.0.0.0:2019* ]]; then
     docker rm -f slasha-proxy >/dev/null
     docker run -d \
       --name slasha-proxy \
@@ -42,15 +48,19 @@ case "$(docker inspect -f '{{.Config.Cmd}}' slasha-proxy 2>/dev/null || true)" i
       -v slasha-caddy-config:/config \
       -l slasha.managed=true \
       -l slasha.role=proxy \
-      caddy:latest \
+      "$image" \
       /bin/sh -c "printf '{\n  admin localhost:2019\n}\nlocalhost {\n  tls internal\n  respond \"ok\"\n}\n' > /etc/caddy/Caddyfile && caddy run --config /etc/caddy/Caddyfile --adapter caddyfile" >/dev/null
     for i in $(seq 1 10); do
       docker exec slasha-proxy wget -q -O /dev/null http://127.0.0.1:2019/config/ >/dev/null 2>&1 && break
       sleep 0.5
     done
-    ;;
-esac
+  fi
+fi
 "#;
+
+fn remote_proxy_upgrade() -> String {
+    REMOTE_PROXY_UPGRADE.replace("__CADDY_IMAGE__", CADDY_IMAGE)
+}
 
 async fn apply_remote_routes_via_ssh(
     node_registry: &NodeRegistry,
@@ -69,8 +79,9 @@ async fn apply_remote_routes_via_ssh(
     let caddy_config = serde_json::to_string(&caddy_config)
         .map_err(|e| ProxyError::Caddy(format!("failed to serialize caddy config: {e}")))?;
 
+    let upgrade = remote_proxy_upgrade();
     let script = format!(
-        "{REMOTE_PROXY_UPGRADE}docker exec -i slasha-proxy sh -c '{RELOAD_SCRIPT}' <<'SLASHA_CADDY_CONFIG'\n{caddy_config}\nSLASHA_CADDY_CONFIG\n"
+        "{upgrade}docker exec -i slasha-proxy sh -c '{RELOAD_SCRIPT}' <<'SLASHA_CADDY_CONFIG'\n{caddy_config}\nSLASHA_CADDY_CONFIG\n"
     );
 
     let output = node_registry

@@ -9,6 +9,7 @@ pub mod auth;
 pub mod connections;
 pub mod deserialize;
 pub mod error;
+pub mod git_tokens;
 pub mod logs;
 pub mod nodes;
 pub mod s3_storages;
@@ -39,6 +40,10 @@ pub fn router(state: AppState) -> Router<AppState> {
             "/s3-storages",
             s3_storages::router(state.clone())
                 .route_layer(from_fn_with_state(state.clone(), auth_middleware)),
+        )
+        .nest(
+            "/git-tokens",
+            git_tokens::router().route_layer(from_fn_with_state(state.clone(), auth_middleware)),
         )
         .nest(
             "/ssh-keys",

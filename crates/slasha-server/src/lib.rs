@@ -7,6 +7,8 @@ pub mod cron;
 pub mod docker;
 pub mod domain_health;
 pub mod extractors;
+pub mod git_token;
+pub mod login_guard;
 pub mod logs;
 pub mod metrics;
 pub mod middleware;
@@ -20,6 +22,7 @@ pub mod s3;
 pub mod ssh;
 pub mod state;
 pub mod tunnel;
+pub mod two_factor;
 pub mod utils;
 
 use std::{io::Write, net::SocketAddr, os::unix::fs::OpenOptionsExt, path::Path};
@@ -64,6 +67,9 @@ fn setup_dirs() -> (
             .expect("Failed to get home directory")
             .join(".slasha"),
     );
+    if let Err(e) = utils::restrict_to_owner(&data_dir) {
+        warn!(path = %data_dir.display(), error = %e, "failed to restrict data directory permissions");
+    }
 
     let services_backup_dir = match std::env::var("SLASHA_SERVICES_BACKUP_DIR") {
         Ok(dir) => utils::ensure_dir(std::path::PathBuf::from(dir)),
@@ -195,7 +201,7 @@ pub async fn serve() -> anyhow::Result<()> {
         .get_local_client()
         .expect("Failed to connect to local Docker daemon");
 
-    proxy::container::ensure_caddy_ready(&docker_client).await?;
+    proxy::container::ensure_caddy_ready(&docker_client, slasha_env).await?;
     metrics::app::AppMetricsCollector::new(
         storage.duckdb_pool.clone(),
         storage.db_pool.clone(),

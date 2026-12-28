@@ -120,13 +120,152 @@ impl UserRepo {
         let id = id.to_string();
         tokio::task::spawn_blocking(move || {
             let mut conn = pool.get()?;
+            let version_bump = i32::from(changeset.password_hash.is_some());
 
             let updated_user: User = diesel::update(users::table.filter(users::id.eq(&id)))
-                .set((&changeset, users::updated_at.eq(Utc::now().naive_utc())))
+                .set((
+                    &changeset,
+                    users::session_version.eq(users::session_version + version_bump),
+                    users::updated_at.eq(Utc::now().naive_utc()),
+                ))
                 .returning(User::as_returning())
                 .get_result(&mut conn)?;
 
             Ok(updated_user)
+        })
+        .await?
+    }
+
+    pub async fn set_pending_totp_secret(
+        pool: &DbPool,
+        id: &str,
+        encrypted_secret: &str,
+    ) -> DbResult<bool> {
+        let pool = pool.clone();
+        let id = id.to_string();
+        let encrypted_secret = encrypted_secret.to_string();
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            let updated = diesel::update(
+                users::table
+                    .filter(users::id.eq(&id))
+                    .filter(users::two_factor_enabled.eq(false)),
+            )
+            .set(users::totp_secret.eq(&encrypted_secret))
+            .execute(&mut conn)?;
+
+            Ok(updated == 1)
+        })
+        .await?
+    }
+
+    pub async fn enable_two_factor(
+        pool: &DbPool,
+        id: &str,
+        encrypted_secret: &str,
+        step: i64,
+        recovery_code_hashes: &[String],
+    ) -> DbResult<Option<User>> {
+        let pool = pool.clone();
+        let id = id.to_string();
+        let encrypted_secret = encrypted_secret.to_string();
+        let recovery_codes = serde_json::to_string(recovery_code_hashes)
+            .map_err(|e| DbError::Data(format!("invalid recovery codes: {e}")))?;
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            Ok(diesel::update(
+                users::table
+                    .filter(users::id.eq(&id))
+                    .filter(users::two_factor_enabled.eq(false))
+                    .filter(users::totp_secret.eq(&encrypted_secret)),
+            )
+            .set((
+                users::two_factor_enabled.eq(true),
+                users::totp_last_step.eq(step),
+                users::recovery_codes.eq(&recovery_codes),
+                users::session_version.eq(users::session_version + 1),
+                users::updated_at.eq(Utc::now().naive_utc()),
+            ))
+            .returning(User::as_returning())
+            .get_result(&mut conn)
+            .optional()?)
+        })
+        .await?
+    }
+
+    pub async fn disable_two_factor(pool: &DbPool, id: &str) -> DbResult<User> {
+        let pool = pool.clone();
+        let id = id.to_string();
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            Ok(diesel::update(users::table.filter(users::id.eq(&id)))
+                .set((
+                    users::two_factor_enabled.eq(false),
+                    users::totp_secret.eq(None::<String>),
+                    users::totp_last_step.eq(None::<i64>),
+                    users::recovery_codes.eq(None::<String>),
+                    users::session_version.eq(users::session_version + 1),
+                    users::updated_at.eq(Utc::now().naive_utc()),
+                ))
+                .returning(User::as_returning())
+                .get_result(&mut conn)?)
+        })
+        .await?
+    }
+
+    pub async fn consume_totp_step(pool: &DbPool, id: &str, step: i64) -> DbResult<bool> {
+        let pool = pool.clone();
+        let id = id.to_string();
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            let updated = diesel::update(
+                users::table.filter(users::id.eq(&id)).filter(
+                    users::totp_last_step
+                        .is_null()
+                        .or(users::totp_last_step.lt(step)),
+                ),
+            )
+            .set(users::totp_last_step.eq(step))
+            .execute(&mut conn)?;
+
+            Ok(updated == 1)
+        })
+        .await?
+    }
+
+    pub async fn consume_recovery_code(pool: &DbPool, id: &str, code_hash: &str) -> DbResult<bool> {
+        let pool = pool.clone();
+        let id = id.to_string();
+        let code_hash = code_hash.to_string();
+        tokio::task::spawn_blocking(move || {
+            let mut conn = pool.get()?;
+            conn.immediate_transaction::<_, DbError, _>(|conn| {
+                let stored = users::table
+                    .filter(users::id.eq(&id))
+                    .select(users::recovery_codes)
+                    .first::<Option<String>>(conn)?;
+
+                let Some(stored) = stored else {
+                    return Ok(false);
+                };
+
+                let mut hashes: Vec<String> = serde_json::from_str(&stored)
+                    .map_err(|e| DbError::Data(format!("invalid recovery codes: {e}")))?;
+                let before = hashes.len();
+                hashes.retain(|hash| hash != &code_hash);
+
+                if hashes.len() == before {
+                    return Ok(false);
+                }
+
+                let remaining = serde_json::to_string(&hashes)
+                    .map_err(|e| DbError::Data(format!("invalid recovery codes: {e}")))?;
+                diesel::update(users::table.filter(users::id.eq(&id)))
+                    .set(users::recovery_codes.eq(remaining))
+                    .execute(conn)?;
+
+                Ok(true)
+            })
         })
         .await?
     }

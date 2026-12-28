@@ -26,7 +26,7 @@ use crate::{
         labels::cron_container_labels,
         log_driver::default_log_config,
         naming::{app_network_name, app_volume_name, cron_container_name},
-        utils,
+        utils::{self, APP_PIDS_LIMIT, NO_NEW_PRIVILEGES},
     },
     logs::{FollowMode, LogBus, LogWriter},
     node_registry::NodeRegistry,
@@ -301,6 +301,8 @@ async fn run_cron_container(ctx: RunCronContainerContext<'_>) -> DockerResult<Cr
                     }),
                     mounts,
                     log_config: Some(default_log_config()),
+                    security_opt: Some(vec![NO_NEW_PRIVILEGES.to_string()]),
+                    pids_limit: Some(APP_PIDS_LIMIT),
                     ..Default::default()
                 }),
                 networking_config: Some(NetworkingConfig {

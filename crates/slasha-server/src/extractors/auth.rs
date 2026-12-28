@@ -93,6 +93,10 @@ where
             .await
             .map_err(|_| HttpError::unauthorized())?;
 
+        if token_data.claims.ver != user.session_version {
+            return Err(HttpError::unauthorized());
+        }
+
         parts.extensions.insert(user.clone());
 
         Ok(AuthUser(user))

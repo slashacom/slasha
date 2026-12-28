@@ -12,6 +12,9 @@ use futures_util::StreamExt;
 
 use crate::docker::{DockerError, DockerResult};
 
+pub const NO_NEW_PRIVILEGES: &str = "no-new-privileges:true";
+pub const APP_PIDS_LIMIT: i64 = 4096;
+
 /// Starts a stopped Docker container on a node.
 ///
 /// # Arguments

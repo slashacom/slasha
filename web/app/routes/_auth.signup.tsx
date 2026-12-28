@@ -146,15 +146,15 @@ export default function Signup() {
                 id="password"
                 name="password"
                 required
-                pattern=".{8,}"
-                title="8 characters minimum"
+                pattern=".{12,}"
+                title="12 characters minimum"
                 className="h-11 border-border bg-surface pl-9 text-text placeholder:text-text-tertiary transition-all focus-visible:border-text-secondary focus-visible:ring-0"
-                placeholder="At least 8 characters"
+                placeholder="At least 12 characters"
                 autoComplete="new-password"
               />
             </div>
             <p className="text-[12px] text-text-tertiary">
-              Must be at least 8 characters.
+              Must be at least 12 characters.
             </p>
           </VStack>
 
@@ -171,8 +171,8 @@ export default function Signup() {
                 id="confirmPassword"
                 name="confirmPassword"
                 required
-                pattern=".{8,}"
-                title="8 characters minimum"
+                pattern=".{12,}"
+                title="12 characters minimum"
                 className="h-11 border-border bg-surface pl-9 text-text placeholder:text-text-tertiary transition-all focus-visible:border-text-secondary focus-visible:ring-0"
                 placeholder="Confirm password"
                 autoComplete="new-password"

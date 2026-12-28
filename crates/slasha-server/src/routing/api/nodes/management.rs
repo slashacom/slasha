@@ -398,3 +398,14 @@ async fn stream_node_logs(
     NodeRepo::get(&db_pool, &id).await?;
     stream_resource_logs(&log_bus, &id).await
 }
+
+#[cfg(test)]
+mod tests {
+    use super::SETUP_SCRIPT;
+    use crate::proxy::container::CADDY_IMAGE;
+
+    #[test]
+    fn setup_script_installs_the_pinned_proxy() {
+        assert!(SETUP_SCRIPT.contains(&format!("CADDY_IMAGE=\"{CADDY_IMAGE}\"")));
+    }
+}

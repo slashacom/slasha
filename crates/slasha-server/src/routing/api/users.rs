@@ -15,8 +15,9 @@ use slasha_db::{
 use crate::{
     HttpError, HttpResult,
     auth::hash_password,
-    extractors::ValidatedJson,
+    extractors::{ValidatedJson, auth::AuthUser},
     middleware::admin::admin_middleware,
+    routing::api::validation::strong_password,
     ssh::regenerate_authorized_keys,
     state::{AppState, Storage},
 };
@@ -58,7 +59,7 @@ struct CreateUserReq {
     #[serde(deserialize_with = "crate::routing::api::deserialize::trim_string")]
     #[garde(email)]
     email: String,
-    #[garde(length(min = 8))]
+    #[garde(custom(strong_password))]
     password: String,
     #[garde(skip)]
     role: UserRole,
@@ -92,16 +93,26 @@ struct UpdateUserReq {
     email: Option<String>,
     #[garde(skip)]
     role: Option<UserRole>,
-    #[garde(inner(length(min = 8)))]
+    #[garde(inner(custom(strong_password)))]
     password: Option<String>,
+    #[serde(default)]
+    #[garde(skip)]
+    reset_two_factor: bool,
 }
 
 async fn update_user(
+    AuthUser(current_user): AuthUser,
     State(storage): State<Storage>,
     Path(id): Path<String>,
     ValidatedJson(payload): ValidatedJson<UpdateUserReq>,
 ) -> HttpResult<impl IntoResponse> {
     let user = UserRepo::find_by_id(&storage.db_pool, &id).await?;
+
+    if payload.reset_two_factor && user.id == current_user.id {
+        return Err(HttpError::bad_request(
+            "Turn off your own two-factor authentication from your account settings",
+        ));
+    }
 
     if let Some(new_role) = payload.role
         && user.role != new_role
@@ -119,7 +130,7 @@ async fn update_user(
 
     let password_hash = payload.password.map(|p| hash_password(&p)).transpose()?;
 
-    let updated_user = UserRepo::update(
+    let mut updated_user = UserRepo::update(
         &storage.db_pool,
         &id,
         UserChangeset {
@@ -129,6 +140,11 @@ async fn update_user(
         },
     )
     .await?;
+
+    if payload.reset_two_factor {
+        updated_user = UserRepo::disable_two_factor(&storage.db_pool, &id).await?;
+        tracing::info!(user_id = %id, reset_by = %current_user.id, "two-factor authentication reset");
+    }
 
     Ok(Json(serde_json::json!({
         "user": updated_user,

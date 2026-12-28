@@ -5,7 +5,7 @@ use slasha_db::{DbPool, DuckdbPool, repos::github_app_config::GithubAppConfigRep
 use tokio::sync::{Notify, RwLock};
 
 use crate::{
-    connections::GithubClient, logs::LogBus, node_registry::NodeRegistry,
+    connections::GithubClient, login_guard::LoginGuard, logs::LogBus, node_registry::NodeRegistry,
     operations::OperationRegistry, proxy::CaddyClient,
 };
 
@@ -134,6 +134,7 @@ pub struct Runtime {
     pub operations: OperationRegistry,
     pub app_access_tickets: Arc<RwLock<std::collections::HashMap<String, AccessTicket>>>,
     pub setup_token: Option<SetupToken>,
+    pub login_guard: LoginGuard,
 }
 
 impl Runtime {
@@ -160,6 +161,7 @@ impl Runtime {
             operations: OperationRegistry::new(),
             app_access_tickets: Arc::new(RwLock::new(std::collections::HashMap::new())),
             setup_token,
+            login_guard: LoginGuard::default(),
         })
     }
 

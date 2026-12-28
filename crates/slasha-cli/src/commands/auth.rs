@@ -1,4 +1,4 @@
-use anyhow::Result;
+use anyhow::{Context as _, Result};
 use colored::Colorize;
 use inquire::{Password, PasswordDisplayMode, Text};
 use serde::{Deserialize, Serialize};
@@ -24,6 +24,13 @@ struct StatusResponse {
 #[derive(Deserialize, Serialize)]
 struct AuthResponse {
     token: String,
+}
+
+#[derive(Deserialize)]
+struct LoginResponse {
+    token: Option<String>,
+    #[serde(default)]
+    two_factor_required: bool,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -96,20 +103,41 @@ async fn handle_login(server_url_flag: Option<&str>) -> Result<()> {
         .with_display_toggle_enabled()
         .prompt()?;
 
-    let _spin = spinner("Authenticating...");
+    let mut response = submit_login(&client, &email, &password, None).await?;
 
-    let auth: AuthResponse = client
-        .post(
-            "/api/auth/login",
-            &json!({ "email": email, "password": password }),
-        )
-        .await?;
+    if response.two_factor_required {
+        let code = Text::new("Two-factor code:")
+            .with_help_message("From your authenticator app, or one of your recovery codes")
+            .prompt()?;
 
-    set_auth_token(&server_url, &auth.token)?;
+        response = submit_login(&client, &email, &password, Some(code.trim())).await?;
+    }
+
+    let token = response
+        .token
+        .context("The server did not return a login token")?;
+
+    set_auth_token(&server_url, &token)?;
     save_default_server_if_unset(&server_url)?;
     cli_success(format!("Logged in successfully on {}.", server_url.cyan()));
 
     Ok(())
+}
+
+async fn submit_login(
+    client: &ApiClient,
+    email: &str,
+    password: &str,
+    code: Option<&str>,
+) -> Result<LoginResponse> {
+    let _spin = spinner("Authenticating...");
+
+    client
+        .post(
+            "/api/auth/login",
+            &json!({ "email": email, "password": password, "code": code }),
+        )
+        .await
 }
 
 fn handle_logout(server_url_flag: Option<&str>) -> Result<()> {

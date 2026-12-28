@@ -9,6 +9,7 @@ import {
 } from '~/components/global/settings-layout';
 import { UserOutline18 } from '~/components/icons/nucleo/UserOutline18';
 import { PlugOutline18 } from '~/components/icons/nucleo/PlugOutline18';
+import { CodeBranchOutline18 } from '~/components/icons/nucleo/CodeBranchOutline18';
 import { KeyOutline18 } from '~/components/icons/nucleo/KeyOutline18';
 import { CloudOutline18 } from '~/components/icons/nucleo/CloudOutline18';
 import { getAuthMeOptions } from '~/queries/auth';
@@ -24,7 +25,7 @@ export default function SettingsLayoutRoute() {
       label: 'Account',
       to: '/settings/account',
       icon: UserOutline18,
-      description: 'Email and password.',
+      description: 'Email, password and two-factor authentication.',
     },
     {
       id: 'connections',
@@ -32,6 +33,13 @@ export default function SettingsLayoutRoute() {
       to: '/settings/connections',
       icon: PlugOutline18,
       description: 'GitHub and other services.',
+    },
+    {
+      id: 'git-tokens',
+      label: 'Git tokens',
+      to: '/settings/git-tokens',
+      icon: CodeBranchOutline18,
+      description: 'Sign in to Git over HTTPS without your password.',
     },
     {
       id: 'ssh-keys',
