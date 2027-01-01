@@ -80,6 +80,16 @@ pub enum DockerError {
     Other(#[from] anyhow::Error),
 }
 
+impl DockerError {
+    pub fn is_busy(&self) -> bool {
+        match self {
+            Self::Operation(OperationError::Busy { .. }) => true,
+            Self::Other(error) => error.is::<OperationError>(),
+            _ => false,
+        }
+    }
+}
+
 pub fn spawn_failed(command: &str, err: &std::io::Error) -> DockerError {
     let hint = match err.raw_os_error() {
         Some(11) | Some(12) => {

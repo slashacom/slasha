@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
-use dashmap::{DashMap, mapref::entry::Entry};
+use dashmap::{DashMap, DashSet, mapref::entry::Entry};
+use tokio::sync::Notify;
 use tokio_util::sync::CancellationToken;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -120,6 +121,8 @@ pub enum OperationError {
 #[derive(Clone, Default)]
 pub struct OperationRegistry {
     active: Arc<DashMap<ResourceKey, ActiveOperation>>,
+    released: Arc<Notify>,
+    queued_deploys: Arc<DashSet<Arc<str>>>,
 }
 
 impl OperationRegistry {
@@ -185,6 +188,7 @@ impl OperationRegistry {
                 slot.insert(op.clone());
                 Ok(OperationGuard {
                     registry: self.active.clone(),
+                    released: self.released.clone(),
                     key,
                     op,
                 })
@@ -240,11 +244,50 @@ impl OperationRegistry {
             Ok(())
         }
     }
+
+    pub async fn wait_until_idle(&self, key: &ResourceKey) {
+        loop {
+            let released = self.released.notified();
+            tokio::pin!(released);
+            released.as_mut().enable();
+
+            if !self.active.contains_key(key) {
+                return;
+            }
+
+            released.await;
+        }
+    }
+
+    pub fn try_queue_deploy(&self, app_id: impl AsRef<str>) -> Option<QueuedDeploy> {
+        let app_id: Arc<str> = Arc::from(app_id.as_ref());
+
+        if !self.queued_deploys.insert(app_id.clone()) {
+            return None;
+        }
+
+        Some(QueuedDeploy {
+            queue: self.queued_deploys.clone(),
+            app_id,
+        })
+    }
+}
+
+pub struct QueuedDeploy {
+    queue: Arc<DashSet<Arc<str>>>,
+    app_id: Arc<str>,
+}
+
+impl Drop for QueuedDeploy {
+    fn drop(&mut self) {
+        self.queue.remove(&self.app_id);
+    }
 }
 
 /// RAII guard releasing an operation lock from [`OperationRegistry`] when dropped.
 pub struct OperationGuard {
     registry: Arc<DashMap<ResourceKey, ActiveOperation>>,
+    released: Arc<Notify>,
     key: ResourceKey,
     op: ActiveOperation,
 }
@@ -272,5 +315,83 @@ impl OperationGuard {
 impl Drop for OperationGuard {
     fn drop(&mut self) {
         self.registry.remove(&self.key);
+        self.released.notify_waiters();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use tokio::time::timeout;
+
+    use super::*;
+
+    const WAIT: Duration = Duration::from_secs(5);
+    const STILL_BUSY: Duration = Duration::from_millis(50);
+
+    #[tokio::test]
+    async fn waits_for_the_running_operation_to_finish() {
+        let registry = OperationRegistry::new();
+        let key = ResourceKey::app("app");
+        let guard = registry
+            .try_acquire_app("app", AppOperation::Scaling)
+            .unwrap();
+
+        let waiter = tokio::spawn({
+            let registry = registry.clone();
+            let key = key.clone();
+            async move { registry.wait_until_idle(&key).await }
+        });
+
+        tokio::time::sleep(STILL_BUSY).await;
+        assert!(!waiter.is_finished());
+
+        drop(guard);
+        timeout(WAIT, waiter).await.unwrap().unwrap();
+        assert!(registry.ensure_idle(&key).is_ok());
+    }
+
+    #[tokio::test]
+    async fn another_app_finishing_does_not_end_the_wait() {
+        let registry = OperationRegistry::new();
+        let key = ResourceKey::app("app");
+        let _guard = registry
+            .try_acquire_app("app", AppOperation::Scaling)
+            .unwrap();
+        let other = registry
+            .try_acquire_app("other", AppOperation::Scaling)
+            .unwrap();
+
+        let waiter = tokio::spawn({
+            let registry = registry.clone();
+            async move { registry.wait_until_idle(&key).await }
+        });
+
+        tokio::time::sleep(STILL_BUSY).await;
+        drop(other);
+        tokio::time::sleep(STILL_BUSY).await;
+        assert!(!waiter.is_finished());
+        waiter.abort();
+    }
+
+    #[tokio::test]
+    async fn idle_apps_do_not_wait() {
+        let registry = OperationRegistry::new();
+        timeout(WAIT, registry.wait_until_idle(&ResourceKey::app("app")))
+            .await
+            .unwrap();
+    }
+
+    #[test]
+    fn only_one_deploy_waits_per_app() {
+        let registry = OperationRegistry::new();
+        let queued = registry.try_queue_deploy("app").unwrap();
+
+        assert!(registry.try_queue_deploy("app").is_none());
+        assert!(registry.try_queue_deploy("other").is_some());
+
+        drop(queued);
+        assert!(registry.try_queue_deploy("app").is_some());
     }
 }
