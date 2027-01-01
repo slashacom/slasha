@@ -71,7 +71,7 @@ pub async fn get_object_stream(
     if !(200..300).contains(&res.status_code) {
         bail!("s3 download failed with HTTP status {}", res.status_code);
     }
-    let stream = res.bytes.map_err(io::Error::other);
+    let stream = res.map_err(io::Error::other);
     Ok(Box::pin(stream))
 }
 

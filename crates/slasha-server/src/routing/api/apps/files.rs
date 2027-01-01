@@ -227,7 +227,7 @@ fn collect_directories_recursive(
 ) {
     for entry in tree.iter() {
         if entry.kind() == Some(ObjectType::Tree) {
-            let Some(name) = entry.name() else { continue };
+            let Ok(name) = entry.name() else { continue };
             let path = if prefix.is_empty() {
                 name.to_string()
             } else {
