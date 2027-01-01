@@ -66,7 +66,7 @@ export async function httpCall<ResponseType = AppResponse>(
     // Logout user if token is invalid
     if (response.status === 401 && (options?.handleUnauthorized ?? true)) {
       removeAuthToken();
-      window.location.reload();
+      window.location.replace('/login');
       return null as unknown as ApiReturn<ResponseType>;
     }
 

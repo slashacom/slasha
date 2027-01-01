@@ -12,15 +12,15 @@ use axum::{
     routing::{get, post},
 };
 use futures_util::StreamExt;
-use slasha_db::{app::App, repos::deployment::DeploymentRepo};
+use slasha_db::app::App;
 use tokio::{io::AsyncReadExt, process::Command};
 use tokio_util::io::{ReaderStream, StreamReader};
 
 use crate::{
-    AppState, HttpResult,
-    docker::{AppDocker, app::deploy::context::resolve_head_commit},
+    AppState, HttpResult, auto_deploy,
     extractors::git::{GitAuth, GitError},
     middleware::rate_limit::{RateLimit, RateLimiter, rate_limit_middleware},
+    operations::ResourceKey,
 };
 
 struct AutoDeployContext {
@@ -28,35 +28,48 @@ struct AutoDeployContext {
     app: App,
 }
 
-fn push_success_message(app_slug: &str, platform_domain: &str, auto_deploy: bool) -> String {
+fn push_success_message(
+    app_slug: &str,
+    platform_domain: &str,
+    auto_deploy: bool,
+    busy_status: Option<&str>,
+) -> String {
     let scheme = if platform_domain.contains("localhost") {
         "http"
     } else {
         "https"
     };
-    if auto_deploy {
-        format!(
-            "Push successful. Your application is being built and deployed.\nView deployment at: {}://{}/apps/{}",
-            scheme, platform_domain, app_slug
-        )
-    } else {
-        format!(
+    if !auto_deploy {
+        return format!(
             "Push successful. Start a deployment from the dashboard at {}://{}/apps/{} or trigger one using the CLI.",
             scheme, platform_domain, app_slug
-        )
+        );
     }
+
+    if let Some(status) = busy_status {
+        return format!(
+            "Push successful. Your application is {} right now, so the latest commit will be deployed as soon as that finishes.\nView deployments at: {}://{}/apps/{}",
+            status, scheme, platform_domain, app_slug
+        );
+    }
+
+    format!(
+        "Push successful. Your application is being built and deployed.\nView deployment at: {}://{}/apps/{}",
+        scheme, platform_domain, app_slug
+    )
 }
 
 fn create_push_message_hook(
     app_slug: &str,
     platform_domain: &str,
     auto_deploy: bool,
+    busy_status: Option<&str>,
 ) -> anyhow::Result<tempfile::TempDir> {
     let hooks_dir = tempfile::tempdir().context("Failed to create Git hooks directory")?;
     let hook_path = hooks_dir.path().join("post-receive");
     let hook = format!(
         "#!/bin/sh\nprintf '%s\\n' '{}' >&2\n",
-        push_success_message(app_slug, platform_domain, auto_deploy)
+        push_success_message(app_slug, platform_domain, auto_deploy, busy_status)
     );
 
     fs::write(&hook_path, hook).context("Failed to write post-receive hook")?;
@@ -64,39 +77,6 @@ fn create_push_message_hook(
         .context("Failed to make post-receive hook executable")?;
 
     Ok(hooks_dir)
-}
-
-async fn run_auto_deploy(context: AutoDeployContext) {
-    if !context.app.auto_deploy {
-        return;
-    }
-
-    let head = match resolve_head_commit(&context.app.repo_path, &context.app.default_branch) {
-        Ok((sha, _)) => sha,
-        Err(_) => return,
-    };
-
-    if let Ok(deployments) =
-        DeploymentRepo::list_for_app(&context.state.storage.db_pool, &context.app.id).await
-        && deployments.first().map(|d| d.commit_sha.as_str()) == Some(head.as_str())
-    {
-        return;
-    }
-
-    let app_docker = match AppDocker::new(context.state, context.app).await {
-        Ok(app_docker) => app_docker,
-        Err(e) => {
-            tracing::warn!(error = %e, "auto-deploy from push failed");
-            return;
-        }
-    };
-
-    match app_docker.deploy(Some(head)).await {
-        Ok(deployment) => {
-            tracing::info!(deployment_id = %deployment.id, "auto-deploy triggered from push")
-        }
-        Err(e) => tracing::warn!(error = %e, "auto-deploy from push failed"),
-    }
 }
 
 pub fn router() -> Router<AppState> {
@@ -309,6 +289,10 @@ async fn handle_git_service(
                 &ctx.app.slug,
                 &ctx.state.config.platform_domain,
                 ctx.app.auto_deploy,
+                ctx.state
+                    .runtime
+                    .operations
+                    .status_of(&ResourceKey::app(&ctx.app.id)),
             )
         })
         .transpose()?;
@@ -339,7 +323,7 @@ async fn handle_git_service(
         if let Some(ctx) = auto_deploy
             && matches!(&status, Ok(s) if s.success())
         {
-            run_auto_deploy(ctx).await;
+            auto_deploy::run(ctx.state, ctx.app.id).await;
         }
     });
 

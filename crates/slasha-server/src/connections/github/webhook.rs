@@ -9,10 +9,10 @@ use sha2::Sha256;
 use slasha_db::{
     app::AppSource,
     github_connection::ConnectionStatus,
-    repos::{app::AppRepo, deployment::DeploymentRepo, github_connection::GithubConnectionRepo},
+    repos::{app::AppRepo, github_connection::GithubConnectionRepo},
 };
 
-use crate::{AppState, HttpError, HttpResult, connections::sync_github_app, docker::AppDocker};
+use crate::{AppState, HttpError, HttpResult, auto_deploy, connections::sync_github_app};
 
 type HmacSha256 = Hmac<Sha256>;
 
@@ -31,7 +31,6 @@ struct PushPayload {
     installation: InstallationRef,
     repository: RepositoryRef,
     r#ref: String,
-    after: String,
     deleted: bool,
 }
 
@@ -173,42 +172,14 @@ async fn handle_push(state: AppState, payload: PushPayload) {
             _ => continue,
         };
 
+        let is_default_branch = payload.r#ref == format!("refs/heads/{}", app.default_branch);
+        if is_default_branch && app.auto_deploy {
+            tokio::spawn(auto_deploy::run(state.clone(), app.id));
+            continue;
+        }
+
         if let Err(e) = sync_github_app(&github, &state.storage, &state.runtime, &app).await {
             tracing::warn!(app_id = %app.id, error = %e, "github repository sync failed");
-            continue;
-        };
-
-        if payload.r#ref != format!("refs/heads/{}", app.default_branch) {
-            continue;
-        }
-
-        if !app.auto_deploy {
-            continue;
-        }
-
-        if let Ok(deployments) = DeploymentRepo::list_for_app(&state.storage.db_pool, &app.id).await
-            && deployments
-                .first()
-                .map(|deployment| deployment.commit_sha.as_str())
-                == Some(payload.after.as_str())
-        {
-            continue;
-        }
-
-        let app_docker = match AppDocker::new(state.clone(), app.clone()).await {
-            Ok(app_docker) => app_docker,
-            Err(error) => {
-                tracing::warn!(error = %error, "github auto-deploy failed");
-                continue;
-            }
-        };
-
-        match app_docker.deploy(Some(payload.after.clone())).await {
-            Ok(deployment) => tracing::info!(
-                deployment_id = %deployment.id,
-                "auto-deploy triggered from github push"
-            ),
-            Err(error) => tracing::warn!(error = %error, "github auto-deploy failed"),
         }
     }
 }

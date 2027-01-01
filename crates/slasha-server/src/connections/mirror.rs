@@ -91,3 +91,11 @@ fn callbacks(auth: MirrorAuth) -> RemoteCallbacks<'static> {
     }
     callbacks
 }
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn git_library_can_fetch_over_https() {
+        assert!(git2::Version::get().https());
+    }
+}

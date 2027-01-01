@@ -11,7 +11,7 @@ vendored = ["git2/vendored-openssl", "slasha-db/vendored"]
 anyhow = "1.0.102"
 axum = { version = "0.8.8", features = ["ws"] }
 axum-extra = { version = "0.12.5", features = ["cookie", "typed-header"] }
-diesel = { version = "2.2.0", features = ["sqlite", "returning_clauses_for_sqlite_3_35", "r2d2", "chrono"] }
+diesel = { version = "2.4.1", features = ["sqlite", "returning_clauses_for_sqlite_3_35", "r2d2", "chrono"] }
 mime_guess = { version = "2.0.5", optional = true }
 rust-embed = { version = "8.11.0", features = ["interpolate-folder-path"], optional = true }
 serde = { version = "1.0.228", features = ["derive"] }
@@ -32,10 +32,10 @@ dotenv = "0.15.0"
 slasha-db = { path = "../slasha-db" }
 base64 = "0.22.1"
 dirs = "6.0.0"
-diesel_migrations = "2.3.1"
+diesel_migrations = "2.4.0"
 flate2 = "1.1.9"
 tokio-util = { version = "0.7.18", features = ["io"] }
-git2 = "0.20.4"
+git2 = { version = "0.21.0", features = ["https", "ssh"] }
 # pinned to a specific commit until the next official release
 # includes our merged pull request with a bug fix and custom ssh
 # options required for multi-node support.
@@ -68,7 +68,7 @@ sysinfo = "0.39.6"
 cron-parser = "0.11.2"
 portable-pty = "0.9.0"
 encoding_rs = "0.8.41"
-rust-s3 = { version = "0.37.2", default-features = false, features = ["tokio-native-tls", "fail-on-err"] }
+rust-s3 = { version = "0.39.2", default-features = false, features = ["tokio-native-tls", "fail-on-err"] }
 time = "0.3.55"
 totp-rs = { version = "6.0.0", default-features = false, features = ["std", "otpauth", "gen_secret"] }
 qrcodegen = "1.8.0"

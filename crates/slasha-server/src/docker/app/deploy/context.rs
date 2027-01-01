@@ -71,7 +71,7 @@ pub async fn resolve_deployment_context(
 pub fn resolve_commit_message(repo_path: &str, sha: &str) -> DockerResult<String> {
     let repo = git2::Repository::open(repo_path)?;
     let commit = repo.find_commit(git2::Oid::from_str(sha)?)?;
-    Ok(commit.summary().unwrap_or("").to_string())
+    Ok(commit.summary().ok().flatten().unwrap_or("").to_string())
 }
 
 /// Resolves the HEAD commit SHA and summary message for a Git branch.
@@ -91,7 +91,7 @@ pub fn resolve_head_commit(repo_path: &str, branch: &str) -> DockerResult<(Strin
 
     Ok((
         commit.id().to_string(),
-        commit.summary().unwrap_or("").to_string(),
+        commit.summary().ok().flatten().unwrap_or("").to_string(),
     ))
 }
 

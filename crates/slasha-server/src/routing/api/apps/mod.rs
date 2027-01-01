@@ -41,7 +41,7 @@ fn get_all_commits(repo_path: &str, branch_name: &str) -> anyhow::Result<Vec<Com
         let commit = repo.find_commit(commit_id?)?;
         commits.push(CommitInfo {
             sha: commit.id().to_string(),
-            message: commit.summary().unwrap_or("").to_string(),
+            message: commit.summary().ok().flatten().unwrap_or("").to_string(),
         });
     }
 
